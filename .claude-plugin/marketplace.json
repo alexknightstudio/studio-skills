@@ -11,8 +11,8 @@
     {
       "name": "studio-website",
       "source": "./plugins/studio-website",
-      "description": "Builds a photographer's own website (home, about, portfolio, wedding stories, collections, contact) with their words, photos and brand. Plain HTML, no monthly platform.",
-      "version": "0.1.0",
+      "description": "Builds a photographer's own website (home, about, portfolio, experience, pricing, journal, wedding stories, contact) with their words, photos and brand. Plain HTML, no monthly platform.",
+      "version": "0.2.0",
       "category": "photography"
     }
   ]

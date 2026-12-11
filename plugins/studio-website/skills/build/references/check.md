@@ -9,7 +9,7 @@ python3 SKILL_DIR/scripts/check.py .
 ```
 
 It reports, page by page:
-- placeholder text and template leftovers (`[brackets]`, "Studio Name", `yourdomain`, placeholder images)
+- placeholder text and template leftovers (`[brackets]`, lorem ipsum in review and message blocks, "Studio Name", `yourdomain`, placeholder images)
 - links and images that point at files that do not exist
 - images with missing or bracketed descriptions
 - photos that are too heavy

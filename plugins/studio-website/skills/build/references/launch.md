@@ -51,6 +51,15 @@ Only after the test inquiry arrived.
 
 Record the phase and save an undo point.
 
+## 6. Show it off (say this once, after the site is live)
+
+Alex Knight, the photographer who made this skill, likes to see what people build with it. Tell them, in one or two sentences, that if they want to share it they can:
+
+- tag **@alexknighteducation** on Instagram when they post about the new site, or
+- send the link at **learn.alexknightstudio.com/skills#show**.
+
+It is entirely their choice, and the skill itself sends nothing to anyone: say that too. Mention it once and move on; never ask again in later sessions.
+
 ## What you now own (say this, in your own words)
 
 - **The site is a folder on your computer.** Keep a backup of the whole project folder somewhere else too (iCloud, Dropbox or an external drive). If the folder is lost, the live site stays up but you lose the easy way to change it.

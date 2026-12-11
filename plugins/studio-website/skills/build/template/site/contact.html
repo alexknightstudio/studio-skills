@@ -20,7 +20,7 @@
 
 <!-- ===== HEADER + MENU (same on every page) ===== -->
 <button class="menu-btn" aria-label="Open menu" aria-expanded="false" data-menu-open><span></span><span></span></button>
-<a class="brand" href="index.html">Studio Name</a>
+<a class="brand" href="index.html" aria-label="Studio Name home" data-brand><span class="monogram">SN</span></a>
 <div class="menu" data-menu hidden>
   <button class="menu-close" aria-label="Close menu" data-menu-close>&times;</button>
   <div class="menu-grid">
@@ -29,55 +29,118 @@
         <li><a class="title" href="index.html">Home</a></li>
         <li><a class="title" href="about.html">About</a></li>
         <li><a class="title" href="portfolio.html">Portfolio</a></li>
-        <li><a class="title" href="collections.html">Collections</a></li>
+        <li><a class="title" href="experience.html">Experience</a></li>
+        <li><a class="title" href="pricing.html">Pricing</a></li>
+        <li><a class="title" href="journal.html">Journal</a></li>
         <li><a class="title" href="contact.html">Contact</a></li>
       </ul>
-      <a class="btn" href="contact.html">Check your date</a>
+      <div class="menu-meta">
+        <a class="btn btn-small" href="contact.html">Check your date</a>
+        <div class="social">
+          <a href="https://www.instagram.com/yourhandle" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="0.9" fill="currentColor" stroke="none"/></svg></a>
+          <a href="mailto:hello@yourdomain.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg></a>
+        </div>
+      </div>
     </nav>
-    <div class="menu-photo"><img src="images/placeholders/portrait.svg" alt="" loading="lazy" /></div>
+    <div class="menu-photo"><img src="images/placeholders/portrait-mid.svg" alt="" loading="lazy" /></div>
   </div>
 </div>
 
 <main>
-  <section class="section" style="padding-top:140px">
-    <div class="inner contact-grid">
-      <div class="fade-up">
-        <p class="label">Let's create something together</p>
-        <h1 class="title">Inquire</h1>
-        <div class="body-copy"><p>[A warm two-line invitation, and how quickly you reply.]</p></div>
-        <ul class="details">
-          <li><span class="label">Email</span><a href="mailto:hello@yourdomain.com">hello@yourdomain.com</a></li>
-          <li><span class="label">Phone</span><a href="tel:+10000000000">(000) 000-0000</a></li>
-          <li><span class="label">Instagram</span><a href="https://www.instagram.com/yourhandle" target="_blank" rel="noopener">@yourhandle</a></li>
-          <li><span class="label">Based in</span><span>[City, State]</span></li>
-        </ul>
-        <img class="contact-photo" src="images/placeholders/portrait.svg" alt="[Describe this photo]" loading="lazy" />
-      </div>
+  <!-- PAGE HEADER: a wide photo. Have a studio couples can visit? Swap the <img> for a Google Maps embed:
+       <iframe class="map-embed" src="(the embed link from Google Maps, Share, Embed a map)" title="Studio Name location" loading="lazy"></iframe> -->
+  <section class="map">
+    <img class="map-embed" src="images/placeholders/wide.svg" alt="[Describe this photo]" />
+  </section>
 
-      <!-- Netlify reads this form automatically once the site is on Netlify:
-           submissions appear in the Netlify dashboard and can email you. -->
-      <form class="form fade-up" name="inquiry" method="POST" action="thank-you.html" data-netlify="true" netlify-honeypot="bot-field">
-        <input type="hidden" name="form-name" value="inquiry" />
-        <p class="hp" aria-hidden="true"><label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
-        <div class="row">
-          <label><span>Your name *</span><input type="text" name="name" required autocomplete="name" /></label>
-          <label><span>Partner's name</span><input type="text" name="partner" /></label>
+  <!-- INQUIRE: what couples need to know on the left, the form on the right -->
+  <section class="inquire">
+    <div class="inner inquire-grid">
+      <div class="inquire-copy fade-up">
+        <p class="label">[A short line above the title]</p>
+        <h1 class="title">Inquire</h1>
+        <div class="body-copy"><p>[Two sentences: what to tell you, and how quickly you reply.]</p></div>
+        <ul class="inquire-facts">
+          <li><span class="label">Investment</span><span>[How couples get your pricing: on this site, or by email with their date check]</span></li>
+          <li><span class="label">Email</span><span><a href="mailto:hello@yourdomain.com">hello@yourdomain.com</a></span></li>
+          <li><span class="label">Based in</span><span>[City, State]</span></li>
+          <li><span class="label">Travel</span><span>[Where you travel for weddings]</span></li>
+        </ul>
+        <img class="inquire-photo" src="images/placeholders/portrait-mid.svg" alt="[Describe this photo]" loading="lazy" />
+      </div>
+      <div class="inquire-form-col fade-up">
+        <form class="form" name="inquiry" method="POST" action="thank-you.html" data-netlify="true" netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value="inquiry" />
+          <p class="hp" aria-hidden="true"><label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+          <div class="row">
+            <label><span>Your name *</span><input type="text" name="name" required autocomplete="name" /></label>
+            <label><span>Partner's name</span><input type="text" name="partner" /></label>
+          </div>
+          <div class="row">
+            <label><span>Email *</span><input type="email" name="email" required autocomplete="email" /></label>
+            <label><span>Phone</span><input type="tel" name="phone" autocomplete="tel" /></label>
+          </div>
+          <div class="row">
+            <label><span>Wedding date *</span><input type="date" name="date" required /></label>
+            <label><span>Guest count</span><input type="number" name="guests" min="0" /></label>
+          </div>
+          <label><span>Venue</span><input type="text" name="venue" placeholder="Or &quot;still looking&quot;" /></label>
+          <label><span>How did you find us?</span>
+            <select name="source"><option value="">Choose one</option><option>Instagram</option><option>Google</option><option>A friend or past couple</option><option>A planner or venue</option><option>The Knot / WeddingWire</option><option>Other</option></select>
+          </label>
+          <label><span>Tell us about your day *</span><textarea name="message" required></textarea></label>
+          <button type="submit">Send inquiry</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS: three to seven real reviews, word for word. The arrows and dots step through them.
+       Add or remove a <blockquote> and a matching dot together. Swap the link for your own Google listing. -->
+  <section class="reviews">
+    <img src="images/placeholders/wide-dark.svg" alt="" loading="lazy" />
+    <div class="inner fade-up" data-reviews>
+      <p class="label">Google Reviews</p>
+      <p class="reviews-stars" aria-label="Rated 5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+      <div class="reviews-stage">
+        <blockquote class="reviews-slide active" data-review><p>&ldquo;Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.&rdquo;</p><cite>[Reviewer's name]</cite></blockquote>
+        <blockquote class="reviews-slide" data-review><p>&ldquo;Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.&rdquo;</p><cite>[Reviewer's name]</cite></blockquote>
+        <blockquote class="reviews-slide" data-review><p>&ldquo;Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.&rdquo;</p><cite>[Reviewer's name]</cite></blockquote>
+      </div>
+      <div class="reviews-nav">
+        <button class="reviews-arrow" type="button" data-review-prev aria-label="Previous review">&larr;</button>
+        <div class="reviews-dots">
+          <button class="reviews-dot active" type="button" data-review-dot aria-label="Review 1"></button>
+          <button class="reviews-dot" type="button" data-review-dot aria-label="Review 2"></button>
+          <button class="reviews-dot" type="button" data-review-dot aria-label="Review 3"></button>
         </div>
-        <div class="row">
-          <label><span>Email *</span><input type="email" name="email" required autocomplete="email" /></label>
-          <label><span>Phone</span><input type="tel" name="phone" autocomplete="tel" /></label>
+        <button class="reviews-arrow" type="button" data-review-next aria-label="Next review">&rarr;</button>
+      </div>
+      <a class="btn" href="https://www.google.com/maps" target="_blank" rel="noopener">[Your rating] &middot; [number] reviews on Google</a>
+    </div>
+  </section>
+
+  <!-- FREE GUIDE: the same signup as the home page. Delete the section if you have no guide. -->
+  <section class="guide-promo">
+    <div class="inner guide-grid">
+      <img class="fade-up" src="images/placeholders/portrait.svg" alt="[Describe this photo]" loading="lazy" />
+      <div class="fade-up">
+        <p class="label">The [Topic] Guide</p>
+        <h2 class="guide-line"><span class="accent">how to</span> <span class="title">[finish the line]</span><br /><span class="title">[in your own words]</span></h2>
+        <div class="body-copy">
+          <p>[Two or three sentences on what the guide helps with and who it's for.]</p>
+          <p>[What's inside.]</p>
         </div>
-        <div class="row">
-          <label><span>Wedding date *</span><input type="date" name="date" required /></label>
-          <label><span>Guest count</span><input type="number" name="guests" min="0" /></label>
-        </div>
-        <label><span>Venue</span><input type="text" name="venue" placeholder="Or &quot;still looking&quot;" /></label>
-        <label><span>How did you find me?</span>
-          <select name="source"><option value="">Choose one</option><option>Instagram</option><option>Google</option><option>A friend or past couple</option><option>A planner or venue</option><option>The Knot / WeddingWire</option><option>Other</option></select>
-        </label>
-        <label><span>Tell me about your day *</span><textarea name="message" required></textarea></label>
-        <button class="btn btn-solid" type="submit">Send</button>
-      </form>
+        <form class="form" name="guide" method="POST" action="guide-thank-you.html" data-netlify="true" netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value="guide" />
+          <p class="hp" aria-hidden="true"><label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+          <div class="row">
+            <label><span class="sr-only">Name</span><input type="text" name="name" placeholder="Name" required autocomplete="given-name" /></label>
+            <label><span class="sr-only">Email address</span><input type="email" name="email" placeholder="Email address" required autocomplete="email" /></label>
+          </div>
+          <button type="submit">Get the guide</button>
+        </form>
+      </div>
     </div>
   </section>
 </main>
@@ -85,26 +148,60 @@
 <!-- ===== FOOTER (same on every page) ===== -->
 <footer class="footer">
   <div class="inner">
-    <a class="footer-wordmark title" href="index.html">Studio Name</a>
-    <div class="ig-row">
-      <a href="https://www.instagram.com/yourhandle" target="_blank" rel="noopener"><img src="images/placeholders/square.svg" alt="[Describe this photo]" loading="lazy" /></a>
-      <a href="https://www.instagram.com/yourhandle" target="_blank" rel="noopener"><img src="images/placeholders/square.svg" alt="[Describe this photo]" loading="lazy" /></a>
-      <a href="https://www.instagram.com/yourhandle" target="_blank" rel="noopener"><img src="images/placeholders/square.svg" alt="[Describe this photo]" loading="lazy" /></a>
-      <a href="https://www.instagram.com/yourhandle" target="_blank" rel="noopener"><img src="images/placeholders/square.svg" alt="[Describe this photo]" loading="lazy" /></a>
-      <a href="https://www.instagram.com/yourhandle" target="_blank" rel="noopener"><img src="images/placeholders/square.svg" alt="[Describe this photo]" loading="lazy" /></a>
-      <a href="https://www.instagram.com/yourhandle" target="_blank" rel="noopener"><img src="images/placeholders/square.svg" alt="[Describe this photo]" loading="lazy" /></a>
+    <div class="footer-logo-row">
+      <a class="footer-wordmark" href="index.html">Studio Name</a>
     </div>
-    <nav class="footer-nav" aria-label="Footer">
-      <a href="index.html">Home</a>
-      <a href="about.html">About</a>
-      <a href="portfolio.html">Portfolio</a>
-      <a href="collections.html">Collections</a>
-      <a href="contact.html">Contact</a>
-      <a href="https://www.instagram.com/yourhandle" target="_blank" rel="noopener">Instagram</a>
+    <a class="ig-link" href="https://www.instagram.com/yourhandle" target="_blank" rel="noopener" aria-label="Follow Studio Name on Instagram">
+      <div class="ig-row">
+        <img src="images/placeholders/square-dark.svg" alt="[Describe this photo]" loading="lazy" />
+        <img src="images/placeholders/square.svg" alt="[Describe this photo]" loading="lazy" />
+        <img src="images/placeholders/square-mid.svg" alt="[Describe this photo]" loading="lazy" />
+        <img src="images/placeholders/square-dark.svg" alt="[Describe this photo]" loading="lazy" />
+        <img src="images/placeholders/square-mid.svg" alt="[Describe this photo]" loading="lazy" />
+        <img src="images/placeholders/square.svg" alt="[Describe this photo]" loading="lazy" />
+      </div>
+    </a>
+    <div class="footer-bottom">
+      <div class="footer-left">
+        <a href="index.html" aria-label="Studio Name home"><span class="monogram">SN</span></a>
+        <nav class="footer-nav" aria-label="Footer">
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="portfolio.html">Portfolio</a></li>
+          </ul>
+          <ul>
+            <li><a href="experience.html">Experience</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="journal.html">Journal</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-right">
+        <p class="tagline">[One short line about the photographs you make.]</p>
+        <div class="social">
+          <a href="https://www.instagram.com/yourhandle" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="0.9" fill="currentColor" stroke="none"/></svg></a>
+          <a href="mailto:hello@yourdomain.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <!-- Venues and places you want to be found for. Link each to its story or guide page, or delete the row. -->
+    <nav class="footer-links" aria-label="Venues and guides">
+      <a href="journal.html">[Venue]</a><span aria-hidden="true">&middot;</span>
+      <a href="journal.html">[Venue]</a><span aria-hidden="true">&middot;</span>
+      <a href="journal.html">[Venue]</a><span aria-hidden="true">&middot;</span>
+      <a href="journal.html">[Venue]</a><span aria-hidden="true">&middot;</span>
+      <a href="journal.html">[Venue]</a><span aria-hidden="true">&middot;</span>
+      <a href="journal.html">[Venue]</a>
     </nav>
-    <p class="tagline">[One short line about the photographs you make.]</p>
-    <p class="small">&copy; <span data-year>2026</span> Studio Name &middot; [City, State] wedding photographer</p>
+  </div>
+  <div class="site-credit">
+    <span>&copy; Studio Name <span data-year>2026</span></span>
+    <span aria-hidden="true">&nbsp;&middot;&nbsp;</span>
+    <span>[City, State] wedding photographer</span>
   </div>
 </footer>
+
 </body>
 </html>

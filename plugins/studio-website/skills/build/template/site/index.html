@@ -33,7 +33,7 @@
 
 <!-- ===== HEADER + MENU (same on every page) ===== -->
 <button class="menu-btn" aria-label="Open menu" aria-expanded="false" data-menu-open><span></span><span></span></button>
-<a class="brand" href="index.html">Studio Name</a>
+<a class="brand" href="index.html" aria-label="Studio Name home" data-brand><span class="monogram">SN</span></a>
 <div class="menu" data-menu hidden>
   <button class="menu-close" aria-label="Close menu" data-menu-close>&times;</button>
   <div class="menu-grid">
@@ -42,36 +42,50 @@
         <li><a class="title" href="index.html">Home</a></li>
         <li><a class="title" href="about.html">About</a></li>
         <li><a class="title" href="portfolio.html">Portfolio</a></li>
-        <li><a class="title" href="collections.html">Collections</a></li>
+        <li><a class="title" href="experience.html">Experience</a></li>
+        <li><a class="title" href="pricing.html">Pricing</a></li>
+        <li><a class="title" href="journal.html">Journal</a></li>
         <li><a class="title" href="contact.html">Contact</a></li>
       </ul>
-      <a class="btn" href="contact.html">Check your date</a>
+      <div class="menu-meta">
+        <a class="btn btn-small" href="contact.html">Check your date</a>
+        <div class="social">
+          <a href="https://www.instagram.com/yourhandle" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="0.9" fill="currentColor" stroke="none"/></svg></a>
+          <a href="mailto:hello@yourdomain.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg></a>
+        </div>
+      </div>
     </nav>
-    <div class="menu-photo"><img src="images/placeholders/portrait.svg" alt="" loading="lazy" /></div>
+    <div class="menu-photo"><img src="images/placeholders/portrait-mid.svg" alt="" loading="lazy" /></div>
   </div>
 </div>
 
 <main>
-  <!-- HERO: one strong horizontal photo (images/hero). Swap the img for a <video> if you have a film loop. -->
+  <!-- HERO: your strongest wide photo (images/hero). Add more <img> lines inside .hero-slides and they crossfade.
+       Have a film loop? Replace the .hero-slides block with: <video src="videos/hero.mp4" poster="images/hero/your-photo.jpg" muted loop playsinline autoplay></video> -->
   <section class="hero">
-    <img src="images/placeholders/wide.svg" alt="[Describe the hero photo]" />
+    <div class="hero-slides" data-slides>
+      <img class="active" src="images/placeholders/wide.svg" alt="[Describe the hero photo]" />
+    </div>
     <div class="hero-text">
-      <p class="hero-wordmark title">Studio Name</p>
+      <p class="hero-wordmark">Studio Name</p>
       <h1 class="label">[City] Wedding Photographer</h1>
     </div>
   </section>
 
-  <!-- STATEMENT: your headline, a photo collage, and the short version of why couples hire you -->
-  <section class="section alt">
+  <!-- STATEMENT: your headline, a photo collage, and the short version of why couples hire you.
+       The middle of the collage crossfades if you add more <img> lines to it. -->
+  <section class="statement">
     <div class="inner">
       <h2 class="statement-headline fade-up">
         <span class="title">Your headline</span> <span class="accent">with</span><br />
         <span class="title">your point of view</span>
       </h2>
       <div class="collage fade-up">
-        <img class="collage-side collage-left" src="images/placeholders/portrait.svg" alt="[Describe this photo]" loading="lazy" />
-        <img class="collage-main" src="images/placeholders/landscape.svg" alt="[Describe this photo]" />
-        <img class="collage-side collage-right" src="images/placeholders/portrait.svg" alt="[Describe this photo]" loading="lazy" />
+        <img class="collage-side collage-left" src="images/placeholders/portrait-dark.svg" alt="[Describe this photo]" loading="lazy" />
+        <div class="collage-main" data-slides>
+          <img class="active" src="images/placeholders/landscape.svg" alt="[Describe this photo]" />
+        </div>
+        <img class="collage-side collage-right" src="images/placeholders/portrait-mid.svg" alt="[Describe this photo]" loading="lazy" />
       </div>
       <div class="statement-copy fade-up">
         <p class="label">Wedding Photography</p>
@@ -86,11 +100,11 @@
   </section>
 
   <!-- MEET: your photo and a short intro -->
-  <section class="section">
+  <section class="meet">
     <div class="inner split">
-      <img class="split-photo fade-up" src="images/placeholders/portrait.svg" alt="[Your name], wedding photographer" loading="lazy" />
+      <img class="split-photo fade-up" src="images/placeholders/portrait-dark.svg" alt="[Describe this photo of you]" loading="lazy" />
       <div class="fade-up">
-        <p class="accent-label">Behind the camera</p>
+        <p class="accent-label">Behind the Camera</p>
         <h2 class="title">Meet [Name]</h2>
         <div class="body-copy">
           <p>[Who you are in two or three sentences: how you got into photography, how you work on a wedding day, and something human that couples will remember.]</p>
@@ -101,39 +115,63 @@
     </div>
   </section>
 
-  <!-- KIND WORDS: three short quotes from real couples, with their permission -->
-  <section class="section alt">
+  <!-- PRESS: publications and awards that really featured your work. Swap each name for a logo image
+       (images/press), or delete the whole section if you have none yet. -->
+  <section class="press">
     <div class="inner">
-      <p class="label center fade-up">Kind words</p>
+      <ul class="press-row">
+        <li><span class="press-name">[Publication]</span></li>
+        <li><span class="press-name">[Publication]</span></li>
+        <li><span class="press-name">[Publication]</span></li>
+        <li><span class="press-name">[Publication]</span></li>
+        <li><span class="press-name">[Award]</span></li>
+        <li><span class="press-name">[Award]</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- KIND WORDS: a photo of a real thank-you card, two real messages, and one review. With permission, always. -->
+  <section class="kw">
+    <div class="inner">
+      <p class="label fade-up">Kind words</p>
       <h2 class="kw-title fade-up"><span class="accent">Take it from</span> <span class="title">our couples</span></h2>
       <div class="kw-grid">
-        <blockquote class="kw-quote fade-up"><p>&ldquo;[A sentence or two from a real review. Pick the line about how the day felt, not just how the photos look.]&rdquo;</p><cite class="label">[First names]</cite></blockquote>
-        <blockquote class="kw-quote fade-up"><p>&ldquo;[A second review, ideally about something different: the timeline, the family photos, how calm you were.]&rdquo;</p><cite class="label">[First names]</cite></blockquote>
-        <blockquote class="kw-quote fade-up"><p>&ldquo;[A third review. Short is fine.]&rdquo;</p><cite class="label">[First names]</cite></blockquote>
-      </div>
-      <!-- AS FEATURED IN: only publications that have really featured your work.
-           Put logo files in images/press. No features yet? Delete this whole block. -->
-      <div class="press fade-up">
-        <p class="label">As featured in</p>
-        <div class="press-logos">
-          <span class="press-logo">[Publication]</span>
-          <span class="press-logo">[Publication]</span>
-          <span class="press-logo">[Publication]</span>
+        <figure class="kw-card fade-up">
+          <img src="images/placeholders/note.svg" alt="[What the card says, in a sentence]" loading="lazy" width="1600" height="1010" />
+          <figcaption class="caption">[First names], by post</figcaption>
+        </figure>
+        <div class="kw-stack">
+          <div class="kw-item fade-up">
+            <p class="kw-bubble"><!-- A real message a couple sent you after their wedding, word for word. -->Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+            <p class="caption">[First names]</p>
+          </div>
+          <div class="kw-item fade-up">
+            <p class="kw-bubble"><!-- A second message. Short is fine. -->Lorem ipsum dolor sit amet.</p>
+            <p class="caption">[First name]</p>
+          </div>
+          <div class="kw-item kw-review fade-up">
+            <p class="kw-stars" aria-label="Rated 5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+            <blockquote>
+              <p>&ldquo;Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.&rdquo;</p>
+              <cite class="caption">[Name], on Google</cite>
+            </blockquote>
+          </div>
         </div>
       </div>
+      <p class="kw-note fade-up">[Where the rest of your reviews live: Google, The Knot, Instagram.]<br /><a class="kw-all" href="contact.html">Check your date &rarr;</a></p>
     </div>
   </section>
 
   <!-- OFFERINGS: hover a line and the side photos change (set data-img-left / data-img-right) -->
-  <section class="section">
+  <section class="offerings">
     <div class="inner offerings-grid">
-      <img class="offer-img offer-img-left" src="images/placeholders/portrait.svg" alt="[Describe this photo]" loading="lazy" data-offer-left />
+      <img class="offer-img offer-img-left" src="images/placeholders/portrait-mid.svg" alt="[Describe this photo]" loading="lazy" data-offer-left />
       <div class="offer-list fade-up">
-        <a class="accent-label" href="portfolio.html">What we offer</a>
+        <p class="accent-label">Our Offerings</p>
         <ul>
-          <li><a class="title offer-item" href="portfolio.html" data-img-left="images/placeholders/portrait.svg" data-img-right="images/placeholders/portrait.svg">Weddings</a></li>
-          <li><a class="title offer-item" href="portfolio.html" data-img-left="images/placeholders/portrait.svg" data-img-right="images/placeholders/portrait.svg">Engagements</a></li>
-          <li><a class="title offer-item" href="portfolio.html" data-img-left="images/placeholders/portrait.svg" data-img-right="images/placeholders/portrait.svg">Elopements</a></li>
+          <li><a class="title offer-item" href="portfolio.html" data-img-left="images/placeholders/portrait-mid.svg" data-img-right="images/placeholders/portrait.svg">Weddings</a></li>
+          <li><a class="title offer-item" href="portfolio.html" data-img-left="images/placeholders/portrait-dark.svg" data-img-right="images/placeholders/portrait-mid.svg">Engagements</a></li>
+          <li><a class="title offer-item" href="portfolio.html" data-img-left="images/placeholders/portrait.svg" data-img-right="images/placeholders/portrait-dark.svg">Elopements</a></li>
         </ul>
         <a class="btn" href="contact.html">Connect with us</a>
       </div>
@@ -141,9 +179,9 @@
     </div>
   </section>
 
-  <!-- CALL TO ACTION: dark band over a photo -->
+  <!-- CALL TO ACTION: dark band over a wide photo (or a muted film loop) -->
   <section class="cta-band">
-    <img src="images/placeholders/wide.svg" alt="" loading="lazy" />
+    <img src="images/placeholders/wide-dark.svg" alt="" loading="lazy" />
     <div class="inner fade-up">
       <p class="label">For couples who</p>
       <h2 class="title">[Finish the sentence] <span class="accent">in</span><br />[your own words]</h2>
@@ -151,46 +189,112 @@
     </div>
   </section>
 
-  <!-- FREE GUIDE (lead magnet): for visitors who aren't ready to inquire yet.
-       Put the PDF in guides/ and link it on guide-thank-you.html. -->
-  <section class="section alt">
-    <div class="inner freebie">
-      <img class="freebie-photo fade-up" src="images/placeholders/portrait.svg" alt="[Describe this photo]" loading="lazy" />
+  <!-- FILMS: only if you offer films. Each frame links to a film; to play one in place, swap the <img> for a
+       Vimeo or YouTube <iframe>. Delete the whole section if you only shoot photographs. -->
+  <section class="films">
+    <div class="inner">
+      <h2 class="films-headline fade-up"><span class="accent">Our</span> <span class="title">signature<br />wedding films</span></h2>
+      <div class="films-grid fade-up">
+        <figure><a class="film-frame" href="portfolio.html"><img src="images/placeholders/film.svg" alt="[Describe this film still]" loading="lazy" /></a><figcaption class="film-title">[Couple]</figcaption></figure>
+        <figure><a class="film-frame" href="portfolio.html"><img src="images/placeholders/film.svg" alt="[Describe this film still]" loading="lazy" /></a><figcaption class="film-title">[Couple]</figcaption></figure>
+        <figure><a class="film-frame" href="portfolio.html"><img src="images/placeholders/film.svg" alt="[Describe this film still]" loading="lazy" /></a><figcaption class="film-title">[Couple]</figcaption></figure>
+      </div>
+      <p class="body-copy films-copy fade-up">[Two or three sentences on what a film adds that photographs can't: voices, movement, the sound of the room.]</p>
+      <a class="btn fade-up" href="experience.html">Learn more</a>
+    </div>
+  </section>
+
+  <!-- FREE GUIDE: a useful PDF in exchange for an email. Put the file in /guides. Delete the section if you have no guide. -->
+  <section class="freebie">
+    <div class="inner freebie-grid">
+      <img class="freebie-photo fade-up" src="images/placeholders/portrait-mid.svg" alt="[Describe this photo]" loading="lazy" />
       <div class="fade-up">
-        <p class="accent-label">Free guide</p>
-        <h2 class="title">[The 5 best engagement photo locations in your area]</h2>
+        <p class="label">Get our top resource</p>
+        <h2 class="title">The [Studio] <span class="accent">[Topic]</span> Guide</h2>
         <div class="body-copy"><p>[One or two sentences on what's inside and who it's for.]</p></div>
         <form class="form" name="guide" method="POST" action="guide-thank-you.html" data-netlify="true" netlify-honeypot="bot-field">
           <input type="hidden" name="form-name" value="guide" />
           <p class="hp" aria-hidden="true"><label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
           <div class="row">
-            <label><span>First name *</span><input type="text" name="name" required autocomplete="given-name" /></label>
-            <label><span>Email *</span><input type="email" name="email" required autocomplete="email" /></label>
+            <label><span class="sr-only">Name</span><input type="text" name="name" placeholder="Name" required autocomplete="given-name" /></label>
+            <label><span class="sr-only">Email address</span><input type="email" name="email" placeholder="Email address" required autocomplete="email" /></label>
           </div>
-          <label><span>Wedding date (if you know it)</span><input type="date" name="date" /></label>
-          <button class="btn btn-solid" type="submit">Send me the guide</button>
+          <button type="submit">Get the guide</button>
         </form>
       </div>
     </div>
   </section>
 
-  <!-- WEDDING STORIES: two staggered columns. Each card links to a page in /weddings -->
-  <section class="section">
+  <!-- JOURNAL: two staggered columns. Each card links to a page in /weddings -->
+  <section class="stories-section">
     <div class="inner">
       <div class="stories-head fade-up">
-        <h2><span class="accent">The</span> <span class="title">Weddings</span></h2>
-        <a class="view-all" href="portfolio.html">View all</a>
+        <h2><span class="accent">The</span> <span class="title">Journal</span></h2>
+        <a class="view-all" href="journal.html">View all</a>
       </div>
       <div class="stories">
-        <div>
-          <article class="story-card fade-up"><a href="weddings/sample-wedding.html"><img src="images/placeholders/portrait.svg" alt="[Couple] at [Venue]" loading="lazy" /><span class="accent-label">Real wedding</span><h3 class="title">[Couple] at [Venue]</h3></a></article>
-          <article class="story-card fade-up"><a href="weddings/sample-wedding.html"><img src="images/placeholders/portrait.svg" alt="[Couple] at [Venue]" loading="lazy" /><span class="accent-label">Real wedding</span><h3 class="title">[Couple] at [Venue]</h3></a></article>
+        <div class="stories-col">
+          <article class="story-card fade-up">
+            <a href="weddings/sample-wedding.html">
+              <img src="images/placeholders/portrait.svg" alt="[Describe this photo]" loading="lazy" />
+              <p class="accent-label">Real Wedding</p>
+              <h3 class="title">[Couple] at [Venue]</h3>
+            </a>
+          </article>
+          <article class="story-card fade-up">
+            <a href="weddings/sample-wedding.html">
+              <img src="images/placeholders/portrait-mid.svg" alt="[Describe this photo]" loading="lazy" />
+              <p class="accent-label">Real Wedding</p>
+              <h3 class="title">[Couple] at [Venue]</h3>
+            </a>
+          </article>
+          <article class="story-card fade-up">
+            <a href="weddings/sample-wedding.html">
+              <img src="images/placeholders/portrait-dark.svg" alt="[Describe this photo]" loading="lazy" />
+              <p class="accent-label">Real Wedding</p>
+              <h3 class="title">[Couple] at [Venue]</h3>
+            </a>
+          </article>
+          <article class="story-card fade-up">
+            <a href="weddings/sample-wedding.html">
+              <img src="images/placeholders/portrait.svg" alt="[Describe this photo]" loading="lazy" />
+              <p class="accent-label">Real Wedding</p>
+              <h3 class="title">[Couple] at [Venue]</h3>
+            </a>
+          </article>
         </div>
-        <div class="stories-col-stagger">
-          <article class="story-card fade-up"><a href="weddings/sample-wedding.html"><img src="images/placeholders/portrait.svg" alt="[Couple] at [Venue]" loading="lazy" /><span class="accent-label">Real wedding</span><h3 class="title">[Couple] at [Venue]</h3></a></article>
-          <article class="story-card fade-up"><a href="weddings/sample-wedding.html"><img src="images/placeholders/portrait.svg" alt="[Couple] at [Venue]" loading="lazy" /><span class="accent-label">Real wedding</span><h3 class="title">[Couple] at [Venue]</h3></a></article>
+        <div class="stories-col stories-col-stagger">
+          <article class="story-card fade-up">
+            <a href="weddings/sample-wedding.html">
+              <img src="images/placeholders/portrait-mid.svg" alt="[Describe this photo]" loading="lazy" />
+              <p class="accent-label">Real Wedding</p>
+              <h3 class="title">[Couple] at [Venue]</h3>
+            </a>
+          </article>
+          <article class="story-card fade-up">
+            <a href="weddings/sample-wedding.html">
+              <img src="images/placeholders/portrait-dark.svg" alt="[Describe this photo]" loading="lazy" />
+              <p class="accent-label">Real Wedding</p>
+              <h3 class="title">[Couple] at [Venue]</h3>
+            </a>
+          </article>
+          <article class="story-card fade-up">
+            <a href="weddings/sample-wedding.html">
+              <img src="images/placeholders/portrait.svg" alt="[Describe this photo]" loading="lazy" />
+              <p class="accent-label">Real Wedding</p>
+              <h3 class="title">[Couple] at [Venue]</h3>
+            </a>
+          </article>
+          <article class="story-card fade-up">
+            <a href="weddings/sample-wedding.html">
+              <img src="images/placeholders/portrait-mid.svg" alt="[Describe this photo]" loading="lazy" />
+              <p class="accent-label">Real Wedding</p>
+              <h3 class="title">[Couple] at [Venue]</h3>
+            </a>
+          </article>
         </div>
       </div>
+      <div class="stories-foot fade-up"><a class="view-all" href="journal.html">View all</a></div>
     </div>
   </section>
 </main>
@@ -198,26 +302,60 @@
 <!-- ===== FOOTER (same on every page) ===== -->
 <footer class="footer">
   <div class="inner">
-    <a class="footer-wordmark title" href="index.html">Studio Name</a>
-    <div class="ig-row">
-      <a href="https://www.instagram.com/yourhandle" target="_blank" rel="noopener"><img src="images/placeholders/square.svg" alt="[Describe this photo]" loading="lazy" /></a>
-      <a href="https://www.instagram.com/yourhandle" target="_blank" rel="noopener"><img src="images/placeholders/square.svg" alt="[Describe this photo]" loading="lazy" /></a>
-      <a href="https://www.instagram.com/yourhandle" target="_blank" rel="noopener"><img src="images/placeholders/square.svg" alt="[Describe this photo]" loading="lazy" /></a>
-      <a href="https://www.instagram.com/yourhandle" target="_blank" rel="noopener"><img src="images/placeholders/square.svg" alt="[Describe this photo]" loading="lazy" /></a>
-      <a href="https://www.instagram.com/yourhandle" target="_blank" rel="noopener"><img src="images/placeholders/square.svg" alt="[Describe this photo]" loading="lazy" /></a>
-      <a href="https://www.instagram.com/yourhandle" target="_blank" rel="noopener"><img src="images/placeholders/square.svg" alt="[Describe this photo]" loading="lazy" /></a>
+    <div class="footer-logo-row">
+      <a class="footer-wordmark" href="index.html">Studio Name</a>
     </div>
-    <nav class="footer-nav" aria-label="Footer">
-      <a href="index.html">Home</a>
-      <a href="about.html">About</a>
-      <a href="portfolio.html">Portfolio</a>
-      <a href="collections.html">Collections</a>
-      <a href="contact.html">Contact</a>
-      <a href="https://www.instagram.com/yourhandle" target="_blank" rel="noopener">Instagram</a>
+    <a class="ig-link" href="https://www.instagram.com/yourhandle" target="_blank" rel="noopener" aria-label="Follow Studio Name on Instagram">
+      <div class="ig-row">
+        <img src="images/placeholders/square-dark.svg" alt="[Describe this photo]" loading="lazy" />
+        <img src="images/placeholders/square.svg" alt="[Describe this photo]" loading="lazy" />
+        <img src="images/placeholders/square-mid.svg" alt="[Describe this photo]" loading="lazy" />
+        <img src="images/placeholders/square-dark.svg" alt="[Describe this photo]" loading="lazy" />
+        <img src="images/placeholders/square-mid.svg" alt="[Describe this photo]" loading="lazy" />
+        <img src="images/placeholders/square.svg" alt="[Describe this photo]" loading="lazy" />
+      </div>
+    </a>
+    <div class="footer-bottom">
+      <div class="footer-left">
+        <a href="index.html" aria-label="Studio Name home"><span class="monogram">SN</span></a>
+        <nav class="footer-nav" aria-label="Footer">
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="portfolio.html">Portfolio</a></li>
+          </ul>
+          <ul>
+            <li><a href="experience.html">Experience</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="journal.html">Journal</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-right">
+        <p class="tagline">[One short line about the photographs you make.]</p>
+        <div class="social">
+          <a href="https://www.instagram.com/yourhandle" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="0.9" fill="currentColor" stroke="none"/></svg></a>
+          <a href="mailto:hello@yourdomain.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <!-- Venues and places you want to be found for. Link each to its story or guide page, or delete the row. -->
+    <nav class="footer-links" aria-label="Venues and guides">
+      <a href="journal.html">[Venue]</a><span aria-hidden="true">&middot;</span>
+      <a href="journal.html">[Venue]</a><span aria-hidden="true">&middot;</span>
+      <a href="journal.html">[Venue]</a><span aria-hidden="true">&middot;</span>
+      <a href="journal.html">[Venue]</a><span aria-hidden="true">&middot;</span>
+      <a href="journal.html">[Venue]</a><span aria-hidden="true">&middot;</span>
+      <a href="journal.html">[Venue]</a>
     </nav>
-    <p class="tagline">[One short line about the photographs you make.]</p>
-    <p class="small">&copy; <span data-year>2026</span> Studio Name &middot; [City, State] wedding photographer</p>
+  </div>
+  <div class="site-credit">
+    <span>&copy; Studio Name <span data-year>2026</span></span>
+    <span aria-hidden="true">&nbsp;&middot;&nbsp;</span>
+    <span>[City, State] wedding photographer</span>
   </div>
 </footer>
+
 </body>
 </html>

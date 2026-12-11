@@ -1,6 +1,6 @@
 ---
 name: build
-description: "Builds a wedding or portrait photographer's own website in the current folder: home, about, portfolio, wedding stories, collections and contact, in plain HTML and CSS they own, using their words, photos, logo and brand. Use when a photographer asks to build, rebuild, redo or move their website (off Squarespace, Showit, Wix, Pixieset or WordPress), to continue a site this skill started, or to add a wedding story, change the brand, prepare photos or check the site before launch."
+description: "Builds a wedding or portrait photographer's own website in the current folder: home, about, portfolio, experience, pricing, journal, wedding stories and contact, in plain HTML and CSS they own, using their words, photos, logo and brand. Use when a photographer asks to build, rebuild, redo or move their website (off Squarespace, Showit, Wix, Pixieset or WordPress), to continue a site this skill started, or to add a wedding story, change the brand, prepare photos or check the site before launch."
 ---
 
 # Build a studio website
@@ -16,7 +16,7 @@ Run each script as one plain command with the full path written out and the proj
 - **One step at a time.** Say what you are about to do in a sentence, do it, show the result, ask one question. Never send a wall of options.
 - **Plain words.** Say "the file that holds your colors", not "CSS variables". Never ask them to read or edit code.
 - **Show, then ask.** Every visible change ends with the preview open on that page. Wait for a yes before the next phase.
-- **Never invent facts.** No made-up reviews, awards, publications, venues, years in business, prices or client names. If you do not have it, leave the `[bracketed placeholder]` and ask. This rule has no exceptions; a wrong fact on a business site costs them bookings.
+- **Never invent facts.** No made-up reviews, awards, publications, venues, years in business, prices or client names. If you do not have it, leave the `[bracketed placeholder]` and ask. Reviews and client messages start as lorem ipsum: each is replaced with real words, exactly as written, or its block is deleted. Never reword one, and never launch with filler left in. This rule has no exceptions; a wrong fact on a business site costs them bookings.
 - **Their voice, their words.** Start from what they already wrote. Tighten, do not rewrite. Show every line you change.
 - **No em dashes** in anything you write for the site.
 - **Nothing from Alex Knight Studio.** The layout is shared on purpose. Never copy text, photos, logos or client stories from alexknightstudio.com or any other photographer's site.
@@ -56,7 +56,7 @@ Read the reference file for a phase when you reach it, not before.
 | 1 | `setup` | Copy the template, start the preview, show them the empty site | below |
 | 2 | `profile` | Short interview, saved to `.studio/profile.json`, applied to every page | `references/profile.md` |
 | 3 | `words` | Bring their existing copy into `my-copy.md`, word for word | `references/words.md` |
-| 4 | `brand` | Three palettes and two font pairings to choose from, logo | `references/brand.md` |
+| 4 | `brand` | Three palettes and two font pairings to choose from, their own licensed font if they have one, logo | `references/brand.md` |
 | 5 | `photos` | Resize, rename, describe; originals untouched | `references/photos.md` |
 | 6 | `pages` | Home first, approved, then the rest | `references/pages.md` |
 | 7 | `stories` | One page per wedding, titled for the venue | `references/stories.md` |
@@ -74,7 +74,7 @@ python3 SKILL_DIR/scripts/studio.py init .
 This copies the template into `site/`, writes `CLAUDE.md`, `netlify.toml`, `.gitignore` and `.studio/state.json`, and makes `originals/`. It refuses to overwrite anything. Then:
 
 1. Start a preview of `site/`. Use the app's preview tools if you have them; otherwise run `python3 -m http.server 4173 --directory site` in the background and give them `http://localhost:4173`.
-2. Tell them what they are looking at: the layout with grey boxes where their photos go and bracketed notes where their words go. Nothing is online yet.
+2. Tell them what they are looking at: the layout with grey boxes where their photos go, bracketed notes where their words go, and lorem ipsum where reviews and client messages go. Nothing is online yet.
 3. Tell them the plan in one short list (the phase names in plain words) and that they can stop after any step and come back.
 
 ## Undo points
@@ -82,7 +82,7 @@ This copies the template into `site/`, writes `CLAUDE.md`, `netlify.toml`, `.git
 If `git` is available, `studio.py init` starts a repository. After each approved phase run:
 
 ```bash
-python3 SKILL_DIR/scripts/studio.py save "Brand chosen: warm stone palette, Cormorant and Jost"
+python3 SKILL_DIR/scripts/studio.py save "Brand chosen: warm stone palette, Cormorant and Albert Sans"
 ```
 
 Tell them once, early: "I save a copy of the site after every step, so we can always go back." When they dislike a change, offer to go back to the last save rather than patching on top. If git is missing, the script copies `site/` to `.studio/backups/` instead.

@@ -226,6 +226,12 @@ def cmd_apply_profile(root):
     if name:
         pairs.append(("Studio Name", name))
 
+    # the small mark in the corner of every page: initials from the studio name
+    skip = ("the", "and", "of", "by", "photography", "photo", "photos", "photographer", "studio", "studios",
+            "films", "film", "weddings", "wedding", "co", "company", "llc", "inc")
+    words = [w for w in re.findall(r"[A-Za-z0-9']+", name) if w.lower().strip("'") not in skip]
+    initials = "".join(w[0] for w in words[:2]).upper()
+
     def esc_html(v):
         return v.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
 
@@ -267,6 +273,11 @@ def cmd_apply_profile(root):
                 pos = m.end()
             out.append(swap(src[pos:], esc_html))
             new = "".join(out)
+            if initials and fn.endswith(".html"):
+                marked = new.replace('<span class="monogram">SN</span>', '<span class="monogram">%s</span>' % initials)
+                if marked != new:
+                    count[0] += 1
+                    new = marked
             if new != src:
                 with open(path, "w", encoding="utf-8") as f:
                     f.write(new)

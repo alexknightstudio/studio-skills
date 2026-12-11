@@ -13,6 +13,7 @@ import sys
 from html.parser import HTMLParser
 
 BRACKET = re.compile(r"\[[A-Za-z][^\]\n\[]{2,}\]")
+FILLER = re.compile(r"lorem ipsum|dolor sit amet|sed do eiusmod|ut enim ad minim|duis aute irure|excepteur sint|nisi ut aliquip", re.I)
 LEFTOVERS = ("Studio Name", "yourdomain", "yourhandle")
 RAW_EXT = (".psd", ".tif", ".tiff", ".dng", ".cr2", ".cr3", ".nef", ".arw", ".raf", ".orf", ".rw2", ".heic")
 HEAVY_KB, TOO_HEAVY_KB = 900, 2500
@@ -20,7 +21,11 @@ PAIRS = [("--color-ink", "--color-paper", 4.5, "text on the main background"),
          ("--color-ink-soft", "--color-paper", 4.5, "secondary text on the main background"),
          ("--color-ink", "--color-paper-alt", 4.5, "text on the alternating sections"),
          ("--color-ink-soft", "--color-paper-alt", 4.5, "secondary text on the alternating sections"),
-         ("--color-on-dark", "--color-dark", 4.5, "text on the dark bands")]
+         ("--color-on-dark", "--color-dark", 4.5, "text on the dark bands"),
+         ("--color-on-dark", "--color-dark-soft", 4.5, "text on the softer dark bands"),
+         ("--color-ink-soft", "--color-paper-deep", 4.5, "text in the footer"),
+         ("--color-ink-faint", "--color-paper-alt", 4.5, "small captions on the alternating sections"),
+         ("--color-ink-faint", "--color-paper-deep", 4.5, "small links in the footer")]
 
 
 class Page(HTMLParser):
@@ -183,6 +188,9 @@ def check(root):
         if found:
             shown = ", ".join(found[:4]) + (" and %d more" % (len(found) - 4) if len(found) > 4 else "")
             must.append("%s: %d unfilled placeholder%s: %s" % (rel, len(found), "" if len(found) == 1 else "s", shown))
+        if FILLER.search(visible):
+            must.append("%s: filler text (lorem ipsum) still in place. Each piece stands in for a real review or message: "
+                        "replace it word for word, with the couple's OK, or delete that block." % rel)
         for word in LEFTOVERS:
             n = src.count(word)
             if n:

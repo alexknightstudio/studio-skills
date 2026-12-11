@@ -20,7 +20,7 @@
 
 <!-- ===== HEADER + MENU (same on every page) ===== -->
 <button class="menu-btn" aria-label="Open menu" aria-expanded="false" data-menu-open><span></span><span></span></button>
-<a class="brand" href="../index.html">Studio Name</a>
+<a class="brand" href="../index.html" aria-label="Studio Name home" data-brand><span class="monogram">SN</span></a>
 <div class="menu" data-menu hidden>
   <button class="menu-close" aria-label="Close menu" data-menu-close>&times;</button>
   <div class="menu-grid">
@@ -29,117 +29,277 @@
         <li><a class="title" href="../index.html">Home</a></li>
         <li><a class="title" href="../about.html">About</a></li>
         <li><a class="title" href="../portfolio.html">Portfolio</a></li>
-        <li><a class="title" href="../collections.html">Collections</a></li>
+        <li><a class="title" href="../experience.html">Experience</a></li>
+        <li><a class="title" href="../pricing.html">Pricing</a></li>
+        <li><a class="title" href="../journal.html">Journal</a></li>
         <li><a class="title" href="../contact.html">Contact</a></li>
       </ul>
-      <a class="btn" href="../contact.html">Check your date</a>
+      <div class="menu-meta">
+        <a class="btn btn-small" href="../contact.html">Check your date</a>
+        <div class="social">
+          <a href="https://www.instagram.com/yourhandle" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="0.9" fill="currentColor" stroke="none"/></svg></a>
+          <a href="mailto:hello@yourdomain.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg></a>
+        </div>
+      </div>
     </nav>
-    <div class="menu-photo"><img src="../images/placeholders/portrait.svg" alt="" loading="lazy" /></div>
+    <div class="menu-photo"><img src="../images/placeholders/portrait-mid.svg" alt="" loading="lazy" /></div>
   </div>
 </div>
 
 <main>
-  <!-- STORY HERO: three photos side by side, title over the top -->
-  <section class="story-hero">
-    <img src="../images/placeholders/portrait.svg" alt="[Describe this photo]" />
-    <img src="../images/placeholders/portrait.svg" alt="[Describe this photo]" />
-    <img src="../images/placeholders/portrait.svg" alt="[Describe this photo]" />
-    <div class="story-hero-text">
-      <p class="label">Real wedding &middot; [Venue], [City]</p>
+<!-- ============================================================
+     ONE WEDDING STORY. Duplicate this file for each wedding you publish:
+     copy it, rename it (for example jane-and-sam-venue-name.html), then swap the
+     photos and words from top to bottom. Every block below says what goes in it.
+     Don't need a block? Delete it, from its comment to the next comment.
+     ============================================================ -->
+<article class="st-post">
+
+  <!-- HERO: the one photo that sums up the day, shown edge to edge with the title over it.
+       A wide (horizontal) photo works best. Title: lead with the venue name, then the couple.
+       Have a short film loop instead? Replace the <img> line with:
+       <video src="../videos/your-clip.mp4" poster="../images/weddings/your-photo.jpg" muted loop playsinline autoplay></video> -->
+  <header class="st-hero">
+    <img src="../images/placeholders/wide-dark.svg" alt="[Describe this photo]" />
+    <div class="st-hero-text">
+      <p class="label"><a href="../journal.html">Real wedding</a> &middot; [Venue], [City]</p>
       <h1 class="title">[A title with the venue name]: [Couple]</h1>
-      <p>[One sentence that sets the scene.]</p>
+      <p class="st-date">Married [Month day, year]</p>
+      <p class="st-excerpt">[One sentence that sets the scene.]</p>
     </div>
-  </section>
+  </header>
 
-  <article class="story-body">
-    <div class="narrow body-copy">
-      <p>[Open with the facts couples search for: names, date, venue, neighborhood, guest count, the palette. Then one line about why this day mattered to you.]</p>
-    </div>
+  <div class="inner">
 
-    <blockquote class="pull-quote narrow">
-      <p>&ldquo;[A line from the couple's review or thank-you note.]&rdquo;</p>
-      <cite>[Who said it]</cite>
-    </blockquote>
+    <!-- BYLINE: who photographed and wrote this, and where. One line. -->
+    <p class="st-byline">Photographed &amp; written by <a href="../about.html">[Your name]</a>, [City] wedding photographer, at [Venue].</p>
 
-    <div class="narrow"><h2 class="title">Getting ready at [place]</h2>
-      <div class="body-copy"><p>[What happened, who was there, the details that mattered.]</p></div></div>
-    <div class="photo-row three">
-      <img src="../images/placeholders/portrait.svg" alt="[Describe this photo]" loading="lazy" />
-      <img src="../images/placeholders/portrait.svg" alt="[Describe this photo]" loading="lazy" />
-      <img src="../images/placeholders/portrait.svg" alt="[Describe this photo]" loading="lazy" />
-    </div>
-    <div class="photo-row one"><img src="../images/placeholders/landscape.svg" alt="[Describe this photo]" loading="lazy" /></div>
-
-    <div class="narrow"><h2 class="title">The first look</h2>
-      <div class="body-copy"><p>[A short paragraph. Name the spot.]</p></div></div>
-    <div class="photo-row two">
-      <img src="../images/placeholders/portrait.svg" alt="[Describe this photo]" loading="lazy" />
-      <img src="../images/placeholders/portrait.svg" alt="[Describe this photo]" loading="lazy" />
+    <!-- FILM: the couple's wedding film. This is a still picture standing in for it.
+         To show a real film, replace the <img> line with your own file:
+         <video src="../videos/couple-film.mp4" poster="../images/weddings/film-still.jpg" controls playsinline></video>
+         or with the embed code from Vimeo or YouTube:
+         <iframe src="[the embed link Vimeo or YouTube gives you]" title="[Couple] wedding film" allow="fullscreen; picture-in-picture" loading="lazy"></iframe>
+         No film for this wedding? Delete this whole block. -->
+    <div class="st-film">
+      <div class="film-frame">
+        <img src="../images/placeholders/film.svg" alt="[Describe this photo]" loading="lazy" />
+      </div>
+      <p class="st-film-caption">[Couple]: the wedding film</p>
     </div>
 
-    <div class="narrow"><h2 class="title">The ceremony</h2>
-      <div class="body-copy"><p>[Traditions, the light, who cried first.]</p></div></div>
-    <div class="photo-row one"><img src="../images/placeholders/landscape.svg" alt="[Describe this photo]" loading="lazy" /></div>
-    <div class="photo-row four">
-      <img src="../images/placeholders/portrait.svg" alt="[Describe this photo]" loading="lazy" />
-      <img src="../images/placeholders/portrait.svg" alt="[Describe this photo]" loading="lazy" />
-      <img src="../images/placeholders/portrait.svg" alt="[Describe this photo]" loading="lazy" />
-      <img src="../images/placeholders/portrait.svg" alt="[Describe this photo]" loading="lazy" />
+    <!-- THE STORY: everything from here to the end of this <div> is the write-up.
+         <h2> is a chapter heading, <p> is a paragraph, and each "st-photos" block is a set of photos.
+         Add, remove or reorder chapters freely. -->
+    <div class="st-content">
+
+      <!-- OPENING: two short paragraphs before the first photos. -->
+      <p>[Open with the facts couples search for: names, date, venue, neighborhood, guest count, the palette.]</p>
+      <p>[Then one or two lines about why this day mattered to you.]</p>
+
+      <!-- PULL QUOTE: a line from the couple's review or thank-you note, with who said it.
+           Only use words they really wrote. No quote yet? Delete this block. -->
+      <blockquote>
+        <p><!-- A line from the couple's review or thank-you note. -->Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+        <cite>[Who said it]</cite>
+      </blockquote>
+
+      <!-- CHAPTER 1: heading, a short paragraph, then photos.
+           HOW PHOTOS WORK: each "st-row" is one row of photos, side by side at the same height.
+           Give every photo class="st-tall" (vertical) or class="st-wide" (horizontal).
+           Two to five photos per row looks best. On phones they stack one under the other. -->
+      <h2>Getting ready at [place]</h2>
+      <p>[What happened, who was there, the details that mattered.]</p>
+      <div class="st-photos">
+        <!-- a pair: two horizontal photos -->
+        <div class="st-row">
+          <img class="st-wide" src="../images/placeholders/landscape-light.svg" alt="[Describe this photo]" loading="lazy" />
+          <img class="st-wide" src="../images/placeholders/landscape.svg" alt="[Describe this photo]" loading="lazy" />
+        </div>
+        <!-- a row: three vertical photos and one horizontal -->
+        <div class="st-row">
+          <img class="st-tall" src="../images/placeholders/portrait-mid.svg" alt="[Describe this photo]" loading="lazy" />
+          <img class="st-tall" src="../images/placeholders/portrait.svg" alt="[Describe this photo]" loading="lazy" />
+          <img class="st-tall" src="../images/placeholders/portrait-dark.svg" alt="[Describe this photo]" loading="lazy" />
+          <img class="st-wide" src="../images/placeholders/landscape-light.svg" alt="[Describe this photo]" loading="lazy" />
+        </div>
+      </div>
+
+      <!-- CHAPTER 2 -->
+      <h2>The first look</h2>
+      <p>[A short paragraph. Name the spot.]</p>
+      <div class="st-photos">
+        <!-- a row: three vertical photos -->
+        <div class="st-row">
+          <img class="st-tall" src="../images/placeholders/portrait.svg" alt="[Describe this photo]" loading="lazy" />
+          <img class="st-tall" src="../images/placeholders/portrait-dark.svg" alt="[Describe this photo]" loading="lazy" />
+          <img class="st-tall" src="../images/placeholders/portrait-mid.svg" alt="[Describe this photo]" loading="lazy" />
+        </div>
+      </div>
+
+      <!-- CHAPTER 3 -->
+      <h2>The ceremony</h2>
+      <p>[Traditions, the light, who cried first.]</p>
+      <div class="st-photos">
+        <!-- full width: one horizontal photo alone in its row -->
+        <div class="st-row">
+          <img class="st-wide" src="../images/placeholders/landscape.svg" alt="[Describe this photo]" loading="lazy" />
+        </div>
+        <!-- a row: one horizontal photo and two vertical -->
+        <div class="st-row">
+          <img class="st-wide" src="../images/placeholders/landscape-light.svg" alt="[Describe this photo]" loading="lazy" />
+          <img class="st-tall" src="../images/placeholders/portrait-mid.svg" alt="[Describe this photo]" loading="lazy" />
+          <img class="st-tall" src="../images/placeholders/portrait.svg" alt="[Describe this photo]" loading="lazy" />
+        </div>
+      </div>
+
+      <!-- CHAPTER 4 -->
+      <h2>The party</h2>
+      <p>[Toasts, first dance, the moment the dance floor filled.]</p>
+      <div class="st-photos">
+        <!-- a row: a horizontal photo between two vertical ones -->
+        <div class="st-row">
+          <img class="st-tall" src="../images/placeholders/portrait-dark.svg" alt="[Describe this photo]" loading="lazy" />
+          <img class="st-wide" src="../images/placeholders/landscape-light.svg" alt="[Describe this photo]" loading="lazy" />
+          <img class="st-tall" src="../images/placeholders/portrait-mid.svg" alt="[Describe this photo]" loading="lazy" />
+        </div>
+        <!-- a pair: two horizontal photos to close -->
+        <div class="st-row">
+          <img class="st-wide" src="../images/placeholders/landscape.svg" alt="[Describe this photo]" loading="lazy" />
+          <img class="st-wide" src="../images/placeholders/landscape.svg" alt="[Describe this photo]" loading="lazy" />
+        </div>
+      </div>
+
+      <!-- PLANNING TIPS: two or three things you learned photographing here that would help the next couple.
+           Start each with a few words in bold. This is what couples searching for the venue want to read. -->
+      <h2>Planning tips for [Venue]</h2>
+      <p><strong>[The tip in a few words.]</strong> [Two sentences on why it matters at this venue: the light, the timing, the walk between rooms.]</p>
+      <p><strong>[The tip in a few words.]</strong> [Two sentences on why it matters at this venue.]</p>
+      <p><strong>[The tip in a few words.]</strong> [Two sentences on why it matters at this venue.]</p>
+
+      <!-- VENDORS: credit everyone who worked on the day, one per line. Link each name to their website:
+           <a href="[their website address]" target="_blank" rel="noopener">[Their name]</a>
+           Add or remove lines to fit. -->
+      <section class="st-vendors">
+        <h2>The vendors</h2>
+        <p>[One line thanking the people who made the day happen.]</p>
+        <ul>
+          <li><strong>Venue</strong> &middot; [Venue, with a link]</li>
+          <li><strong>Planner</strong> &middot; [Name, with a link]</li>
+          <li><strong>Florals</strong> &middot; [Name]</li>
+          <li><strong>Catering</strong> &middot; [Name]</li>
+          <li><strong>Dress</strong> &middot; [Designer]</li>
+          <li><strong>Hair &amp; makeup</strong> &middot; [Name]</li>
+          <li><strong>Music</strong> &middot; [Band or DJ]</li>
+          <li><strong>Photography</strong> &middot; Studio Name</li>
+        </ul>
+      </section>
+
+      <!-- CLOSING INVITATION: speak to the next couple planning a wedding at this venue and point them to your contact page. -->
+      <h2>Getting married at [Venue]?</h2>
+      <p>[Two sentences on what you know about this venue that helps a couple: where the light falls, which rooms to save for later.] <a href="../contact.html">Ask about your date</a>.</p>
+
+      <!-- QUESTIONS: three or four questions couples really ask about this venue, each with a straight answer.
+           Only write what you know to be true. Nothing to add? Delete this block. -->
+      <section class="st-faq">
+        <h2>[Venue]: questions we get</h2>
+        <h3>[A question couples ask about this venue?]</h3>
+        <p>[A straight answer in two or three sentences.]</p>
+        <h3>[A question about guest numbers, timing or rain plans?]</h3>
+        <p>[A straight answer in two or three sentences.]</p>
+        <h3>[Where are the best spots for photos here?]</h3>
+        <p>[Name the two or three places you always use, and when in the day they look best.]</p>
+      </section>
+
     </div>
 
-    <div class="narrow"><h2 class="title">The party</h2>
-      <div class="body-copy"><p>[Toasts, first dance, the moment the dance floor filled.]</p></div></div>
-    <div class="photo-row three">
-      <img src="../images/placeholders/portrait.svg" alt="[Describe this photo]" loading="lazy" />
-      <img src="../images/placeholders/portrait.svg" alt="[Describe this photo]" loading="lazy" />
-      <img src="../images/placeholders/portrait.svg" alt="[Describe this photo]" loading="lazy" />
+    <!-- CLOSING BUTTONS: back to all your stories on the left, your contact page on the right. -->
+    <div class="st-foot">
+      <a class="btn" href="../journal.html">Back to the journal</a>
+      <a class="btn" href="../contact.html">Inquire</a>
     </div>
 
-    <div class="narrow credits">
-      <h2 class="title">The team</h2>
-      <dl>
-        <dt>Venue</dt><dd>[Name, with a link]</dd>
-        <dt>Planner</dt><dd>[Name]</dd>
-        <dt>Florals</dt><dd>[Name]</dd>
-        <dt>Dress</dt><dd>[Designer]</dd>
-        <dt>Hair &amp; makeup</dt><dd>[Name]</dd>
-        <dt>Music</dt><dd>[Band or DJ]</dd>
-      </dl>
-    </div>
-  </article>
+    <!-- KEEP READING: three more stories. Each card links to another page in this folder:
+         change the link, the photo (vertical works best) and the title. -->
+    <aside class="st-more">
+      <h2 class="label">Keep reading</h2>
+      <div class="st-more-grid">
+        <a class="st-more-card" href="sample-wedding.html">
+          <img src="../images/placeholders/portrait-dark.svg" alt="[Describe this photo]" loading="lazy" />
+          <p class="st-more-kind">Real Wedding</p>
+          <h3 class="title">[Couple] at [Venue]</h3>
+        </a>
+        <a class="st-more-card" href="sample-wedding.html">
+          <img src="../images/placeholders/portrait.svg" alt="[Describe this photo]" loading="lazy" />
+          <p class="st-more-kind">Real Wedding</p>
+          <h3 class="title">[Couple] at [Venue]</h3>
+        </a>
+        <a class="st-more-card" href="sample-wedding.html">
+          <img src="../images/placeholders/portrait-mid.svg" alt="[Describe this photo]" loading="lazy" />
+          <p class="st-more-kind">Real Wedding</p>
+          <h3 class="title">[Couple] at [Venue]</h3>
+        </a>
+      </div>
+    </aside>
 
-  <section class="cta-band">
-    <img src="../images/placeholders/wide.svg" alt="" loading="lazy" />
-    <div class="inner fade-up">
-      <p class="label">Getting married at [Venue]?</p>
-      <h2 class="title">I'd love <span class="accent">to</span> hear about it</h2>
-      <a class="btn" href="../contact.html">Check your date</a>
-    </div>
-  </section>
+  </div>
+</article>
 </main>
 
 <!-- ===== FOOTER (same on every page) ===== -->
 <footer class="footer">
   <div class="inner">
-    <a class="footer-wordmark title" href="../index.html">Studio Name</a>
-    <div class="ig-row">
-      <a href="https://www.instagram.com/yourhandle" target="_blank" rel="noopener"><img src="../images/placeholders/square.svg" alt="[Describe this photo]" loading="lazy" /></a>
-      <a href="https://www.instagram.com/yourhandle" target="_blank" rel="noopener"><img src="../images/placeholders/square.svg" alt="[Describe this photo]" loading="lazy" /></a>
-      <a href="https://www.instagram.com/yourhandle" target="_blank" rel="noopener"><img src="../images/placeholders/square.svg" alt="[Describe this photo]" loading="lazy" /></a>
-      <a href="https://www.instagram.com/yourhandle" target="_blank" rel="noopener"><img src="../images/placeholders/square.svg" alt="[Describe this photo]" loading="lazy" /></a>
-      <a href="https://www.instagram.com/yourhandle" target="_blank" rel="noopener"><img src="../images/placeholders/square.svg" alt="[Describe this photo]" loading="lazy" /></a>
-      <a href="https://www.instagram.com/yourhandle" target="_blank" rel="noopener"><img src="../images/placeholders/square.svg" alt="[Describe this photo]" loading="lazy" /></a>
+    <div class="footer-logo-row">
+      <a class="footer-wordmark" href="../index.html">Studio Name</a>
     </div>
-    <nav class="footer-nav" aria-label="Footer">
-      <a href="../index.html">Home</a>
-      <a href="../about.html">About</a>
-      <a href="../portfolio.html">Portfolio</a>
-      <a href="../collections.html">Collections</a>
-      <a href="../contact.html">Contact</a>
-      <a href="https://www.instagram.com/yourhandle" target="_blank" rel="noopener">Instagram</a>
+    <a class="ig-link" href="https://www.instagram.com/yourhandle" target="_blank" rel="noopener" aria-label="Follow Studio Name on Instagram">
+      <div class="ig-row">
+        <img src="../images/placeholders/square-dark.svg" alt="[Describe this photo]" loading="lazy" />
+        <img src="../images/placeholders/square.svg" alt="[Describe this photo]" loading="lazy" />
+        <img src="../images/placeholders/square-mid.svg" alt="[Describe this photo]" loading="lazy" />
+        <img src="../images/placeholders/square-dark.svg" alt="[Describe this photo]" loading="lazy" />
+        <img src="../images/placeholders/square-mid.svg" alt="[Describe this photo]" loading="lazy" />
+        <img src="../images/placeholders/square.svg" alt="[Describe this photo]" loading="lazy" />
+      </div>
+    </a>
+    <div class="footer-bottom">
+      <div class="footer-left">
+        <a href="../index.html" aria-label="Studio Name home"><span class="monogram">SN</span></a>
+        <nav class="footer-nav" aria-label="Footer">
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../portfolio.html">Portfolio</a></li>
+          </ul>
+          <ul>
+            <li><a href="../experience.html">Experience</a></li>
+            <li><a href="../pricing.html">Pricing</a></li>
+            <li><a href="../journal.html">Journal</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-right">
+        <p class="tagline">[One short line about the photographs you make.]</p>
+        <div class="social">
+          <a href="https://www.instagram.com/yourhandle" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="0.9" fill="currentColor" stroke="none"/></svg></a>
+          <a href="mailto:hello@yourdomain.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <!-- Venues and places you want to be found for. Link each to its story or guide page, or delete the row. -->
+    <nav class="footer-links" aria-label="Venues and guides">
+      <a href="../journal.html">[Venue]</a><span aria-hidden="true">&middot;</span>
+      <a href="../journal.html">[Venue]</a><span aria-hidden="true">&middot;</span>
+      <a href="../journal.html">[Venue]</a><span aria-hidden="true">&middot;</span>
+      <a href="../journal.html">[Venue]</a><span aria-hidden="true">&middot;</span>
+      <a href="../journal.html">[Venue]</a><span aria-hidden="true">&middot;</span>
+      <a href="../journal.html">[Venue]</a>
     </nav>
-    <p class="tagline">[One short line about the photographs you make.]</p>
-    <p class="small">&copy; <span data-year>2026</span> Studio Name &middot; [City, State] wedding photographer</p>
+  </div>
+  <div class="site-credit">
+    <span>&copy; Studio Name <span data-year>2026</span></span>
+    <span aria-hidden="true">&nbsp;&middot;&nbsp;</span>
+    <span>[City, State] wedding photographer</span>
   </div>
 </footer>
 </body>
