@@ -12,7 +12,7 @@
       "name": "studio-website",
       "source": "./plugins/studio-website",
       "description": "Rebuilds a photographer's current website as plain files they own (same pages, look, words and addresses), or builds a fresh one on a finished layout, with their words, photos and brand. Plain HTML, no monthly platform.",
-      "version": "0.4.0",
+      "version": "0.4.1",
       "category": "photography"
     },
     {
@@ -25,8 +25,8 @@
     {
       "name": "studio-crm",
       "source": "./plugins/studio-crm",
-      "description": "A private client tracker Claude runs for a photography studio: every inquiry in one place, who is waiting on a reply, follow-ups when due, booked dates and balances, and reply drafts in the photographer's voice. Stays on their computer; never sends email.",
-      "version": "0.1.0",
+      "description": "A private client tracker Claude runs for a photography studio: every inquiry in one place, who is waiting on a reply, follow-ups when due, booked dates and balances, and reply drafts in the photographer's voice. Stays on their computer, with an optional locked copy of the dashboard on their own site; never sends email.",
+      "version": "0.2.0",
       "category": "photography"
     }
   ]

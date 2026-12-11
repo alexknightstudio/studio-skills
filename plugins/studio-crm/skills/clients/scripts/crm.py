@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Client tracker for the Studio CRM skill. Standard library only. Everything it writes stays in one
-private folder on this computer. It sends nothing to anyone and it never sends email.
+private folder on this computer, with one exception the photographer has to ask for: publish writes a
+locked page into their website folder. It makes no network connections and it never sends email.
 
   crm.py init <folder> ["Studio name"]            make the tracker folder (never inside a website folder)
   crm.py set <folder> <key> <value> [...]         change a setting: studio_name, sign_off, currency,
@@ -23,8 +24,20 @@ private folder on this computer. It sends nothing to anyone and it never sends e
   crm.py list <folder> [stage]                    one line per client
   crm.py import <folder> <file.csv>               bring in a form export or another system's export
   crm.py export <folder> [file.csv]               write every client to one CSV
-  crm.py dashboard <folder>                       write dashboard.html, one page to look at
+  crm.py dashboard <folder>                       write dashboard.html: today, pipeline, clients, booked dates, money
   crm.py status <folder>                          settings and counts
+
+Optional, and only when they ask to see the dashboard on their website or phone:
+  crm.py passphrase [--words 6]                   print a fresh random passphrase to save in a password manager
+  crm.py publish <folder> --site <website folder> [--force]
+                                                  write a locked copy of the dashboard to admin/index.html in the
+                                                  website folder. It opens only with the passphrase, which is asked
+                                                  for at a hidden prompt, or read from the STUDIO_ADMIN_PASSPHRASE
+                                                  environment variable, or from one line on standard input. It is
+                                                  never a command argument and is never saved. At least 14 characters.
+                                                  Leave out --site to publish to the same website folder again.
+  crm.py unpublish <folder> [--site <website folder>]
+                                                  remove that page and the search engine rules it added
 
 Fields for add and update: --name --partner --email --phone --type --date --venue --city --guests
 --budget --source --message --received. Dates are YYYY-MM-DD; other common formats are read too.
@@ -587,10 +600,9 @@ def cmd_money(root, who, package=None, price=None, paid=None, note=None, due=Non
     say("This only keeps the record. It does not send an invoice or take a payment.")
 
 
-def due_items(root, s):
-    """Return {section: [(client, text)]} for today's list."""
+def due_items(everyone, s):
+    """Return {section: [(client, text)]} for today's list, from the clients it is given."""
     out = {"Waiting on you": [], "Follow up": [], "Coming up": [], "Money": [], "Tidy up": []}
-    everyone = load_all(root)
     steps = s["follow_up_days"]
     for c in everyone:
         st, name = c.get("stage"), label(c)
@@ -671,7 +683,7 @@ def due_items(root, s):
 
 def cmd_due(root):
     s = settings_of(root)
-    items = due_items(root, s)
+    items = due_items(load_all(root), s)
     total = sum(len(v) for v in items.values())
     say("%s, %s" % (s["studio_name"] or "Client tracker", nice(TODAY.isoformat())))
     if not total:
@@ -909,16 +921,42 @@ def cmd_export(root, file=None):
 
 # ---------------------------------------------------------------- dashboard
 
-CSS = """
-:root{--ink:#1d2022;--soft:#565b5f;--muted:#8a8f93;--line:#dcdfe1;--paper:#fff;--bg:#f5f4f1;--warm:#8a4b2d;--good:#3f6b4c}
+CSS = r"""
+:root{--ink:#1d2022;--soft:#565b5f;--line:#dcdfe1;--paper:#fff;--bg:#f5f4f1;--warm:#8a4b2d;--good:#3f6b4c}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding:36px 28px 60px}
-.wrap{max-width:1500px;margin:0 auto}
-header{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap;border-bottom:1px solid var(--ink);padding-bottom:16px}
-h1{font:400 34px/1.1 Georgia,"Times New Roman",serif;letter-spacing:-.01em}
-h2{font:400 24px/1.2 Georgia,"Times New Roman",serif;margin:44px 0 14px}
-.when{color:var(--soft);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
-.sums{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:22px}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.skip{position:absolute;left:-999px;top:8px;z-index:5;background:var(--ink);color:#fff;padding:8px 14px}
+.skip:focus{left:8px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.app{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100vh}
+.side{background:var(--paper);border-right:1px solid var(--line);position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto;display:flex;flex-direction:column;padding:30px 0 22px}
+.brand{padding:0 24px 22px;border-bottom:1px solid var(--line)}
+h1{font:400 25px/1.15 Georgia,"Times New Roman",serif;letter-spacing:-.01em}
+.when{color:var(--soft);font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-top:8px}
+.menu{display:none;font:inherit;font-size:12px;letter-spacing:.12em;text-transform:uppercase;background:none;border:1px solid var(--ink);color:var(--ink);padding:9px 14px;cursor:pointer}
+#nav ul{list-style:none;padding:14px 0}
+#nav a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 21px;border-left:3px solid transparent;text-decoration:none}
+#nav a:hover{background:var(--bg)}
+#nav a[aria-current]{border-left-color:var(--ink);background:var(--bg);font-weight:600}
+.n{min-width:26px;padding:1px 8px;border-radius:11px;background:var(--bg);color:var(--soft);font-size:12px;font-weight:600;text-align:center;font-variant-numeric:tabular-nums}
+#nav a:hover .n,#nav a[aria-current] .n{background:var(--paper)}
+#nav a .n.warm{background:var(--warm);color:#fff}
+.foot{margin-top:auto;padding:18px 24px 0;color:var(--soft);font-size:12.5px;line-height:1.5}
+.foot button{display:block;margin-top:12px;font:inherit;font-size:12px;letter-spacing:.12em;text-transform:uppercase;background:none;border:1px solid var(--soft);color:var(--ink);padding:8px 14px;cursor:pointer}
+main{min-width:0;padding:38px 40px 64px}
+.view{max-width:1500px;scroll-margin-top:24px}
+.view:focus{outline:none}
+.view+.view{margin-top:60px}
+.js .view{display:none;margin-top:0;scroll-margin-top:100vh}
+.js .view.on{display:block}
+h2{font:400 31px/1.15 Georgia,"Times New Roman",serif;letter-spacing:-.01em;margin-bottom:20px}
+h3.part{font:400 21px/1.2 Georgia,"Times New Roman",serif;margin:38px 0 12px}
+.lede{color:var(--soft);margin:-10px 0 20px}
+.sums{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:22px}
 .sum{background:var(--paper);border:1px solid var(--line);padding:16px 18px}
 .sum b{display:block;font:400 30px/1.1 Georgia,"Times New Roman",serif}
 .sum span{display:block;margin-top:6px;color:var(--soft);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
@@ -929,23 +967,117 @@ h2{font:400 24px/1.2 Georgia,"Times New Roman",serif;margin:44px 0 14px}
 .box li{list-style:none;padding:8px 0;border-top:1px solid var(--line);font-size:14.5px}
 .box li:first-of-type{border-top:0}
 .quiet{color:var(--soft)}
-.pipe{display:grid;grid-template-columns:repeat(8,minmax(170px,1fr));gap:12px;overflow-x:auto;padding-bottom:8px}
+.pipe{display:grid;grid-template-columns:repeat(8,minmax(150px,1fr));gap:12px;overflow-x:auto;padding-bottom:8px}
 .col h3{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);border-bottom:1px solid var(--ink);padding-bottom:8px;margin-bottom:10px}
 .card{background:var(--paper);border:1px solid var(--line);padding:12px 13px;margin-bottom:9px}
 .card.you{border-left:3px solid var(--warm)}
 .card b{display:block;font:400 17px/1.25 Georgia,"Times New Roman",serif}
 .card span{display:block;color:var(--soft);font-size:13px;margin-top:3px}
-.card em{display:block;font-style:normal;font-size:12px;margin-top:7px;color:var(--warm)}
-.card em.ok{color:var(--good)}
-.none{color:var(--muted);font-size:13px}
+.card em,td em{display:block;font-style:normal;font-size:12px;margin-top:7px;color:var(--warm)}
+.card em.ok,td em.ok{color:var(--good)}
+td em{margin-top:2px}
+.none{color:var(--soft);font-size:13px}
+.tools{display:none;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.js .tools{display:flex}
+.tools label{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.tools input{font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:0;background:var(--paper);color:var(--ink);width:320px;max-width:100%}
+.tools span{color:var(--soft);font-size:13px}
 .scroll{overflow-x:auto}
 table{width:100%;min-width:640px;border-collapse:collapse;background:var(--paper);border:1px solid var(--line)}
 th,td{text-align:left;padding:10px 14px;border-top:1px solid var(--line);font-size:14.5px;vertical-align:top}
-th{border-top:0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);font-weight:600}
+th{border-top:0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);font-weight:600;white-space:nowrap}
+th button{all:unset;cursor:pointer}
+th button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+th[aria-sort] button::after{content:" \2191"}
+th[aria-sort=descending] button::after{content:" \2193"}
 td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+td[data-v],td.nw{white-space:nowrap}
+#everyone{min-width:940px}
+td small{display:block;color:var(--soft);font-size:13px}
 tr.month td{background:var(--bg);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
-footer{margin-top:44px;color:var(--soft);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
-@media(max-width:900px){body{padding:24px 16px 48px}.sums{grid-template-columns:repeat(2,1fr)}h1{font-size:28px}.pipe{grid-template-columns:repeat(8,78vw)}}
+tfoot td{font-weight:600;border-top:1px solid var(--ink)}
+@media(max-width:860px){
+.app{display:block}
+.side{position:static;height:auto;overflow:visible;border-right:0;border-bottom:1px solid var(--line);padding:14px 16px;flex-direction:row;flex-wrap:wrap;align-items:center;gap:0 12px}
+.brand{flex:1;min-width:0;padding:0;border:0}
+h1{font-size:21px}
+.when{margin-top:3px;font-size:11px}
+.js .menu{display:block}
+#nav,.foot{flex-basis:100%}
+#nav ul{padding:12px 0 0}
+#nav a{padding:11px 4px;border-left:0;border-top:1px solid var(--line)}
+#nav a[aria-current],#nav a:hover{background:none}
+.foot{margin:0;padding:12px 4px 4px}
+.js #nav,.js .foot{display:none}
+.js .side.open #nav,.js .side.open .foot{display:block}
+main{padding:24px 16px 48px}
+h2{font-size:27px}
+.sums{grid-template-columns:repeat(2,1fr)}
+.pipe{grid-template-columns:repeat(8,78vw)}
+}
+@media print{.side,.tools,.skip{display:none!important}.app{display:block}.js .view{display:block;margin-top:40px}}
+"""
+
+# Runs once the page is on screen. Without it the page still works: every view shows, one under the other.
+SCRIPT = r"""
+function start(){
+  var d=document,side=d.querySelector('.side'),menu=d.querySelector('.menu');
+  var views=[].slice.call(d.querySelectorAll('.view')),links=[].slice.call(d.querySelectorAll('#nav a'));
+  d.documentElement.className+=' js';
+  function shut(){side.className='side';menu.setAttribute('aria-expanded','false');}
+  function show(moved){
+    var id=location.hash.slice(1),known=false;
+    views.forEach(function(v){if(v.id===id)known=true;});
+    if(!known)id=views[0].id;
+    views.forEach(function(v){v.className=v.id===id?'view on':'view';});
+    links.forEach(function(a){
+      if(a.getAttribute('href')==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+    });
+    shut();
+    window.scrollTo(0,0);
+    if(moved)d.getElementById(id).focus({preventScroll:true});
+  }
+  window.addEventListener('hashchange',function(){show(true);});
+  links.forEach(function(a){a.addEventListener('click',function(){if(a.getAttribute('href')===location.hash)show(true);});});
+  menu.addEventListener('click',function(){
+    if(side.className==='side'){side.className='side open';menu.setAttribute('aria-expanded','true');}else shut();
+  });
+  d.addEventListener('keydown',function(e){if(e.key==='Escape'&&side.className!=='side'){shut();menu.focus();}});
+  show(false);
+  var lock=d.querySelector('[data-lock]');
+  if(lock)lock.addEventListener('click',function(){location.reload();});
+  var table=d.getElementById('everyone');
+  if(!table)return;
+  var body=table.tBodies[0],rows=[].slice.call(body.rows),q=d.getElementById('q'),shown=d.getElementById('shown');
+  var heads=[].slice.call(table.tHead.rows[0].cells);
+  function count(n){
+    shown.textContent=n===rows.length?rows.length+(rows.length===1?' client':' clients'):n+' of '+rows.length+' shown';
+  }
+  q.addEventListener('input',function(){
+    var t=q.value.replace(/^\s+|\s+$/g,'').toLowerCase(),n=0;
+    rows.forEach(function(r){var hit=!t||r.textContent.toLowerCase().indexOf(t)>-1;r.hidden=!hit;if(hit)n++;});
+    count(n);
+  });
+  function val(r,i){var c=r.cells[i],v=c.getAttribute('data-v');return v===null?c.textContent.toLowerCase():v;}
+  heads.forEach(function(th,i){
+    var b=d.createElement('button');
+    b.type='button';b.textContent=th.textContent;b.title='Sort by '+th.textContent.toLowerCase();
+    th.textContent='';th.appendChild(b);
+    b.addEventListener('click',function(){
+      var up=th.getAttribute('aria-sort')!=='ascending',num=th.hasAttribute('data-num');
+      heads.forEach(function(h){h.removeAttribute('aria-sort');});
+      th.setAttribute('aria-sort',up?'ascending':'descending');
+      rows.sort(function(a,z){
+        var x=val(a,i),y=val(z,i),c;
+        if(x===''||y==='')return x===y?0:(x===''?1:-1);
+        c=num?parseFloat(x)-parseFloat(y):(x<y?-1:(x>y?1:0));
+        return up?c:-c;
+      });
+      rows.forEach(function(r){body.appendChild(r);});
+    });
+  });
+  count(rows.length);
+}
 """
 
 
@@ -953,26 +1085,86 @@ def esc(v):
     return html.escape(str(v if v is not None else ""))
 
 
-def cmd_dashboard(root):
-    s = settings_of(root)
-    everyone = load_all(root)
-    items = due_items(root, s)
+def full_names(c):
+    a, b = str(c.get("name") or "").strip(), str(c.get("partner") or "").strip()
+    return "%s and %s" % (a, b) if a and b else (a or label(c))
+
+
+def public_copy(c, n):
+    """What the published page may know about one client: names, dates, the place, the stage, the package,
+    the price and what is still owed. Email, phone, the inquiry message, notes, history, budget, guest count
+    and where they came from are left behind, so they are not in the page even in locked form."""
+    m = c.get("money") or {}
+    out = {"id": "c%d" % n, "name": str(c.get("name") or "").strip() or "No name saved",
+           "partner": str(c.get("partner") or "").strip(), "follow_ups": c.get("follow_ups") or 0,
+           "stage_dates": dict(c.get("stage_dates") or {})}
+    for k in ("date", "venue", "city", "stage", "ball", "ball_since", "last_contact", "call"):
+        out[k] = c.get(k) or ""
+    out["money"] = {"package": m.get("package") or "", "price": m.get("price") or 0,
+                    "balance_due": m.get("balance_due") or "",
+                    "payments": [{"amount": p.get("amount", 0)} for p in m.get("payments", [])]}
+    return out
+
+
+def build_views(s, everyone, published=False):
+    """The sidebar and the five views as one piece of HTML. The local dashboard shows it as it is; the
+    published admin page carries the same thing locked. Returns the HTML and the number waiting on you."""
+    items = due_items(everyone, s)
     year = TODAY.year
+    studio = s["studio_name"] or "Your studio"
+
+    def price_of(c):
+        return (c.get("money") or {}).get("price") or 0
+
+    def paid_of(c):
+        return sum(p.get("amount", 0) for p in (c.get("money") or {}).get("payments", []))
+
+    def where(c):
+        return ", ".join(x for x in (c.get("venue"), c.get("city")) if x)
+
     booked = [c for c in everyone if c.get("stage") in ("booked", "shot", "delivered", "reviewed")]
     this_year = [c for c in booked if (c.get("date") or "").startswith(str(year))]
-    value = sum((c.get("money") or {}).get("price") or 0 for c in this_year)
-    owed = sum(balance(c) for c in booked if (c.get("money") or {}).get("price") and balance(c) > 0)
+    owing = sorted((c for c in booked if price_of(c) and balance(c) > 0),
+                   key=lambda c: ((c.get("money") or {}).get("balance_due") or "9999", c.get("date") or "9999"))
+    owed = sum(balance(c) for c in owing)
     open_now = [c for c in everyone if c.get("stage") in OPEN]
     on_you = len(items["Waiting on you"])
+    with_date = sorted((c for c in booked if as_date(c.get("date"))), key=lambda c: c["date"])
+    dated = [c for c in with_date if as_date(c["date"]).year >= year]
+    upcoming = [c for c in dated if as_date(c["date"]) >= TODAY]
+    lost = len([c for c in everyone if c.get("stage") == "lost"])
+    flagged = {c["id"] for rows in (items["Waiting on you"], items["Follow up"]) for c, _ in rows}
+
+    # ---- the sidebar
+    nav = [("today", "Today", on_you, "waiting on you", on_you > 0),
+           ("pipeline", "Pipeline", len(open_now), "open inquiries", False),
+           ("clients", "Clients", len(everyone), "clients in total", False),
+           ("dates", "Booked dates", len(upcoming), "booked dates still to come", False),
+           ("money", "Money", len(owing), "with a balance still to pay", False)]
+    h = ['<a class="skip" href="#main">Skip to the page</a><div class="app"><header class="side">',
+         '<div class="brand"><h1>%s</h1><p class="when">Clients, %s</p></div>' % (esc(studio), esc(nice(TODAY.isoformat()))),
+         '<button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>',
+         '<nav id="nav" aria-label="Sections"><ul>']
+    for key, name, n, what, warm in nav:
+        h.append('<li><a href="#%s"><span>%s</span><span class="n%s">%d<span class="vh"> %s</span></span></a></li>'
+                 % (key, esc(name), " warm" if warm else "", n, esc(what)))
+    h.append('</ul></nav>')
+    if published:
+        h.append('<p class="foot">A snapshot as of %s. It does not update by itself: ask Claude to publish the admin page '
+                 'again, then put your site online again.<button type="button" data-lock>Lock</button></p>'
+                 % esc(nice(TODAY.isoformat())))
+    else:
+        h.append('<p class="foot">Private. This page is a file on your computer and is not online. '
+                 'To refresh it, ask Claude to show you the dashboard.</p>')
+    h.append('</header><main id="main">')
+
+    # ---- today
     sums = [(str(on_you), "waiting on you"), (str(len(open_now)), "open inquiries"),
-            (str(len(this_year)), "booked for %d" % year), (cash(s, value), "booked value, %d" % year),
+            (str(len(this_year)), "booked for %d" % year),
+            (cash(s, sum(price_of(c) for c in this_year)), "booked value, %d" % year),
             (cash(s, owed), "still to collect")]
-    h = ['<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">',
-         '<meta name="robots" content="noindex,nofollow"><title>%s clients</title><style>%s</style></head><body><div class="wrap">'
-         % (esc(s["studio_name"] or "Studio"), CSS),
-         '<header><h1>%s</h1><p class="when">Clients, %s</p></header>' % (esc(s["studio_name"] or "Your studio"), esc(nice(TODAY.isoformat()))),
-         '<div class="sums">' + "".join('<div class="sum"><b>%s</b><span>%s</span></div>' % (esc(a), esc(b)) for a, b in sums) + '</div>',
-         '<h2>Today</h2>']
+    h.append('<section class="view" id="today" tabindex="-1"><h2>Today</h2><div class="sums">'
+             + "".join('<div class="sum"><b>%s</b><span>%s</span></div>' % (esc(a), esc(b)) for a, b in sums) + '</div>')
     if not any(items.values()):
         h.append('<p class="quiet">Nobody is waiting on you and nothing is due.</p>')
     else:
@@ -983,15 +1175,16 @@ def cmd_dashboard(root):
                     " you" if section == "Waiting on you" else "", esc(section),
                     "".join("<li>%s</li>" % esc(text) for _, text in rows)))
         h.append('</div>')
-    h.append('<h2>Pipeline</h2><div class="pipe">')
-    flagged = {c["id"] for rows in (items["Waiting on you"], items["Follow up"]) for c, _ in rows}
+    h.append('</section>')
+
+    # ---- pipeline
+    h.append('<section class="view" id="pipeline" tabindex="-1"><h2>Pipeline</h2><div class="pipe">')
     for st in STAGES[:-1]:
         group = sorted((c for c in everyone if c.get("stage") == st), key=lambda c: c.get("date") or "9999")
         h.append('<div class="col"><h3><span>%s</span><span>%d</span></h3>' % (esc(st), len(group)))
         if not group:
             h.append('<p class="none">Nobody here.</p>')
         for c in group:
-            where = ", ".join(x for x in (c.get("venue"), c.get("city")) if x)
             if c["id"] in flagged:
                 tag = '<em>%s</em>' % ("Your turn" if c.get("ball") == "you" else "Follow up")
             elif st in OPEN:
@@ -1000,47 +1193,425 @@ def cmd_dashboard(root):
                 tag = ""
             h.append('<div class="card%s"><b>%s</b><span>%s</span>%s%s</div>' % (
                 " you" if c["id"] in flagged else "", esc(label(c)), esc(nice(c["date"]) if c.get("date") else "No date yet"),
-                "<span>%s</span>" % esc(where) if where else "", tag))
+                "<span>%s</span>" % esc(where(c)) if where(c) else "", tag))
         h.append('</div>')
-    h.append('</div>')
-    ahead_rows = sorted((c for c in booked if as_date(c.get("date")) and as_date(c["date"]).year >= year), key=lambda c: c["date"])
-    h.append('<h2>Booked dates</h2>')
-    if not ahead_rows:
+    h.append('</div></section>')
+
+    # ---- clients: everyone, in one table that can be searched and sorted
+    h.append('<section class="view" id="clients" tabindex="-1"><h2>Clients</h2><p class="lede">%d client%s in total, %d marked lost.</p>'
+             % (len(everyone), "" if len(everyone) == 1 else "s", lost))
+    if not everyone:
+        h.append('<p class="quiet">Nobody in the tracker yet.</p>')
+    else:
+        h.append('<div class="tools"><label for="q">Search</label><input id="q" type="search" autocomplete="off" '
+                 'placeholder="A name, a venue, a stage"><span id="shown" aria-live="polite"></span></div>'
+                 '<div class="scroll"><table id="everyone"><thead><tr><th aria-sort="ascending">Client</th><th data-num>Stage</th>'
+                 '<th>Date</th><th>Where</th><th>Package</th><th class="r" data-num>Price</th><th class="r" data-num>Balance</th>'
+                 '<th>Last contact</th></tr></thead><tbody>')
+        for c in sorted(everyone, key=lambda c: full_names(c).lower()):
+            m = c.get("money") or {}
+            st = c.get("stage") or ""
+            left = balance(c)
+            reach = ", ".join(x for x in (c.get("email"), c.get("phone")) if x) if not published else ""
+            if c["id"] in flagged:
+                turn = '<em>%s</em>' % ("Your turn" if c.get("ball") == "you" else "Follow up")
+            elif st in OPEN:
+                turn = '<em class="ok">Waiting on them</em>'
+            else:
+                turn = ""
+            h.append('<tr><td>%s%s</td><td data-v="%d">%s%s</td><td data-v="%s">%s</td><td>%s</td><td>%s</td>'
+                     '<td class="r" data-v="%s">%s</td><td class="r" data-v="%s">%s</td><td data-v="%s">%s</td></tr>' % (
+                         esc(full_names(c)), "<small>%s</small>" % esc(reach) if reach else "",
+                         STAGES.index(st) if st in STAGES else len(STAGES), esc(st), turn,
+                         esc(c.get("date") or ""), esc(nice(c["date"])) if c.get("date") else "",
+                         esc(where(c)), esc(m.get("package") or ""),
+                         esc(m.get("price") or ""), esc(cash(s, m["price"])) if m.get("price") else "",
+                         esc(max(left, 0)) if m.get("price") else "",
+                         esc(("Paid" if left <= 0 else cash(s, left))) if m.get("price") else "",
+                         esc(c.get("last_contact") or ""), esc(nice(c["last_contact"])) if c.get("last_contact") else ""))
+        h.append('</tbody></table></div>')
+    h.append('</section>')
+
+    # ---- booked dates
+    h.append('<section class="view" id="dates" tabindex="-1"><h2>Booked dates</h2>')
+    if not dated:
         h.append('<p class="quiet">No booked dates saved for %d or later.</p>' % year)
     else:
-        h.append('<div class="scroll"><table><tr><th>Date</th><th>Client</th><th>Where</th><th>Package</th><th class="r">Price</th><th class="r">Balance</th></tr>')
+        h.append('<p class="lede">%d still to come.</p>' % len(upcoming))
+        h.append('<div class="scroll"><table><thead><tr><th>Date</th><th>Client</th><th>Where</th><th>Package</th>'
+                 '<th class="r">Price</th><th class="r">Balance</th></tr></thead><tbody>')
         month = None
-        for c in ahead_rows:
+        for c in dated:
             d = as_date(c["date"])
             if (d.year, d.month) != month:
                 month = (d.year, d.month)
                 h.append('<tr class="month"><td colspan="6">%s %d</td></tr>' % (MONTHS[d.month - 1].capitalize(), d.year))
             m = c.get("money") or {}
             left = balance(c)
-            h.append('<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td class="r">%s</td><td class="r">%s</td></tr>' % (
-                esc(nice(c["date"])), esc(label(c)), esc(", ".join(x for x in (c.get("venue"), c.get("city")) if x)),
-                esc(m.get("package") or ""), esc(cash(s, m["price"]) if m.get("price") else ""),
+            h.append('<tr><td class="nw">%s</td><td>%s</td><td>%s</td><td>%s</td><td class="r">%s</td><td class="r">%s</td></tr>' % (
+                esc(nice(c["date"])), esc(label(c)), esc(where(c)), esc(m.get("package") or ""),
+                esc(cash(s, m["price"]) if m.get("price") else ""),
                 esc(("Paid" if left <= 0 else cash(s, left)) if m.get("price") else "")))
-        h.append('</table></div>')
-    years = sorted({as_date(c["date"]).year for c in ahead_rows})
-    if years:
-        h.append('<h2>By year</h2><div class="scroll"><table><tr><th>Year</th><th class="r">Booked</th><th class="r">Booked value</th>'
-                 '<th class="r">Received</th><th class="r">Still to collect</th></tr>')
+        h.append('</tbody></table></div>')
+    h.append('</section>')
+
+    # ---- money
+    h.append('<section class="view" id="money" tabindex="-1"><h2>Money</h2><p class="lede">A record of what you have told Claude. '
+             'Nothing here sends an invoice or takes a payment.</p>')
+    years = sorted({as_date(c["date"]).year for c in with_date})
+    if not years:
+        h.append('<p class="quiet">No booked clients with a date yet.</p>')
+    else:
+        h.append('<h3 class="part">By year</h3><div class="scroll"><table><thead><tr><th>Year</th><th class="r">Booked</th>'
+                 '<th class="r">Booked value</th><th class="r">Received</th><th class="r">Still to collect</th></tr></thead><tbody>')
         for y in years:
-            group = [c for c in ahead_rows if as_date(c["date"]).year == y]
-            total = sum((c.get("money") or {}).get("price") or 0 for c in group)
-            got = sum(p.get("amount", 0) for c in group for p in (c.get("money") or {}).get("payments", []))
-            left = sum(balance(c) for c in group if (c.get("money") or {}).get("price") and balance(c) > 0)
+            group = [c for c in with_date if as_date(c["date"]).year == y]
+            left = sum(balance(c) for c in group if price_of(c) and balance(c) > 0)
             h.append('<tr><td>%d</td><td class="r">%d</td><td class="r">%s</td><td class="r">%s</td><td class="r">%s</td></tr>'
-                     % (y, len(group), esc(cash(s, total)), esc(cash(s, got)), esc(cash(s, left))))
-        h.append('</table></div>')
-    lost = len([c for c in everyone if c.get("stage") == "lost"])
-    h.append('<footer>Private. This page is a file on your computer and is not online. %d client%s in total, %d marked lost. '
-             'To refresh it, ask Claude to show you the dashboard.</footer></div></body></html>'
-             % (len(everyone), "" if len(everyone) == 1 else "s", lost))
-    write_text(paths(root)["dashboard"], "\n".join(h))
+                     % (y, len(group), esc(cash(s, sum(price_of(c) for c in group))),
+                        esc(cash(s, sum(paid_of(c) for c in group))), esc(cash(s, left))))
+        h.append('</tbody></table></div>')
+    h.append('<h3 class="part">Who owes what</h3>')
+    if not owing:
+        h.append('<p class="quiet">Nobody has a balance to pay.</p>')
+    else:
+        h.append('<div class="scroll"><table><thead><tr><th>Client</th><th>Date</th><th>Package</th><th class="r">Price</th>'
+                 '<th class="r">Paid</th><th class="r">Balance</th><th>Balance due</th></tr></thead><tbody>')
+        for c in owing:
+            m = c.get("money") or {}
+            n = days_until(m.get("balance_due"))
+            if n is None:
+                due = '<em>No due date saved</em>'
+            elif n < 0:
+                due = '%s<em>Was due %s</em>' % (esc(nice(m["balance_due"])), esc(ago(-n)))
+            else:
+                due = '%s<small>%s</small>' % (esc(nice(m["balance_due"])), esc(ahead(n).capitalize()))
+            h.append('<tr><td>%s</td><td class="nw">%s</td><td>%s</td><td class="r">%s</td><td class="r">%s</td><td class="r">%s</td><td class="nw">%s</td></tr>' % (
+                esc(label(c)), esc(nice(c["date"])) if c.get("date") else "", esc(m.get("package") or ""),
+                esc(cash(s, m["price"])), esc(cash(s, paid_of(c))), esc(cash(s, balance(c))), due))
+        h.append('</tbody><tfoot><tr><td colspan="5">Still to collect</td><td class="r">%s</td><td></td></tr></tfoot></table></div>'
+                 % esc(cash(s, owed)))
+    h.append('</section></main></div>')
+    return "\n".join(h), on_you
+
+
+def cmd_dashboard(root):
+    s = settings_of(root)
+    everyone = load_all(root)
+    body, on_you = build_views(s, everyone)
+    page = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+            '<meta name="robots" content="noindex,nofollow"><title>%s clients</title><style>%s</style></head><body>\n%s\n'
+            '<script>%sstart();</script></body></html>\n' % (esc(s["studio_name"] or "Studio"), CSS, body, SCRIPT))
+    write_text(paths(root)["dashboard"], page)
     say("Wrote %s" % os.path.abspath(paths(root)["dashboard"]))
     say("%d clients. %d waiting on you." % (len(everyone), on_you))
+
+
+# ---------------------------------------------------------------- the locked admin page
+
+KDF_ROUNDS = 600000                       # PBKDF2-HMAC-SHA256 rounds; the page tells the browser the same number
+LOCK_LABEL = "studio-crm admin v1"        # bound into the lock, so a page made for something else will not open
+LOCK_MARK = '<meta name="generator" content="studio-crm locked page">'
+PAD_TO = 65536                            # the locked data is padded up to a multiple of this many bytes
+MIN_PASSPHRASE = 14
+ENV_PASSPHRASE = "STUDIO_ADMIN_PASSPHRASE"
+RULE_START, RULE_END = "# studio-crm admin page: start", "# studio-crm admin page: end"
+HEADER_RULE = [RULE_START, "/admin/*", "  X-Robots-Tag: noindex, nofollow", "  Cache-Control: no-store", RULE_END]
+
+LOCK_CSS = r"""
+.lock{max-width:400px;margin:0 auto;padding:18vh 24px 60px}
+.lock h1{font-size:32px;margin-bottom:26px}
+.lock label{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin-bottom:8px}
+.lock input{display:block;width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--ink);border-radius:0;background:var(--paper);color:var(--ink)}
+.lock button{display:block;width:100%;margin-top:14px;font:inherit;font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:14px;border:0;background:var(--ink);color:#fff;cursor:pointer}
+.lock button[disabled]{opacity:.6;cursor:default}
+#err{min-height:22px;margin-top:14px;color:var(--warm);font-size:14px}
+.fine{margin-top:22px;color:var(--soft);font-size:13px}
+"""
+
+# The unlock step, in the browser's own built-in cryptography: PBKDF2-HMAC-SHA256 turns the passphrase
+# into a 256-bit key, and AES-256-GCM opens the box only if that key is right. The key and the passphrase
+# live in this tab's memory and nowhere else: nothing is saved, and nothing is sent.
+LOCK_SCRIPT = r"""
+(function(){
+  var d=document,form=d.getElementById('unlock'),field=d.getElementById('pass'),go=d.getElementById('go'),err=d.getElementById('err');
+  function bytes(s){var b=atob(s),a=new Uint8Array(b.length),i;for(i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a;}
+  function wait(on){go.disabled=on;go.textContent=on?'Unlocking':'Unlock';}
+  window.addEventListener('pageshow',function(e){if(e.persisted)location.reload();});
+  if(!(window.crypto&&crypto.subtle&&window.TextEncoder)){
+    err.textContent='This page only unlocks on a secure address (one that starts with https) in an up to date browser.';
+    go.disabled=true;return;
+  }
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var pass=field.value.normalize('NFKC').replace(/^\s+|\s+$/g,''),enc=new TextEncoder();
+    if(!pass)return;
+    err.textContent='';wait(true);
+    crypto.subtle.importKey('raw',enc.encode(pass),'PBKDF2',false,['deriveKey']).then(function(base){
+      return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:bytes(BOX.salt),iterations:BOX.rounds},base,{name:'AES-GCM',length:256},false,['decrypt']);
+    }).then(function(key){
+      return crypto.subtle.decrypt({name:'AES-GCM',iv:bytes(BOX.nonce),additionalData:enc.encode(BOX.label),tagLength:128},key,bytes(BOX.data));
+    }).then(function(plain){
+      field.value='';
+      try{
+        var inside=JSON.parse(new TextDecoder().decode(plain)),app=d.getElementById('app');
+        app.innerHTML=inside.html;d.title=inside.title;
+        d.getElementById('lock').hidden=true;app.hidden=false;
+        start();
+      }catch(x){wait(false);err.textContent='The page unlocked but could not be shown. Ask Claude to publish it again.';}
+    },function(){
+      wait(false);err.textContent='That passphrase did not unlock this page. Check it and try again.';field.select();
+    });
+  });
+})();
+"""
+
+
+def read_passphrase():
+    """The passphrase comes from the environment, from one line on standard input, or from a hidden prompt.
+    It is never taken as a command argument, never printed and never written to any file."""
+    import getpass
+    import unicodedata
+    given = os.environ.get(ENV_PASSPHRASE)
+    if given is None and sys.stdin is None:
+        given = ""
+    if given is None and not sys.stdin.isatty():
+        try:                                                   # do not wait for ever on a pipe nobody writes to
+            import select
+            waiting = select.select([sys.stdin], [], [], 5)[0]
+        except (ImportError, OSError, ValueError):
+            waiting = True                                     # no way to peek on this system: just read
+        given = sys.stdin.readline().rstrip("\r\n") if waiting else ""
+    if given is None:
+        given = getpass.getpass("Passphrase for the admin page (what you type stays hidden): ")
+        if getpass.getpass("Type it once more: ") != given:
+            fail("the two did not match. Nothing was written.")
+    given = unicodedata.normalize("NFKC", given).strip()
+    if not given:
+        fail("no passphrase was given. Run this in a terminal to be asked for one, or set %s for this one command. "
+             "Nothing was written." % ENV_PASSPHRASE)
+    if len(given) < MIN_PASSPHRASE:
+        fail("that passphrase is too short. It needs at least %d characters, because anyone can download the locked "
+             "page and try guesses. For a good one, run: crm.py passphrase. Nothing was written." % MIN_PASSPHRASE)
+    if len(set(given)) < 6:
+        fail("that passphrase repeats too few characters to be safe. For a good one, run: crm.py passphrase. "
+             "Nothing was written.")
+    return given
+
+
+def lock_box(plain, passphrase):
+    """Lock some bytes with a passphrase. Standard parts only: PBKDF2-HMAC-SHA256 for the key and AES-256-GCM
+    for the lock, with a fresh random salt and nonce every time."""
+    import base64
+    import hashlib
+    import secrets
+    import gcm
+    if not gcm.self_test():
+        fail("the encryption check did not pass on this computer, so nothing was locked or written. "
+             "Run: python3 gcm.py (it sits beside crm.py) and report what it prints.")
+    salt, nonce = secrets.token_bytes(16), secrets.token_bytes(12)
+    key = hashlib.pbkdf2_hmac("sha256", passphrase.encode("utf-8"), salt, KDF_ROUNDS, 32)
+    data = gcm.encrypt(key, nonce, plain, LOCK_LABEL.encode("utf-8"))
+
+    def b64(raw):
+        return base64.b64encode(raw).decode("ascii")
+
+    return {"label": LOCK_LABEL, "rounds": KDF_ROUNDS, "salt": b64(salt), "nonce": b64(nonce), "data": b64(data)}
+
+
+def locked_page(s, everyone, passphrase):
+    """The whole admin page: an unlock screen in plain sight and everything else locked."""
+    body, _ = build_views(s, [public_copy(c, n) for n, c in enumerate(everyone, 1)], published=True)
+    inside = {"title": "%s clients" % (s["studio_name"] or "Studio"), "html": body, "pad": ""}
+    size = len(json.dumps(inside, ensure_ascii=False).encode("utf-8"))
+    inside["pad"] = " " * (-size % PAD_TO)                     # so the file size says little about how many clients
+    box = lock_box(json.dumps(inside, ensure_ascii=False).encode("utf-8"), passphrase)
+    policy = "default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    return ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n'
+            '<meta name="robots" content="noindex, nofollow">\n' + LOCK_MARK + '\n'
+            '<meta name="referrer" content="no-referrer">\n<meta http-equiv="Content-Security-Policy" content="' + policy + '">\n'
+            '<link rel="icon" href="data:,">\n<title>Studio admin</title><style>' + CSS + LOCK_CSS + '</style></head><body>\n'
+            '<main class="lock" id="lock"><h1>Studio admin</h1>\n'
+            '<form id="unlock"><input type="text" autocomplete="username" value="Studio admin" readonly hidden><label for="pass">Passphrase</label>'
+            '<input id="pass" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" required>'
+            '<button type="submit" id="go">Unlock</button><p id="err" role="alert"></p></form>\n'
+            '<noscript><p class="fine">This page needs JavaScript switched on to unlock.</p></noscript>\n'
+            '<p class="fine">A private page. What you type here stays in this browser: it is not sent anywhere and not remembered.</p></main>\n'
+            '<div id="app" hidden></div>\n'
+            '<script>var BOX=' + json.dumps(box) + ';' + SCRIPT + LOCK_SCRIPT + '</script></body></html>\n')
+
+
+def site_folder(path):
+    """The folder that gets published: the one with index.html in it. A website project folder is fine too;
+    its site folder is used."""
+    here = os.path.abspath(path)
+    if not os.path.isdir(here):
+        fail("there is no folder at %s." % here)
+    inner = os.path.join(here, "site")
+    if not os.path.isfile(os.path.join(here, "index.html")) and os.path.isfile(os.path.join(inner, "index.html")):
+        here = inner
+    if not os.path.isfile(os.path.join(here, "index.html")):
+        fail("%s does not look like a website folder: there is no index.html in it. Give the folder that gets published." % here)
+    return here
+
+
+def read_text(path):
+    with open(path, encoding="utf-8") as f:
+        return f.read()
+
+
+def without_rule(text):
+    """Take our marked lines back out of a _headers or robots.txt file. Returns (text, whether any were there)."""
+    lines = text.split("\n")
+    out, skipping, found, last = [], False, False, False
+    for i, line in enumerate(lines):
+        if line.strip() == RULE_START:
+            skipping = found = True
+            continue
+        if skipping:
+            if line.strip() == RULE_END:
+                skipping = False
+                last = not any(x.strip() for x in lines[i + 1:])
+            continue
+        out.append(line)
+    if skipping:
+        return text, False                                     # no end marker: someone edited it, leave it alone
+    cleaned = "\n".join(out)
+    if found and last:
+        cleaned = cleaned.rstrip("\n") + "\n"
+    return cleaned, found
+
+
+def add_rules(site):
+    """Ask search engines to stay away from /admin/, once, in the files this site already has."""
+    done = []
+    path = os.path.join(site, "_headers")
+    if os.path.isfile(path):
+        text = read_text(path)
+        if RULE_START in text:
+            done.append("_headers already tells search engines and caches to leave /admin/ alone.")
+        elif re.search(r"(?m)^/admin(/\*?)?\s*$", text):
+            done.append("_headers already has its own rule for /admin, so it was left as it is.")
+        else:
+            write_text(path, (text.rstrip("\n") + "\n\n" if text.strip() else "") + "\n".join(HEADER_RULE) + "\n")
+            done.append("Added a rule to _headers: search engines are told not to list /admin/, and browsers not to keep a copy.")
+    else:
+        done.append("There is no _headers file in this site, so the page relies on its own do-not-list tag.")
+    path = os.path.join(site, "robots.txt")
+    if os.path.isfile(path):
+        text = read_text(path)
+        if RULE_START in text or re.search(r"(?im)^\s*Disallow:\s*/admin/?\s*$", text):
+            done.append("robots.txt already keeps crawlers out of /admin/.")
+        else:
+            lines = text.split("\n")
+            star = [i for i, line in enumerate(lines) if re.match(r"(?i)\s*User-agent:\s*\*\s*$", line)]
+            if star:
+                lines[star[0] + 1:star[0] + 1] = [RULE_START, "Disallow: /admin/", RULE_END]
+                text = "\n".join(lines)
+            else:
+                text = (text.rstrip("\n") + "\n\n" if text.strip() else "") + "\n".join(
+                    [RULE_START, "User-agent: *", "Disallow: /admin/", RULE_END]) + "\n"
+            write_text(path, text)
+            done.append("Added Disallow: /admin/ to robots.txt.")
+    return done
+
+
+def remove_rules(site):
+    done = []
+    for name in ("_headers", "robots.txt"):
+        path = os.path.join(site, name)
+        if os.path.isfile(path):
+            cleaned, found = without_rule(read_text(path))
+            if found:
+                write_text(path, cleaned)
+                done.append("Took the /admin/ rule back out of %s." % name)
+    return done
+
+
+def save_setting(root, **changes):
+    """Change keys in the saved settings without touching the rest. A value of None removes the key."""
+    path = paths(root)["settings"]
+    s = read_json(path, {}) or {}
+    for k, v in changes.items():
+        if v is None:
+            s.pop(k, None)
+        else:
+            s[k] = v
+    write_json(path, s)
+
+
+def cmd_publish(root, site=None, force=False):
+    s = settings_of(root)
+    if not (site or s.get("admin_site")):
+        fail("say which website folder the admin page goes in: crm.py publish <folder> --site <website folder>")
+    site = site_folder(site or s["admin_site"])
+    here = os.path.abspath(root)
+    try:
+        overlap = os.path.commonpath([here, site]) in (here, site)
+    except ValueError:
+        overlap = False                                        # different drives
+    if overlap:
+        fail("the tracker and the website folder overlap. The tracker must stay outside the website folder; "
+             "only the locked page goes in. Nothing was written.")
+    folder = os.path.join(site, "admin")
+    page = os.path.join(folder, "index.html")
+    if os.path.exists(folder) and not os.path.isdir(folder):
+        fail("%s exists and is not a folder. Nothing was written." % folder)
+    if os.path.isfile(page) and LOCK_MARK not in read_text(page) and not force:
+        fail("%s already exists and was not made by this tool, so it was left alone. If it is safe to replace, "
+             "run the same command again with --force." % page)
+    everyone = load_all(root)
+    passphrase = read_passphrase()
+    text = locked_page(s, everyone, passphrase)
+    passphrase = None
+    os.makedirs(folder, exist_ok=True)
+    write_text(page, text)
+    notes = add_rules(site)
+    save_setting(root, admin_site=site, admin_published=TODAY.isoformat())
+    say("Wrote the locked admin page: %s" % page)
+    say("It is a snapshot as of %s, %d client%s. It holds names, dates, venues, stages, packages, prices and balances. "
+        "Email addresses, phone numbers, messages and notes are not in it." % (nice(TODAY.isoformat()), len(everyone), "" if len(everyone) == 1 else "s"))
+    for line in notes:
+        say(line)
+    say("It goes online the next time this site is published, at /admin/ on the site's address. It is not in the menu "
+        "or the sitemap; keep it that way.")
+    say("The passphrase is saved nowhere by this tool. If it is lost it cannot be recovered: publish again with a new one.")
+    say("It does not update by itself. After changes, run publish again and put the site online again.")
+
+
+def cmd_unpublish(root, site=None):
+    s = settings_of(root)
+    if not (site or s.get("admin_site")):
+        fail("no admin page is recorded for this tracker. If one exists, say where: crm.py unpublish <folder> --site <website folder>")
+    site = site_folder(site or s["admin_site"])
+    folder = os.path.join(site, "admin")
+    page = os.path.join(folder, "index.html")
+    if os.path.isfile(page):
+        if LOCK_MARK not in read_text(page):
+            fail("%s was not made by this tool, so it was left alone." % page)
+        os.remove(page)
+        try:
+            os.rmdir(folder)
+        except OSError:
+            pass                                               # other files live there; leave them
+        say("Removed %s" % page)
+    else:
+        say("There was no admin page in %s." % site)
+    for line in remove_rules(site):
+        say(line)
+    save_setting(root, admin_site=None, admin_published=None)
+    say("The copy that is already online stays there until this site is published again. Do that now to take it down.")
+
+
+def cmd_passphrase(words=6):
+    import secrets
+    from words import WORDS
+    if not 5 <= words <= 10:
+        fail("ask for between 5 and 10 words.")
+    say("-".join(secrets.choice(WORDS) for _ in range(words)))
+    say("")
+    say("%d words picked at random. Save it in a password manager now: this tool keeps no copy, and a lost passphrase "
+        "cannot be recovered (you would publish the admin page again with a new one)." % words)
 
 
 def cmd_status(root):
@@ -1066,6 +1637,9 @@ def cmd_status(root):
         % (s["reply_within_days"], " and ".join(str(d) for d in s["follow_up_days"]), s["cold_after_days"]))
     say("Balance due %d days before the date. Review ask %d days after delivery."
         % (s["balance_due_days_before"], s["review_after_days"]))
+    if s.get("admin_published"):
+        say("Admin page: a locked snapshot from %s is in %s. It does not update by itself; publish again after changes."
+            % (nice(s["admin_published"]), s.get("admin_site", "the website folder")))
 
 
 # ---------------------------------------------------------------- entry
@@ -1108,6 +1682,9 @@ def main(argv):
     p = sub.add_parser("list"); p.add_argument("folder"); p.add_argument("stage", nargs="?")
     p = sub.add_parser("import"); p.add_argument("folder"); p.add_argument("file")
     p = sub.add_parser("export"); p.add_argument("folder"); p.add_argument("file", nargs="?")
+    p = sub.add_parser("publish"); p.add_argument("folder"); p.add_argument("--site"); p.add_argument("--force", action="store_true")
+    p = sub.add_parser("unpublish"); p.add_argument("folder"); p.add_argument("--site")
+    p = sub.add_parser("passphrase"); p.add_argument("--words", type=int, default=6)
     a = top.parse_args(argv[1:])
     if a.today:
         TODAY = as_date(parse_date(a.today)) or TODAY
@@ -1151,6 +1728,12 @@ def main(argv):
         return cmd_dashboard(a.folder)
     if c == "status":
         return cmd_status(a.folder)
+    if c == "publish":
+        return cmd_publish(a.folder, a.site, a.force)
+    if c == "unpublish":
+        return cmd_unpublish(a.folder, a.site)
+    if c == "passphrase":
+        return cmd_passphrase(a.words)
     say(__doc__)
     sys.exit(1)
 

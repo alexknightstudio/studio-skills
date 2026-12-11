@@ -32,6 +32,10 @@ PAIRS = [("--color-ink", "--color-paper", 4.5, "text on the main background"),
          ("--color-detail", "--color-band", 4.5, "small italic notes on the kind-words color band"),
          ("--color-detail", "--color-band-alt", 4.5, "small italic notes on the menu and the closing color band")]
 
+# The Client Tracker skill can put one locked page in a site (admin/index.html). It is only an unlock
+# screen, so it has no menu, footer or search description on purpose, and it is left out of the page checks.
+LOCKED_MARK = 'name="generator" content="studio-crm locked page"'
+
 
 class Page(HTMLParser):
     def __init__(self):
@@ -145,7 +149,7 @@ def check(root):
     if not os.path.isdir(site):
         return {"must": ["There is no 'site' folder here."], "should": [], "notes": [], "pages": 0}
 
-    pages, all_files = {}, []
+    pages, all_files, locked = {}, [], []
     for folder, dirs, files in os.walk(site):
         dirs[:] = [d for d in dirs if d != "node_modules"]
         for fn in files:
@@ -155,6 +159,9 @@ def check(root):
             if fn.endswith(".html"):
                 with open(p, encoding="utf-8", errors="replace") as f:
                     src = f.read()
+                if LOCKED_MARK in src:
+                    locked.append(rel)
+                    continue
                 pg = Page()
                 try:
                     pg.feed(src)
@@ -337,6 +344,8 @@ def check(root):
         with open(os.path.join(site, "robots.txt"), encoding="utf-8") as f:
             if not re.search(r"^\s*Sitemap:", f.read(), re.M):
                 should.append("robots.txt has no Sitemap line yet. Add it at launch.")
+    for rel in locked:
+        notes.append("%s is the locked admin page from the Client Tracker. It is not checked here. Keep it out of the menu and the sitemap." % rel)
     stories = [r for r in pages if r.startswith("weddings/")]
     if "weddings/sample-wedding.html" in pages and len(stories) > 1:
         should.append("weddings/sample-wedding.html is still there. Delete it now that real stories exist.")

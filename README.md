@@ -93,7 +93,9 @@ If Claude does not pick it up, type `/studio-crm:clients`. Claude asks four shor
 
 > Show me the dashboard.
 
-Everything is kept as plain files in that folder on your computer. Nothing is uploaded, and Claude drafts replies for you to send; it never sends them itself. The page with screenshots is at [learn.alexknightstudio.com/skills/crm](https://learn.alexknightstudio.com/skills/crm).
+Everything is kept as plain files in that folder on your computer. Nothing is uploaded unless you ask for it, and Claude drafts replies for you to send; it never sends them itself.
+
+Want the dashboard on your phone? Say "Put the dashboard on my site." Claude writes a locked copy to `/admin` on your own website. It is encrypted and opens only with your passphrase, it leaves out emails, phone numbers and notes, and it is a snapshot that changes when you publish it again. A lost passphrase cannot be recovered, so keep it in your password manager. The page with screenshots is at [learn.alexknightstudio.com/skills/crm](https://learn.alexknightstudio.com/skills/crm).
 
 ## Built a site with this?
 

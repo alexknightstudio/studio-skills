@@ -1,8 +1,8 @@
 {
   "name": "studio-crm",
   "displayName": "Client Tracker",
-  "version": "0.1.0",
-  "description": "A private client tracker that Claude runs for a photography studio: every inquiry in one place, who is waiting on a reply, follow-ups when they are due, booked dates and balances, and reply drafts in the photographer's own voice. The data stays on their computer.",
+  "version": "0.2.0",
+  "description": "A private client tracker that Claude runs for a photography studio: every inquiry in one place, who is waiting on a reply, follow-ups when they are due, booked dates and balances, and reply drafts in the photographer's own voice. The data stays on their computer; if they ask, a locked copy of the dashboard can go on their own website.",
   "author": {
     "name": "Alex Knight",
     "url": "https://learn.alexknightstudio.com"
