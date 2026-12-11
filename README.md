@@ -72,7 +72,7 @@ If Claude does not pick it up, type `/studio-story:make`. Claude asks for the fa
 
 ## Built a site with this?
 
-I would love to see it. Tag [@alexknighteducation](https://www.instagram.com/alexknighteducation) on Instagram or send the link at [learn.alexknightstudio.com/skills](https://learn.alexknightstudio.com/skills#show). The skill sends nothing to anyone on its own, so this is the only way I find out.
+I would love to see it. Tag [@alexknighteducation](https://www.instagram.com/alexknighteducation) on Instagram when you post it. The skill sends nothing to anyone on its own, so this is the only way I find out.
 
 ## What the website skill does for you
 
