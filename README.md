@@ -6,7 +6,8 @@ Each skill is separate. Install one or all of them; none needs another.
 
 | Skill | What it does | Status |
 |---|---|---|
-| **Studio Website** (`studio-website`) | Builds your own website: home, about, portfolio, experience, pricing, journal, wedding stories and contact, with your words, photos and brand. Plain files you own, no monthly platform. | Ready to test |
+| **Studio Website** (`studio-website`) | Rebuilds the website you already have as plain files you own: same pages, same look, same words, same addresses, no monthly platform. Or builds a fresh one on a finished layout (home, about, portfolio, experience, pricing, journal, wedding stories, contact). | Ready to test |
+| **Wedding Story** (`studio-story`) | Turns one delivered wedding into a finished blog post: photos chosen in the order of the day, sized, named and described, and a write-up titled for the venue. Works with any website. | Ready to test |
 | Booking | Your own scheduling page for client calls | Planned |
 | Inquiries and admin | A private page listing every inquiry from your site | Planned |
 | Gallery delivery | Private client galleries on your own storage | Planned |
@@ -15,8 +16,9 @@ Each skill is separate. Install one or all of them; none needs another.
 
 - [Claude Code](https://claude.com/claude-code) (after the one-time install below, the desktop app is all you need)
 - A paid Claude plan
-- An empty folder on your computer for the website
-- Your photos exported from Lightroom, and your current website address if you have one
+- An empty folder on your computer
+- For the website: your current website address if you have one, and your photos exported from Lightroom
+- For a wedding story: 40 to 80 photos from one wedding, exported from Lightroom
 
 ## Install
 
@@ -30,19 +32,29 @@ claude plugin marketplace add alexknightstudio/studio-skills
 claude plugin install studio-website@studio-skills
 ```
 
+For the Wedding Story skill, also paste:
+
+```
+claude plugin install studio-story@studio-skills
+```
+
 Already inside Claude Code in a terminal? The same two lines work there with a slash: `/plugin marketplace add alexknightstudio/studio-skills`, then `/plugin install studio-website@studio-skills`.
 
-The skill is then available everywhere you use Claude Code on that computer, including the Code tab of the Claude desktop app.
+The skills are then available everywhere you use Claude Code on that computer, including the Code tab of the Claude desktop app.
 
 ## Use
 
-Open an empty folder in Claude Code and say:
+### Your website
 
-> Build my photography website.
+Open an empty folder in Claude Code and say one of these:
+
+> Rebuild my website. It's at janedoephoto.com.
+
+> Build me a new photography website.
 
 If Claude does not pick the skill up on its own, type `/studio-website:build`.
 
-Claude sets up the site, shows it to you in a preview, and takes you through it one step at a time: your details, your words, your brand, your photos, the pages, your wedding stories, a full check, and going live. You can stop after any step and pick it up another day.
+**Rebuild** brings the site you have across as it is: Claude reads your current pages, then rebuilds each one to match, with your words, photos, colors and page addresses, and shows you old next to new. **New** starts from a finished layout, the one my own studio site runs on, and fills it with your words, photos and brand. Either way you go one step at a time, you approve each page, and you can stop and pick it up another day.
 
 Later, in the same folder:
 
@@ -50,18 +62,28 @@ Later, in the same folder:
 
 > Check my site before I share it.
 
+### A wedding story
+
+Open a folder in Claude Code (your website folder if you built it with the skill above, or any empty folder) and say:
+
+> Blog the Rivera wedding.
+
+If Claude does not pick it up, type `/studio-story:make`. Claude asks for the facts, tells you where to put the exported photos, picks 25 to 35 in the order of the day, and writes the post from what you tell it. On a site built with the Studio Website skill the page is added for you. On Squarespace, WordPress, Showit, Wix or Pixieset you get the photos sized and named, every photo description, and the text in order, ready to paste.
+
 ## Built a site with this?
 
 I would love to see it. Tag [@alexknighteducation](https://www.instagram.com/alexknighteducation) on Instagram or send the link at [learn.alexknightstudio.com/skills](https://learn.alexknightstudio.com/skills#show). The skill sends nothing to anyone on its own, so this is the only way I find out.
 
 ## What the website skill does for you
 
-Screenshots, the font suggestions and the full walkthrough are at [learn.alexknightstudio.com/skills/website](https://learn.alexknightstudio.com/skills/website).
+Screenshots, the font suggestions and the full walkthrough are at [learn.alexknightstudio.com/skills/website](https://learn.alexknightstudio.com/skills/website). The Wedding Story skill has its own page at [learn.alexknightstudio.com/skills/wedding-story](https://learn.alexknightstudio.com/skills/wedding-story).
 
+- **Rebuilds what you have.** Same pages, same order, same look, same addresses, so couples and Google find what they already know. Or a fresh layout if you want a new look.
 - **Starts from your words.** It reads your current site and keeps your wording, rather than writing new marketing copy.
 - **Never invents facts.** No made-up reviews, awards or prices. Anything it does not know stays marked until you answer.
 - **Prepares your photos.** Resizes for the web, gives each a descriptive file name and a written description for Google and screen readers, and removes camera and location data. Your originals are never touched and never go online.
-- **Lets you choose the look.** Three color palettes and two font pairings, shown on your own site, checked for readability. Free fonts by default; if you own a licensed font, it uses yours.
+- **Keeps or changes the look, your call.** A rebuild takes its colors and type from your current site. A fresh build offers three color palettes and two font pairings, shown on your own site and checked for readability. Free fonts by default; if you own a licensed font, it uses yours.
+- **Is straight about what is not yours to move.** Fonts, stock photos and widgets that belong to your old platform or a bought template are listed, and you decide what replaces them.
 - **Saves an undo point after every step.**
 - **Checks the site before launch:** leftover placeholder text, broken links, missing photo descriptions, heavy images, missing page titles, forms that would not send.
 - **Keeps your Google rankings** by pointing every old page address at its new page.
@@ -79,7 +101,7 @@ The website does not deliver galleries, send contracts, take payments or follow 
 
 ## Permission and credit
 
-The page layout follows the one on alexknightstudio.com and is shared for you to use for your own studio's website. The fonts it starts with are free; the two paid typefaces on the original site are not included. The words, photos and logo must be your own. Please do not copy text or photos from alexknightstudio.com or from any other photographer.
+Rebuild only a website that is your own. The fresh layout follows the one on alexknightstudio.com and is shared for you to use for your own studio's website. The fonts it starts with are free; the two paid typefaces on the original site are not included. The words, photos and logo must be your own. Please do not copy text or photos from alexknightstudio.com or from any other photographer.
 
 ## Questions and problems
 

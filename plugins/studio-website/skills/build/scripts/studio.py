@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Project housekeeping for the Studio Website skill. Standard library only.
 
-  studio.py init <folder>            set up a new site from the template (never overwrites)
+  studio.py init <folder> [--rebuild]  set up a new site (never overwrites). Default: the page template.
+                                     --rebuild: a plain starter, for rebuilding the site they already have
   studio.py status <folder>          show which phases are done
   studio.py done <phase> [folder]    mark a phase done
   studio.py save "<message>" [folder]  save an undo point (git commit, or a backup copy)
@@ -70,7 +71,7 @@ def in_git_repo(root):
 
 # ---------------------------------------------------------------- init
 
-def cmd_init(root):
+def cmd_init(root, rebuild=False):
     root = os.path.abspath(root)
     site = os.path.join(root, "site")
     if os.path.isdir(site) and os.listdir(site):
@@ -80,9 +81,9 @@ def cmd_init(root):
         say("Note: this folder already has web pages in it (%s). They were left alone; the new site goes in 'site/'."
             % ", ".join(sorted(loose)[:5]))
     os.makedirs(root, exist_ok=True)
-    shutil.copytree(os.path.join(TEMPLATE, "site"), site, dirs_exist_ok=True)
+    shutil.copytree(os.path.join(TEMPLATE, "base" if rebuild else "site"), site, dirs_exist_ok=True)
     made = ["site/"]
-    for src, dst in (("CLAUDE.md", "CLAUDE.md"), ("netlify.toml", "netlify.toml"), ("gitignore", ".gitignore")):
+    for src, dst in (("CLAUDE-rebuild.md" if rebuild else "CLAUDE.md", "CLAUDE.md"), ("netlify.toml", "netlify.toml"), ("gitignore", ".gitignore")):
         target = os.path.join(root, dst)
         if os.path.exists(target):
             say("Kept your existing %s." % dst)
@@ -102,7 +103,8 @@ def cmd_init(root):
     made.append("originals/")
     state_path = os.path.join(root, ".studio", "state.json")
     if not os.path.exists(state_path):
-        write_json(state_path, {"version": 1, "skill": "studio-website", "started": time.strftime("%Y-%m-%d"), "done": []})
+        write_json(state_path, {"version": 1, "skill": "studio-website", "path": "rebuild" if rebuild else "fresh",
+                                "started": time.strftime("%Y-%m-%d"), "done": []})
     profile_path = os.path.join(root, ".studio", "profile.json")
     if not os.path.exists(profile_path):
         write_json(profile_path, PROFILE)
@@ -112,11 +114,14 @@ def cmd_init(root):
         if not in_git_repo(root):
             git(root, "init", "-q")
             git(root, "branch", "-M", "main")
-        cmd_save(root, "Starting point: empty site template", quiet=True)
+        cmd_save(root, "Starting point: " + ("empty starter for the rebuild" if rebuild else "empty site template"), quiet=True)
         say("Undo points: on (git).")
     else:
         say("Undo points: git is not installed, so saves will be backup copies in .studio/backups/.")
-    say("Next: start a preview of the 'site' folder and show them the empty layout.")
+    if rebuild:
+        say("Next: read their current site with capture.py, then rebuild the home page first.")
+    else:
+        say("Next: start a preview of the 'site' folder and show them the empty layout.")
 
 
 # ---------------------------------------------------------------- state
@@ -127,6 +132,7 @@ def cmd_status(root):
         say("No studio site has been started in this folder (.studio/state.json is missing).")
         return
     done = state.get("done", [])
+    say("Path: %s" % ("rebuild of their current site (read references/rebuild.md)" if state.get("path") == "rebuild" else "fresh layout from the template"))
     for p in PHASES:
         say("  [%s] %s" % ("x" if p in done else " ", p))
     left = [p for p in PHASES if p not in done]
@@ -338,7 +344,9 @@ def main(argv):
         return
     cmd, rest = argv[1], argv[2:]
     if cmd == "init":
-        cmd_init(rest[0] if rest else ".")
+        rebuild = "--rebuild" in rest
+        rest = [r for r in rest if r != "--rebuild"]
+        cmd_init(rest[0] if rest else ".", rebuild)
     elif cmd == "status":
         cmd_status(rest[0] if rest else ".")
     elif cmd == "done":

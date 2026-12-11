@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Contact | Studio Name | [City] Wedding Photographer</title>
+<meta name="description" content="[One sentence: how to get in touch and how soon you reply.]" />
+<link rel="canonical" href="https://www.yourdomain.com/contact.html" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Contact | Studio Name | [City] Wedding Photographer" />
+<meta property="og:description" content="[One sentence: how to get in touch and how soon you reply.]" />
+<meta property="og:image" content="https://www.yourdomain.com/images/og-image.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="images/logo/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="css/brand.css" />
+<link rel="stylesheet" href="css/site.css" />
+<script defer src="js/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+
+<!-- HEADER: the same on every page. Rebuild it to match the current site's header, then copy it to every page. -->
+<header class="site-header">
+  <a class="site-name" href="index.html">Studio Name</a>
+  <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  <nav id="site-nav" class="site-nav" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="band">
+    <h1>[The contact page headline from the current site]</h1>
+
+    <!-- THE INQUIRY FORM. It works on Netlify as it is: inquiries arrive by email once the site is live.
+         Match the questions to the form on the current site: add, remove or rename fields freely,
+         but keep the first two lines of the form (the hidden ones) exactly as they are. -->
+    <form class="form" name="inquiry" method="POST" action="thank-you.html" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="inquiry" />
+      <p class="hp" aria-hidden="true"><label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+      <div class="row">
+        <label><span>Your name *</span><input type="text" name="name" required autocomplete="name" /></label>
+        <label><span>Email *</span><input type="email" name="email" required autocomplete="email" /></label>
+      </div>
+      <div class="row">
+        <label><span>Date *</span><input type="date" name="date" required /></label>
+        <label><span>Venue or location</span><input type="text" name="venue" /></label>
+      </div>
+      <label><span>Tell us about your day *</span><textarea name="message" required></textarea></label>
+      <button type="submit">Send inquiry</button>
+    </form>
+  </section>
+</main>
+
+<!-- FOOTER: the same on every page. -->
+<footer class="site-footer">
+  <p><a href="mailto:hello@yourdomain.com">hello@yourdomain.com</a> &middot; <a href="https://www.instagram.com/yourhandle" target="_blank" rel="noopener">Instagram</a></p>
+  <p>&copy; <span data-year></span> Studio Name</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "name": "studio-story",
+  "displayName": "Wedding Story",
+  "version": "0.1.0",
+  "description": "Turn one delivered wedding into a finished blog post with Claude: photos chosen in the order of the day, sized, named and described, and a write-up titled for the venue. Works with any website.",
+  "author": {
+    "name": "Alex Knight",
+    "url": "https://learn.alexknightstudio.com"
+  },
+  "homepage": "https://github.com/alexknightstudio/studio-skills",
+  "keywords": [
+    "photography",
+    "wedding photographer",
+    "blog",
+    "wedding story",
+    "seo"
+  ],
+  "repository": "https://github.com/alexknightstudio/studio-skills",
+  "license": "MIT"
+}

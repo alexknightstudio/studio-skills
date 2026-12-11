@@ -281,7 +281,14 @@ def check(root):
             should.append("Same search description on %s. Each page needs its own." % ", ".join(real))
 
     # ---- header and footer the same everywhere
-    for label, start, end in (("menu", r'<div class="menu"', r"</nav>"), ("footer", r"<footer", r"</footer>")):
+    rebuilt = False
+    try:
+        with open(os.path.join(root, ".studio", "state.json"), encoding="utf-8") as f:
+            rebuilt = json.load(f).get("path") == "rebuild"
+    except (OSError, ValueError):
+        pass
+    menu_marks = (r"<header\b", r"</header>") if rebuilt else (r'<div class="menu"', r"</nav>")
+    for label, start, end in (("menu", menu_marks[0], menu_marks[1]), ("footer", r"<footer", r"</footer>")):
         seen = {}
         for rel in pages:
             frag = block(pages[rel][1], start, end)
@@ -323,7 +330,7 @@ def check(root):
     stories = [r for r in pages if r.startswith("weddings/")]
     if "weddings/sample-wedding.html" in pages and len(stories) > 1:
         should.append("weddings/sample-wedding.html is still there. Delete it now that real stories exist.")
-    if len([s for s in stories if s != "weddings/sample-wedding.html"]) == 0:
+    if not rebuilt and len([s for s in stories if s != "weddings/sample-wedding.html"]) == 0:
         notes.append("No real wedding stories yet. Three to six is a good number for launch.")
     profile = os.path.join(root, ".studio", "profile.json")
     if os.path.exists(profile):

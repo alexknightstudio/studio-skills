@@ -98,6 +98,63 @@ def jpeg_orientation(path):
     return 1
 
 
+def _segments(path, limit=512 * 1024):
+    """Yield (marker, payload) for the header segments of a JPEG."""
+    try:
+        with open(path, "rb") as f:
+            data = f.read(limit)
+    except OSError:
+        return
+    if data[:2] != b"\xff\xd8":
+        return
+    i = 2
+    while i + 4 <= len(data) and data[i] == 0xFF:
+        marker, size = data[i + 1], struct.unpack(">H", data[i + 2:i + 4])[0]
+        if marker == 0xDA:
+            return
+        yield marker, data[i + 4:i + 2 + size]
+        i += 2 + size
+
+
+def jpeg_pixels(path):
+    """Width and height of the stored pixels of a JPEG, before any turn the file asks for."""
+    for marker, body in _segments(path):
+        if 0xC0 <= marker <= 0xCF and marker not in (0xC4, 0xC8, 0xCC) and len(body) >= 5:
+            h, w = struct.unpack(">HH", body[1:5])
+            return w, h
+    return 0, 0
+
+
+_SIPS_TURNS = None
+
+
+def sips_turns(sample):
+    """Whether this Mac's sips already turns a photo upright as it saves it. Newer macOS does and still leaves
+    the 'turn me' note in the file; older macOS does not. Worked out once, on a tiny copy."""
+    global _SIPS_TURNS
+    if _SIPS_TURNS is None:
+        import tempfile
+        d = tempfile.mkdtemp()
+        try:
+            a, b = os.path.join(d, "a.jpg"), os.path.join(d, "b.jpg")
+            run(["sips", "-s", "format", "jpeg", "-z", "40", "80", sample, "--out", a])
+            strip_jpeg(a)
+            before = jpeg_pixels(a)
+            with open(a, "rb") as f:
+                data = f.read()
+            exif = (b"Exif\x00\x00MM\x00\x2a\x00\x00\x00\x08\x00\x01"
+                    b"\x01\x12\x00\x03\x00\x00\x00\x01\x00\x06\x00\x00\x00\x00\x00\x00")
+            with open(a, "wb") as f:
+                f.write(data[:2] + b"\xff\xe1" + struct.pack(">H", len(exif) + 2) + exif + data[2:])
+            run(["sips", "-s", "format", "jpeg", a, "--out", b])
+            _SIPS_TURNS = jpeg_pixels(b) == (before[1], before[0])
+        except Exception:
+            _SIPS_TURNS = True
+        finally:
+            shutil.rmtree(d, ignore_errors=True)
+    return _SIPS_TURNS
+
+
 def strip_jpeg(path):
     """Remove EXIF, XMP, IPTC and comments from a JPEG in place. Keeps the color profile."""
     with open(path, "rb") as f:
@@ -158,7 +215,7 @@ def resize(src, dst, edge, quality, be):
             cmd += ["-m", SRGB]
         run(cmd + ["-Z", str(edge), src, "--out", dst])
         turn = {3: "180", 6: "90", 8: "270"}.get(jpeg_orientation(dst))
-        if turn:
+        if turn and not sips_turns(dst):
             run(["sips", "-r", turn, dst])
         strip_jpeg(dst)
         return
@@ -408,12 +465,16 @@ def cmd_share(root, image):
             im = ImageOps.exif_transpose(im).convert("RGB")
             ImageOps.fit(im, (W, H), Image.LANCZOS, centering=(0.5, 0.4)).save(dst, "JPEG", quality=82, optimize=True)
     elif be == "sips":
+        upright = dst + ".upright.jpg"
+        resize(src, upright, 4000, 92, be)
+        src = upright
         w, h = size_of(src, be)
         k = max(W / float(w), H / float(h))
         nw, nh = int(math.ceil(w * k)), int(math.ceil(h * k))
         run(["sips", "-s", "format", "jpeg", "-s", "formatOptions", "82", "-z", str(nh), str(nw), src, "--out", dst])
         run(["sips", "-c", str(H), str(W), dst])
         strip_jpeg(dst)
+        os.remove(upright)
     else:
         run(["magick", src + "[0]", "-auto-orient", "-resize", "%dx%d^" % (W, H), "-gravity", "center", "-extent", "%dx%d" % (W, H),
              "-strip", "-quality", "82", dst])

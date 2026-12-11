@@ -1,8 +1,8 @@
 {
   "name": "studio-website",
   "displayName": "Studio Website",
-  "version": "0.2.0",
-  "description": "Build your own photography studio website with Claude: your words, your photos, your brand, in plain HTML you own. Includes the page templates, photo prep and a site check.",
+  "version": "0.3.0",
+  "description": "Rebuild your photography website with Claude as plain files you own, or build a fresh one on a finished layout: your words, your photos, your brand. Includes the site reader, page templates, photo prep and a site check.",
   "author": {
     "name": "Alex Knight",
     "url": "https://learn.alexknightstudio.com"

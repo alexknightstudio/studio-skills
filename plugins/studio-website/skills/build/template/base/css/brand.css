@@ -1,0 +1,40 @@
+/* ============================================================
+   BRAND FILE: the colors and fonts of this site, in one place.
+   Every page reads from here. These values are filled in from
+   the current site during the rebuild; change the look here,
+   never inside a page.
+   ============================================================ */
+
+/* 1. FONTS: if the site uses Google Fonts, the link goes on the next line:
+   @import url('https://fonts.googleapis.com/css2?family=...&display=swap');
+   A licensed font goes in a /fonts folder with its own @font-face rule here. */
+
+:root {
+  /* ---- fonts ---- */
+  --font-display: Georgia, 'Times New Roman', serif;          /* headlines */
+  --font-accent:  Georgia, 'Times New Roman', serif;          /* italic or script accents, if the site has them */
+  --font-body:    'Helvetica Neue', Helvetica, Arial, sans-serif;  /* paragraphs */
+  --font-label:   'Helvetica Neue', Helvetica, Arial, sans-serif;  /* menu, small labels, buttons */
+
+  --display-weight: 400;
+  --display-case: none;           /* uppercase if the current site sets headlines in capitals */
+  --display-tracking: 0;
+
+  /* ---- colors ---- */
+  --color-paper:      #FFFFFF;    /* main background */
+  --color-paper-alt:  #F5F5F5;    /* alternating sections */
+  --color-paper-deep: #EFEFEF;    /* footer */
+  --color-ink:        #1F1F1F;    /* text */
+  --color-ink-soft:   #424242;    /* secondary text */
+  --color-ink-faint:  #6B6B6B;    /* small captions and footer links */
+  --color-line:       #D9D9D9;    /* hairlines, borders */
+  --color-dark:       #000000;    /* dark bands */
+  --color-dark-soft:  #262626;    /* softer dark bands */
+  --color-on-dark:    #FFFFFF;    /* text on dark bands */
+  --color-accent:     #000000;    /* buttons and links */
+
+  /* ---- feel ---- */
+  --body-size: 18px;              /* paragraph size on a laptop */
+  --page-width: 1200px;           /* how wide the content runs */
+  --radius: 0px;                  /* corner rounding on buttons and fields */
+}

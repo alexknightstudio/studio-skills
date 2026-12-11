@@ -18,4 +18,7 @@ Check first: `python3 --version`.
 | `photos.py prep` | Mac: `sips -s format jpeg -s formatOptions 80 -Z 2400 in.jpg --out site/images/hero/out.jpg` (1600 for folders other than hero) and a 1000px copy into `.studio/previews/`. Windows: ask them to export from Lightroom at 2400px and 1600px, quality 80. |
 | `photos.py names` | Rename each web-size file to its `name` from `.studio/photos.json`. |
 | `check.py` | Search `site/` for `[`, `Studio Name`, `yourdomain`, `yourhandle` and `placeholders/`. Open every page and click every link. Confirm every `<img>` has real `alt` text and no photo is over 900 KB. |
+| `studio.py init --rebuild` | As `init`, but copy `SKILL_DIR/template/base/` to `site/` and `template/CLAUDE-rebuild.md` as `CLAUDE.md`, and write `"path": "rebuild"` into `state.json`. |
+| `capture.py site` | Open each page of their site in a browser tool and save its text to `.studio/capture/<page>/text.md`; note the menu, fonts and colors in `.studio/capture/summary.md`. |
+| `capture.py images` | Ask for fresh exports instead. |
 | `old_urls.py` | Open `<their site>/sitemap.xml` in the browser and copy the list. |

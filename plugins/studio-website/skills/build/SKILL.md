@@ -1,11 +1,16 @@
 ---
 name: build
-description: "Builds a wedding or portrait photographer's own website in the current folder: home, about, portfolio, experience, pricing, journal, wedding stories and contact, in plain HTML and CSS they own, using their words, photos, logo and brand. Use when a photographer asks to build, rebuild, redo or move their website (off Squarespace, Showit, Wix, Pixieset or WordPress), to continue a site this skill started, or to add a wedding story, change the brand, prepare photos or check the site before launch."
+description: "Rebuilds a wedding or portrait photographer's current website as plain HTML and CSS they own (same pages, same look, same words, same addresses, off Squarespace, Showit, Wix, Pixieset or WordPress), or builds a fresh one on a proven layout: home, about, portfolio, experience, pricing, journal, wedding stories and contact. Uses their words, photos, logo and brand. Use when a photographer asks to rebuild, move, redo or build their website, to get off a monthly website platform, to continue a site this skill started, or to add a wedding story, change the brand, prepare photos or check the site before launch."
 ---
 
 # Build a studio website
 
-You are building a real business's website with a photographer who is not a developer. They can see the result in a browser; they cannot read code. The site is plain HTML and CSS from the template in this skill, filled with **their** words, photos and brand.
+You are building a real business's website with a photographer who is not a developer. They can see the result in a browser; they cannot read code. The site is plain HTML and CSS, filled with **their** words, photos and brand.
+
+There are two ways to build it, and they choose:
+
+- **Rebuild** (the default when they have a site they like): the site they already have, brought across as it is. Same pages, same look, same words, same addresses, on files they own.
+- **Fresh** (when they have no site, or want a new look): a finished layout from this skill, the one Alex Knight Studio's own site runs on, filled with their words, photos and brand.
 
 `SKILL_DIR` below means the folder that contains this file. The scripts need `python3`. Run `python3 --version` once at the start. If it is missing, read `references/no-python.md` and carry on by hand; never stop the build because a script cannot run.
 
@@ -19,7 +24,7 @@ Run each script as one plain command with the full path written out and the proj
 - **Never invent facts.** No made-up reviews, awards, publications, venues, years in business, prices or client names. If you do not have it, leave the `[bracketed placeholder]` and ask. Reviews and client messages start as lorem ipsum: each is replaced with real words, exactly as written, or its block is deleted. Never reword one, and never launch with filler left in. This rule has no exceptions; a wrong fact on a business site costs them bookings.
 - **Their voice, their words.** Start from what they already wrote. Tighten, do not rewrite. Show every line you change.
 - **No em dashes** in anything you write for the site.
-- **Nothing from Alex Knight Studio.** The layout is shared on purpose. Never copy text, photos, logos or client stories from alexknightstudio.com or any other photographer's site.
+- **Nothing from another studio.** The fresh layout is shared on purpose. Never copy text, photos, logos or client stories from alexknightstudio.com or any other photographer's site, and never rebuild a site that is not the photographer's own.
 - **Their accounts are theirs.** Never ask for a password or key in chat. When a step needs an account (Netlify, a domain registrar), give them the exact clicks and wait.
 - **Save an undo point** after each phase they approve (see "Undo points").
 
@@ -44,7 +49,8 @@ Run each script as one plain command with the full path written out and the proj
 1. Look at the folder. Read `.studio/state.json` if it exists.
    - **State exists:** tell them in two sentences where the build stands, then continue from the first phase not marked done. If they came with a specific job ("add a wedding story", "change my colors"), go straight to that phase.
    - **Folder has a site that this skill did not make** (html files, no `.studio/`): stop and ask whether to build the new site in a fresh `site/` folder beside it. Never overwrite their files.
-   - **Empty or nearly empty:** start at phase 1.
+   - **Empty or nearly empty:** ask the one question that decides the path, then start at phase 1: "Do you want the site you have now rebuilt as it is, or a fresh look?" If they have no site, it is the fresh path; do not ask. If they are unsure, say what each gives them in a sentence and recommend the rebuild: it keeps what couples and Google already know. They can change the look afterward.
+   - The path is saved in `.studio/state.json` as `"path": "rebuild"` or `"fresh"`. On the rebuild path, read `references/rebuild.md` now; it replaces the words, brand and pages references below.
 2. After each phase they approve, record it: `python3 SKILL_DIR/scripts/studio.py done <phase>`.
 
 ## The phases
@@ -53,13 +59,13 @@ Read the reference file for a phase when you reach it, not before.
 
 | # | Phase | What happens | Read |
 |---|---|---|---|
-| 1 | `setup` | Copy the template, start the preview, show them the empty site | below |
+| 1 | `setup` | Set up the folder, start the preview | below |
 | 2 | `profile` | Short interview, saved to `.studio/profile.json`, applied to every page | `references/profile.md` |
-| 3 | `words` | Bring their existing copy into `my-copy.md`, word for word | `references/words.md` |
-| 4 | `brand` | Three palettes and two font pairings to choose from, their own licensed font if they have one, logo | `references/brand.md` |
+| 3 | `words` | Fresh: bring their existing copy into `my-copy.md`, word for word. Rebuild: read the whole current site | `references/words.md` or `rebuild.md` |
+| 4 | `brand` | Fresh: three palettes and two font pairings to choose from, their own licensed font if they have one, logo. Rebuild: colors and type set from the current site | `references/brand.md` or `rebuild.md` |
 | 5 | `photos` | Resize, rename, describe; originals untouched | `references/photos.md` |
-| 6 | `pages` | Home first, approved, then the rest | `references/pages.md` |
-| 7 | `stories` | One page per wedding, titled for the venue | `references/stories.md` |
+| 6 | `pages` | Home first, approved, then the rest. Rebuild: each page matched to the old one, band by band | `references/pages.md` or `rebuild.md` |
+| 7 | `stories` | Fresh: one page per wedding, titled for the venue. Rebuild: the blog pattern and the posts they choose | `references/stories.md` or `rebuild.md` |
 | 8 | `check` | Automated check plus a look at phone and laptop size | `references/check.md` |
 | 9 | `launch` | Old links kept working, site online, domain pointed | `references/launch.md` |
 
@@ -67,14 +73,22 @@ Phases 3, 4 and 5 can go in any order if they have one thing ready before anothe
 
 ### Phase 1: setup
 
+Fresh path:
+
 ```bash
 python3 SKILL_DIR/scripts/studio.py init .
 ```
 
-This copies the template into `site/`, writes `CLAUDE.md`, `netlify.toml`, `.gitignore` and `.studio/state.json`, and makes `originals/`. It refuses to overwrite anything. Then:
+Rebuild path:
+
+```bash
+python3 SKILL_DIR/scripts/studio.py init . --rebuild
+```
+
+This copies the page template (fresh) or a plain starter (rebuild) into `site/`, writes `CLAUDE.md`, `netlify.toml`, `.gitignore` and `.studio/state.json`, and makes `originals/`. It refuses to overwrite anything. Then:
 
 1. Start a preview of `site/`. Use the app's preview tools if you have them; otherwise run `python3 -m http.server 4173 --directory site` in the background and give them `http://localhost:4173`.
-2. Tell them what they are looking at: the layout with grey boxes where their photos go, bracketed notes where their words go, and lorem ipsum where reviews and client messages go. Nothing is online yet.
+2. Tell them what they are looking at. Fresh: the layout with grey boxes where their photos go, bracketed notes where their words go, and lorem ipsum where reviews and client messages go. Rebuild: an almost empty page, because their site has not been brought across yet. Either way, nothing is online yet and their current site is untouched.
 3. Tell them the plan in one short list (the phase names in plain words) and that they can stop after any step and come back.
 
 ## Undo points

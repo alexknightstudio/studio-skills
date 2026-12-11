@@ -1,0 +1,66 @@
+/* ============================================================
+   SITE STYLES. The top of this file is the groundwork every page
+   shares. Each band of each page gets its own block further down,
+   under a comment that names it. Colors and fonts always come
+   from brand.css, never written here directly.
+   ============================================================ */
+
+/* ---------- groundwork ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--color-paper); color: var(--color-ink); font: 400 var(--body-size)/1.7 var(--font-body); }
+img, video { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+h1, h2, h3 { margin: 0 0 0.5em; font-family: var(--font-display); font-weight: var(--display-weight); text-transform: var(--display-case); letter-spacing: var(--display-tracking); line-height: 1.15; text-wrap: balance; }
+h1 { font-size: clamp(34px, 5vw, 64px); }
+h2 { font-size: clamp(26px, 3.4vw, 42px); }
+h3 { font-size: clamp(19px, 2vw, 24px); }
+p { margin: 0 0 1.1em; }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 12px; top: 12px; background: var(--color-paper); padding: 10px 14px; z-index: 100; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 640px) { body { font-size: calc(var(--body-size) - 2px); } }
+
+/* ---------- a band: one full-width section of a page ---------- */
+.band { padding: clamp(48px, 8vw, 110px) 24px; }
+.band > * { max-width: var(--page-width); margin-left: auto; margin-right: auto; }
+.band-alt { background: var(--color-paper-alt); }
+.band-dark { background: var(--color-dark); color: var(--color-on-dark); }
+
+/* ---------- header and menu ---------- */
+.site-header { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 22px 24px; }
+.site-name { font-family: var(--font-display); font-size: 22px; text-decoration: none; }
+.site-nav { display: flex; gap: 28px; font: 500 13px/1 var(--font-label); letter-spacing: 0.14em; text-transform: uppercase; }
+.site-nav a { text-decoration: none; padding: 6px 0; }
+.site-nav a:hover, .site-nav a[aria-current="page"] { text-decoration: underline; }
+.menu-button { display: none; background: none; border: 0; padding: 8px 0; color: inherit; font: 500 13px/1 var(--font-label); letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; }
+@media (max-width: 760px) {
+  .site-header { flex-wrap: wrap; }
+  .menu-button { display: block; }
+  .site-nav { display: none; flex-basis: 100%; flex-direction: column; gap: 4px; padding: 12px 0 4px; }
+  .site-nav.open { display: flex; }
+  .site-nav a { padding: 12px 0; }
+}
+
+/* ---------- buttons ---------- */
+.btn, .form button { display: inline-block; padding: 15px 28px; border: 1px solid var(--color-accent); border-radius: var(--radius); background: var(--color-accent); color: var(--color-on-dark); font: 500 13px/1 var(--font-label); letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none; cursor: pointer; }
+.btn-line { background: none; color: var(--color-ink); }
+
+/* ---------- forms ---------- */
+.form { display: grid; gap: 18px; max-width: 720px; }
+.form .row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.form label { display: grid; gap: 6px; }
+.form label > span { font: 500 12px/1.4 var(--font-label); letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-ink-soft); }
+.form input, .form select, .form textarea { width: 100%; padding: 13px 14px; border: 1px solid var(--color-line); border-radius: var(--radius); background: var(--color-paper); color: var(--color-ink); font: inherit; }
+.form textarea { min-height: 150px; resize: vertical; }
+.form button { justify-self: start; }
+.hp { position: absolute; left: -9999px; }
+@media (max-width: 640px) { .form .row { grid-template-columns: 1fr; } }
+
+/* ---------- footer ---------- */
+.site-footer { background: var(--color-paper-deep); color: var(--color-ink-soft); padding: 48px 24px; text-align: center; font-size: 14px; }
+.site-footer p { margin: 0 0 8px; }
+
+/* ============================================================
+   PAGE SECTIONS: add each band below, in the order it appears.
+   ============================================================ */
