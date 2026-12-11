@@ -1,0 +1,5 @@
+.DS_Store
+.netlify
+originals/
+.studio/previews/
+.studio/backups/

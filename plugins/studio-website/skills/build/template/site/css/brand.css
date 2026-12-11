@@ -1,0 +1,42 @@
+/* ============================================================
+   BRAND FILE: the only file you need to change to make this
+   site look like YOUR studio. Colors, fonts, and a few feel
+   settings. Every page reads from here.
+
+   Ask Claude: "Show me three palettes and two font pairings
+   for my brand, then update brand.css with the one I pick."
+   ============================================================ */
+
+/* 1. FONTS: change the Google Fonts link, then the names below.
+   Free alternatives that suit wedding work (all on fonts.google.com):
+   Display: Cormorant, Italiana, Gilda Display, Bodoni Moda, Playfair Display, Marcellus
+   Accent italic: Cormorant Garamond, EB Garamond, Playfair Display, Libre Caslon Text
+   Body: Jost, Albert Sans, Figtree, Karla, Manrope, Work Sans                         */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap');
+
+:root {
+  /* ---- fonts ---- */
+  --font-display: 'Cormorant', Georgia, serif;   /* big titles, set in capitals */
+  --font-accent:  'Cormorant', Georgia, serif;   /* italic connector words: "with", "in", "the" */
+  --font-body:    'Jost', 'Helvetica Neue', Arial, sans-serif;  /* paragraphs */
+  --font-label:   'Jost', 'Helvetica Neue', Arial, sans-serif;  /* small labels + buttons */
+
+  --display-weight: 300;
+  --display-case: uppercase;      /* set to none for sentence-case titles */
+  --display-tracking: 0.01em;
+
+  /* ---- colors ---- */
+  --color-paper:     #FFFFFF;     /* main background */
+  --color-paper-alt: #F4F2EE;     /* alternating sections */
+  --color-ink:       #1F1E1C;     /* text */
+  --color-ink-soft:  #57534E;     /* secondary text */
+  --color-line:      #DDD9D2;     /* hairlines, borders */
+  --color-dark:      #121212;     /* dark bands: page heroes, call-to-action */
+  --color-on-dark:   #FFFFFF;     /* text on dark bands */
+  --color-accent:    #1F1E1C;     /* buttons. Try a deep color from your work */
+
+  /* ---- feel ---- */
+  --body-size: 17px;
+  --radius: 0px;                  /* 0 = crisp editorial; 6px = softer */
+  --section-space: clamp(80px, 10vw, 128px);
+}

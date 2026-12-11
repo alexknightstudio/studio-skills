@@ -1,0 +1,19 @@
+{
+  "name": "studio-skills",
+  "owner": {
+    "name": "Alex Knight",
+    "url": "https://learn.alexknightstudio.com"
+  },
+  "metadata": {
+    "description": "Free Claude skills for wedding and portrait photographers: build and run your own studio website, on files you own."
+  },
+  "plugins": [
+    {
+      "name": "studio-website",
+      "source": "./plugins/studio-website",
+      "description": "Builds a photographer's own website (home, about, portfolio, wedding stories, collections, contact) with their words, photos and brand. Plain HTML, no monthly platform.",
+      "version": "0.1.0",
+      "category": "photography"
+    }
+  ]
+}

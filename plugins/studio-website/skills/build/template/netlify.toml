@@ -1,0 +1,4 @@
+# Netlify settings. Only the "site" folder is published; your original photos
+# and working notes stay on your computer.
+[build]
+  publish = "site"

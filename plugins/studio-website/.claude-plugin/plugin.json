@@ -1,0 +1,20 @@
+{
+  "name": "studio-website",
+  "displayName": "Studio Website",
+  "version": "0.1.0",
+  "description": "Build your own photography studio website with Claude: your words, your photos, your brand, in plain HTML you own. Includes the page templates, photo prep and a site check.",
+  "author": {
+    "name": "Alex Knight",
+    "url": "https://learn.alexknightstudio.com"
+  },
+  "homepage": "https://github.com/alexknightstudio/studio-skills",
+  "keywords": [
+    "photography",
+    "wedding photographer",
+    "website",
+    "portfolio",
+    "seo"
+  ],
+  "repository": "https://github.com/alexknightstudio/studio-skills",
+  "license": "MIT"
+}
