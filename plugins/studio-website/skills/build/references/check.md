@@ -29,6 +29,7 @@ Open every page in the preview at phone width (375) and laptop width (1440). Loo
 - photos that look soft or stretched
 - buttons and menu links: click every one
 - the menu opening and closing on a phone
+- the top bar: light over the top photo on the home, about, pricing and wedding story pages, solid once you scroll past it, and readable over every hero photo they chose
 - the contact form: every field usable on a phone, the date picker working
 
 Then read the site once, top to bottom, as a couple who has never heard of this photographer. In the first screen, is it clear what they shoot and where? Is there one obvious next step on every page? Tell the photographer what you would change and let them decide.

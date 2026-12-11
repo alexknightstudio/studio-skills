@@ -9,9 +9,9 @@ Ask them to export their favorites from Lightroom as JPEG, full quality, about 2
 | Folder | What goes in it |
 |---|---|
 | `originals/hero` | 5 or 6 strong horizontals |
-| `originals/home` | 8 to 12 for the home page: a mix of horizontal and vertical |
+| `originals/home` | 8 to 12 for the home page: a mix of horizontal and vertical, with at least four strong verticals and two wide scenes |
 | `originals/about` | 2 or 3 photos of them |
-| `originals/portfolio` | 12 to 20 favorites |
+| `originals/portfolio` | 12 to 20 favorites, including six verticals for the experience page |
 | `originals/weddings/<couple-venue>` | one folder per wedding to feature, 40 to 80 photos each |
 
 Photos pulled from their old website are usually too small. Ask for fresh exports. If a folder is thin, say what is missing and carry on with what is there.
@@ -24,7 +24,7 @@ python3 SKILL_DIR/scripts/photos.py prep .
 
 For one folder only, for example a new wedding: `python3 SKILL_DIR/scripts/photos.py prep . --only weddings/maya-jon-the-foundry`
 
-For every photo in `originals/` this makes a web-size copy in the matching `site/images/` folder (2400px long edge for `hero`, 1600px for the rest, JPEG, about 80% quality), a small preview in `.studio/previews/`, and a row in `.studio/photos.json` with its size and shape. It skips photos it has already done, so run it again whenever they add more. It never enlarges a photo. Read its summary and pass on, in plain words, which photos are smaller than the layout wants and how the set splits between horizontal and vertical. The layout needs horizontals for the big top image, the middle of the collage and the dark band; if they sent none, say so now and ask for a few rather than cropping verticals without telling them.
+For every photo in `originals/` this makes a web-size copy in the matching `site/images/` folder (2400px long edge for `hero`, 1600px for the rest, JPEG, about 80% quality), a small preview in `.studio/previews/`, and a row in `.studio/photos.json` with its size and shape. It skips photos it has already done, so run it again whenever they add more. It never enlarges a photo. Read its summary and pass on, in plain words, which photos are smaller than the layout wants and how the set splits between horizontal and vertical. The layout needs horizontals for the big top image, the wedding and journal cards and the two photo bands, and verticals for the row of three on the home page and the portraits; if they sent none, say so now and ask for a few rather than cropping verticals without telling them.
 
 ## Look, name, describe
 

@@ -5,20 +5,27 @@
     "url": "https://learn.alexknightstudio.com"
   },
   "metadata": {
-    "description": "Free Claude skills for wedding and portrait photographers: build and run your own studio website, on files you own."
+    "description": "Free Claude skills for wedding and portrait photographers: your own studio website, wedding blog posts and a private client tracker, on files you own."
   },
   "plugins": [
     {
       "name": "studio-website",
       "source": "./plugins/studio-website",
       "description": "Rebuilds a photographer's current website as plain files they own (same pages, look, words and addresses), or builds a fresh one on a finished layout, with their words, photos and brand. Plain HTML, no monthly platform.",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "category": "photography"
     },
     {
       "name": "studio-story",
       "source": "./plugins/studio-story",
       "description": "Turns one delivered wedding into a finished blog post: photos chosen in the order of the day, sized, named and described, and a write-up titled for the venue. For any website.",
+      "version": "0.1.0",
+      "category": "photography"
+    },
+    {
+      "name": "studio-crm",
+      "source": "./plugins/studio-crm",
+      "description": "A private client tracker Claude runs for a photography studio: every inquiry in one place, who is waiting on a reply, follow-ups when due, booked dates and balances, and reply drafts in the photographer's voice. Stays on their computer; never sends email.",
       "version": "0.1.0",
       "category": "photography"
     }

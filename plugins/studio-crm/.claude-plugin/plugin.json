@@ -1,0 +1,21 @@
+{
+  "name": "studio-crm",
+  "displayName": "Client Tracker",
+  "version": "0.1.0",
+  "description": "A private client tracker that Claude runs for a photography studio: every inquiry in one place, who is waiting on a reply, follow-ups when they are due, booked dates and balances, and reply drafts in the photographer's own voice. The data stays on their computer.",
+  "author": {
+    "name": "Alex Knight",
+    "url": "https://learn.alexknightstudio.com"
+  },
+  "homepage": "https://github.com/alexknightstudio/studio-skills",
+  "keywords": [
+    "photography",
+    "wedding photographer",
+    "crm",
+    "client tracker",
+    "inquiries",
+    "follow-up"
+  ],
+  "repository": "https://github.com/alexknightstudio/studio-skills",
+  "license": "MIT"
+}

@@ -10,7 +10,7 @@ A grid of favorites shows talent. A full wedding shows they can handle a whole d
 4. **Make the page.** Copy `site/weddings/sample-wedding.html` to `site/weddings/<couple>-<venue>-<city>.html` (lowercase, hyphens). Keep the `../` paths.
 5. **Write it** in their voice from what they told you. First paragraph names the couple, venue, city and season. Title and `<h1>` carry the venue and city: "Maya and Jon at The Foundry, Long Island City". Search description: one sentence a couple would click.
 6. **Credit vendors** with links when they gave them. Never list a vendor you were not told about.
-7. **Link it** from `portfolio.html` and, if it is a favorite, the home page stories.
+7. **Link it.** Add a card for it on `journal.html` and on `portfolio.html` (copy an existing card and change the link, the cover photo, the names and the place) and, if it is a favorite, swap it into the three featured weddings on the home page. Once a venue has a story, point that venue's name at it wherever the name is listed: the where-we-work band on the home page, the venue list on the portfolio page and the row of places in the footer.
 
 When the first real story exists, delete `site/weddings/sample-wedding.html` and any links to it.
 

@@ -8,8 +8,8 @@ Each skill is separate. Install one or all of them; none needs another.
 |---|---|---|
 | **Studio Website** (`studio-website`) | Rebuilds the website you already have as plain files you own: same pages, same look, same words, same addresses, no monthly platform. Or builds a fresh one on a finished layout (home, about, portfolio, experience, pricing, journal, wedding stories, contact). | Ready to test |
 | **Wedding Story** (`studio-story`) | Turns one delivered wedding into a finished blog post: photos chosen in the order of the day, sized, named and described, and a write-up titled for the venue. Works with any website. | Ready to test |
+| **Client Tracker** (`studio-crm`) | A private client tracker Claude keeps on your computer: every inquiry in one place, who is waiting on a reply, follow-ups when they are due, booked dates and balances, and reply drafts in your voice. It never sends email or takes payments. | Ready to test |
 | Booking | Your own scheduling page for client calls | Planned |
-| Inquiries and admin | A private page listing every inquiry from your site | Planned |
 | Gallery delivery | Private client galleries on your own storage | Planned |
 
 ## What you need
@@ -19,6 +19,7 @@ Each skill is separate. Install one or all of them; none needs another.
 - An empty folder on your computer
 - For the website: your current website address if you have one, and your photos exported from Lightroom
 - For a wedding story: 40 to 80 photos from one wedding, exported from Lightroom
+- For the client tracker: nothing but a folder. A list of your current clients, or an export from the system you use now, helps
 
 ## Install
 
@@ -38,6 +39,12 @@ For the Wedding Story skill, also paste:
 claude plugin install studio-story@studio-skills
 ```
 
+For the Client Tracker, also paste:
+
+```
+claude plugin install studio-crm@studio-skills
+```
+
 Already inside Claude Code in a terminal? The same two lines work there with a slash: `/plugin marketplace add alexknightstudio/studio-skills`, then `/plugin install studio-website@studio-skills`.
 
 The skills are then available everywhere you use Claude Code on that computer, including the Code tab of the Claude desktop app.
@@ -54,7 +61,7 @@ Open an empty folder in Claude Code and say one of these:
 
 If Claude does not pick the skill up on its own, type `/studio-website:build`.
 
-**Rebuild** brings the site you have across as it is: Claude reads your current pages, then rebuilds each one to match, with your words, photos, colors and page addresses, and shows you old next to new. **New** starts from a finished layout, the one my own studio site runs on, and fills it with your words, photos and brand. Either way you go one step at a time, you approve each page, and you can stop and pick it up another day.
+**Rebuild** brings the site you have across as it is: Claude reads your current pages, then rebuilds each one to match, with your words, photos, colors and page addresses, and shows you old next to new. **New** starts from a finished layout made for wedding studios, and fills it with your words, photos and brand. Either way you go one step at a time, you approve each page, and you can stop and pick it up another day.
 
 Later, in the same folder:
 
@@ -69,6 +76,24 @@ Open a folder in Claude Code (your website folder if you built it with the skill
 > Blog the Rivera wedding.
 
 If Claude does not pick it up, type `/studio-story:make`. Claude asks for the facts, tells you where to put the exported photos, picks 25 to 35 in the order of the day, and writes the post from what you tell it. On a site built with the Studio Website skill the page is added for you. On Squarespace, WordPress, Showit, Wix or Pixieset you get the photos sized and named, every photo description, and the text in order, ready to paste.
+
+### Your clients
+
+Open an empty folder in Claude Code, one that is not your website folder, and say:
+
+> Set up my client tracker.
+
+If Claude does not pick it up, type `/studio-crm:clients`. Claude asks four short questions, then keeps the tracker for you. From then on:
+
+> Who's waiting on me?
+
+> Add this inquiry. (then paste the email)
+
+> Draft a follow-up to Maya.
+
+> Show me the dashboard.
+
+Everything is kept as plain files in that folder on your computer. Nothing is uploaded, and Claude drafts replies for you to send; it never sends them itself. The page with screenshots is at [learn.alexknightstudio.com/skills/crm](https://learn.alexknightstudio.com/skills/crm).
 
 ## Built a site with this?
 
@@ -97,11 +122,11 @@ The site is yours, and so is the upkeep. That means:
 - adding new wedding stories as you shoot them
 - testing your inquiry form now and then
 
-The website does not deliver galleries, send contracts, take payments or follow up with leads. If you would rather have all of that handled in one place, that is what [Unbound Studio](https://unboundstudio.ai) is for. These skills work with or without it.
+The website does not deliver galleries, send contracts or take payments, and the client tracker reminds you to follow up but sends nothing itself. If you would rather have all of that handled in one place, that is what [Unbound Studio](https://unboundstudio.ai) is for. These skills work with or without it.
 
 ## Permission and credit
 
-Rebuild only a website that is your own. The fresh layout follows the one on alexknightstudio.com and is shared for you to use for your own studio's website. The fonts it starts with are free; the two paid typefaces on the original site are not included. The words, photos and logo must be your own. Please do not copy text or photos from alexknightstudio.com or from any other photographer.
+Rebuild only a website that is your own. The fresh layout is shared for you to use for your own studio's website, and the fonts it starts with are free. The words, photos and logo must be your own. Please do not copy text or photos from alexknightstudio.com or from any other photographer.
 
 ## Questions and problems
 

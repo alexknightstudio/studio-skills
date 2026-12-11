@@ -16,177 +16,108 @@
 <link rel="stylesheet" href="css/site.css" />
 <script defer src="js/site.js"></script>
 </head>
-<body>
+<body id="top">
 
 <!-- ===== HEADER + MENU (same on every page) ===== -->
-<button class="menu-btn" aria-label="Open menu" aria-expanded="false" data-menu-open><span></span><span></span></button>
-<a class="brand" href="index.html" aria-label="Studio Name home" data-brand><span class="monogram">SN</span></a>
-<div class="menu" data-menu hidden>
-  <button class="menu-close" aria-label="Close menu" data-menu-close>&times;</button>
-  <div class="menu-grid">
-    <nav class="menu-nav" aria-label="Main">
-      <ul>
-        <li><a class="title" href="index.html">Home</a></li>
-        <li><a class="title" href="about.html">About</a></li>
-        <li><a class="title" href="portfolio.html">Portfolio</a></li>
-        <li><a class="title" href="experience.html">Experience</a></li>
-        <li><a class="title" href="pricing.html">Pricing</a></li>
-        <li><a class="title" href="journal.html">Journal</a></li>
-        <li><a class="title" href="contact.html">Contact</a></li>
-      </ul>
-      <div class="menu-meta">
-        <a class="btn btn-small" href="contact.html">Check your date</a>
-        <div class="social">
-          <a href="https://www.instagram.com/yourhandle" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="0.9" fill="currentColor" stroke="none"/></svg></a>
-          <a href="mailto:hello@yourdomain.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg></a>
-        </div>
+<header class="site-header">
+  <div class="bar">
+    <a class="menu-btn" href="#menu" role="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu" data-menu-open><span></span><span></span></a>
+    <nav class="bar-links" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a href="experience.html">Experience</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="journal.html" aria-current="page">Journal</a>
+    </nav>
+    <a class="bar-name" href="index.html">Studio Name</a>
+    <a class="bar-contact" href="contact.html">Contact</a>
+  </div>
+  <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Site menu" data-menu>
+    <a class="menu-close" href="#top" role="button" aria-label="Close menu" data-menu-close>&times;</a>
+    <nav class="menu-nav" aria-label="Site menu">
+      <a class="big" href="index.html">Home</a>
+      <a class="big" href="about.html">About</a>
+      <a class="big" href="portfolio.html">Portfolio</a>
+      <a class="big" href="experience.html">Experience</a>
+      <a class="big" href="pricing.html">Pricing</a>
+      <a class="big" href="journal.html">Journal</a>
+      <a class="big" href="contact.html">Inquire</a>
+      <div class="menu-small">
+        <a href="https://www.instagram.com/yourhandle" target="_blank" rel="noopener">Instagram</a>
+        <a href="mailto:hello@yourdomain.com">Email</a>
       </div>
     </nav>
-    <div class="menu-photo"><img src="images/placeholders/portrait-mid.svg" alt="" loading="lazy" /></div>
+    <img class="menu-photo" src="images/placeholders/portrait-mid.svg" alt="" loading="lazy" />
+    <div class="menu-side">
+      <a class="menu-wordmark" href="index.html">Studio Name</a>
+      <p>[One or two lines: what you photograph, for whom, and where you are based.]</p>
+      <a class="menu-cta" href="contact.html">Check your date</a>
+    </div>
   </div>
-</div>
+</header>
 
 <main>
-  <!-- JOURNAL: every story and guide on one page, grouped into shelves. The page title, one italic line about
-       what the journal holds, then a row of links that jump down to each shelf. -->
-  <section class="jn">
+  <!-- PAGE HEAD -->
+  <section class="page-head">
     <div class="inner">
-      <h1 class="title jn-title fade-up">The Journal</h1>
-      <p class="jn-lede fade-up">[One line on what couples will find here: real weddings, venues you know well, advice.]</p>
+      <p class="kicker">Notes from behind the camera</p>
+      <h1 class="display d-xl">The <em>journal</em></h1>
+      <p class="lede">[One or two sentences: real weddings, venue guides and advice, written for couples planning a day like the ones you photograph.]</p>
+    </div>
+  </section>
 
-      <!-- SHELF LINKS: each link jumps to the shelf with the matching id further down this page (no JavaScript).
-           Add, rename or remove a link whenever you add, rename or remove a shelf. If the journal grows large,
-           copy journal.html once per shelf (for example real-weddings.html), keep one shelf in each copy, point
-           these links at those pages and move class="on" to the link for the page you are on. -->
-      <nav class="jn-nav fade-up" aria-label="Journal sections">
-        <a class="on" href="journal.html" aria-current="page">Everything</a>
-        <a href="#real-weddings">Real Weddings</a>
-        <a href="#venue-guides">Venue Guides</a>
-        <a href="#engagements">Engagements</a>
-      </nav>
+  <!-- STORIES: one card per story, newest first. To add one, copy a whole j-card block (from its opening a tag to its closing a tag), then change the link,
+       the photo, the small italic line (Real wedding, Venue guide, Engagement) and the title. Delete the cards you have nothing for. -->
+  <section class="section-tight">
+    <div class="inner">
+      <div class="j-list">
+        <a class="j-card fade-up" href="weddings/sample-wedding.html">
+          <div class="j-img"><img src="images/placeholders/landscape.svg" alt="[Describe this photo]" loading="lazy" /></div>
+          <span class="j-kicker">Real wedding</span>
+          <h3 class="display d-sm">[Couple] at [Venue]</h3>
+          <p>[One line a couple would click: the venue, the season, what made the day.]</p>
+        </a>
+        <a class="j-card fade-up" href="weddings/sample-wedding.html">
+          <div class="j-img"><img src="images/placeholders/landscape-light.svg" alt="[Describe this photo]" loading="lazy" /></div>
+          <span class="j-kicker">Real wedding</span>
+          <h3 class="display d-sm">[Couple] at [Venue]</h3>
+          <p>[One line a couple would click.]</p>
+        </a>
+        <a class="j-card fade-up" href="weddings/sample-wedding.html">
+          <div class="j-img"><img src="images/placeholders/landscape.svg" alt="[Describe this photo]" loading="lazy" /></div>
+          <span class="j-kicker">Real wedding</span>
+          <h3 class="display d-sm">[Couple] at [Venue]</h3>
+          <p>[One line a couple would click.]</p>
+        </a>
+        <a class="j-card fade-up" href="weddings/sample-wedding.html">
+          <div class="j-img"><img src="images/placeholders/landscape-light.svg" alt="[Describe this photo]" loading="lazy" /></div>
+          <span class="j-kicker">Real wedding</span>
+          <h3 class="display d-sm">[Couple] at [Venue]</h3>
+          <p>[One line a couple would click.]</p>
+        </a>
+        <a class="j-card fade-up" href="journal.html">
+          <div class="j-img"><img src="images/placeholders/landscape.svg" alt="[Describe this photo]" loading="lazy" /></div>
+          <span class="j-kicker">Venue guide</span>
+          <h3 class="display d-sm">[Venue]: a photographer's guide</h3>
+          <p>[What the guide covers: light, rain plan, the best spots for portraits.]</p>
+        </a>
+        <a class="j-card fade-up" href="journal.html">
+          <div class="j-img"><img src="images/placeholders/landscape-light.svg" alt="[Describe this photo]" loading="lazy" /></div>
+          <span class="j-kicker">Engagement</span>
+          <h3 class="display d-sm">[Couple] in [Place]</h3>
+          <p>[One line about the session.]</p>
+        </a>
+      </div>
+    </div>
+  </section>
 
-      <!-- SHELF, REAL WEDDINGS: newest first, four across. Each card is a vertical cover photo, a title and a
-           small italic label, and links to that wedding's page in /weddings. Copy a card to add a wedding.
-           "See all" goes to the portfolio, where every gallery is listed. -->
-      <section class="jn-shelf" id="real-weddings">
-        <div class="jn-shelf-head fade-up">
-          <div>
-            <h2 class="title">Real Weddings</h2>
-            <p class="jn-blurb">[One line about these stories: whole wedding days, told from start to finish.]</p>
-          </div>
-          <a class="jn-all" href="portfolio.html">See all</a>
-        </div>
-        <div class="jn-grid">
-          <a class="jn-card fade-up" href="weddings/sample-wedding.html">
-            <div class="jn-card-img"><img src="images/placeholders/portrait-mid.svg" alt="[Describe this photo]" loading="lazy" /></div>
-            <h3>[Couple] at [Venue]</h3>
-            <p>Real Wedding</p>
-          </a>
-          <a class="jn-card fade-up" href="weddings/sample-wedding.html">
-            <div class="jn-card-img"><img src="images/placeholders/portrait-dark.svg" alt="[Describe this photo]" loading="lazy" /></div>
-            <h3>[Couple] at [Venue]</h3>
-            <p>Real Wedding</p>
-          </a>
-          <a class="jn-card fade-up" href="weddings/sample-wedding.html">
-            <div class="jn-card-img"><img src="images/placeholders/portrait.svg" alt="[Describe this photo]" loading="lazy" /></div>
-            <h3>[Couple] at [Venue]</h3>
-            <p>Real Wedding</p>
-          </a>
-          <a class="jn-card fade-up" href="weddings/sample-wedding.html">
-            <div class="jn-card-img"><img src="images/placeholders/portrait-mid.svg" alt="[Describe this photo]" loading="lazy" /></div>
-            <h3>[Couple] at [Venue]</h3>
-            <p>Real Wedding</p>
-          </a>
-          <a class="jn-card fade-up" href="weddings/sample-wedding.html">
-            <div class="jn-card-img"><img src="images/placeholders/portrait.svg" alt="[Describe this photo]" loading="lazy" /></div>
-            <h3>[Couple] at [Venue]</h3>
-            <p>Real Wedding</p>
-          </a>
-          <a class="jn-card fade-up" href="weddings/sample-wedding.html">
-            <div class="jn-card-img"><img src="images/placeholders/portrait-mid.svg" alt="[Describe this photo]" loading="lazy" /></div>
-            <h3>[Couple] at [Venue]</h3>
-            <p>Real Wedding</p>
-          </a>
-          <a class="jn-card fade-up" href="weddings/sample-wedding.html">
-            <div class="jn-card-img"><img src="images/placeholders/portrait-dark.svg" alt="[Describe this photo]" loading="lazy" /></div>
-            <h3>[Couple] at [Venue]</h3>
-            <p>Real Wedding</p>
-          </a>
-          <a class="jn-card fade-up" href="weddings/sample-wedding.html">
-            <div class="jn-card-img"><img src="images/placeholders/portrait.svg" alt="[Describe this photo]" loading="lazy" /></div>
-            <h3>[Couple] at [Venue]</h3>
-            <p>Real Wedding</p>
-          </a>
-        </div>
-      </section>
-
-      <!-- SHELF, VENUE GUIDES: one card per venue you know well. Each links to a page about photographing a
-           wedding there (copy weddings/sample-wedding.html to start one). No guides yet? Delete this shelf and
-           its link in the row above. -->
-      <section class="jn-shelf" id="venue-guides">
-        <div class="jn-shelf-head fade-up">
-          <div>
-            <h2 class="title">Venue Guides</h2>
-            <p class="jn-blurb">[One line about these guides: the venues you know best and what couples should ask.]</p>
-          </div>
-        </div>
-        <div class="jn-grid">
-          <a class="jn-card fade-up" href="weddings/sample-wedding.html">
-            <div class="jn-card-img"><img src="images/placeholders/portrait.svg" alt="[Describe this photo]" loading="lazy" /></div>
-            <h3>[Venue]</h3>
-            <p>Venue Guide</p>
-          </a>
-          <a class="jn-card fade-up" href="weddings/sample-wedding.html">
-            <div class="jn-card-img"><img src="images/placeholders/portrait-dark.svg" alt="[Describe this photo]" loading="lazy" /></div>
-            <h3>[Venue]</h3>
-            <p>Venue Guide</p>
-          </a>
-          <a class="jn-card fade-up" href="weddings/sample-wedding.html">
-            <div class="jn-card-img"><img src="images/placeholders/portrait-mid.svg" alt="[Describe this photo]" loading="lazy" /></div>
-            <h3>[Venue]</h3>
-            <p>Venue Guide</p>
-          </a>
-          <a class="jn-card fade-up" href="weddings/sample-wedding.html">
-            <div class="jn-card-img"><img src="images/placeholders/portrait.svg" alt="[Describe this photo]" loading="lazy" /></div>
-            <h3>[Venue]</h3>
-            <p>Venue Guide</p>
-          </a>
-        </div>
-      </section>
-
-      <!-- SHELF, ENGAGEMENTS: sessions and advice, such as where to shoot and what to wear. Rename this shelf
-           to suit what you write about (elopements, planning advice, vendors you recommend), or delete it and
-           its link in the row above. -->
-      <section class="jn-shelf" id="engagements">
-        <div class="jn-shelf-head fade-up">
-          <div>
-            <h2 class="title">Engagements</h2>
-            <p class="jn-blurb">[One line about these posts: where to shoot, what to wear, how a session goes.]</p>
-          </div>
-        </div>
-        <div class="jn-grid">
-          <a class="jn-card fade-up" href="weddings/sample-wedding.html">
-            <div class="jn-card-img"><img src="images/placeholders/portrait-dark.svg" alt="[Describe this photo]" loading="lazy" /></div>
-            <h3>[Couple] in [Location]</h3>
-            <p>Engagement</p>
-          </a>
-          <a class="jn-card fade-up" href="weddings/sample-wedding.html">
-            <div class="jn-card-img"><img src="images/placeholders/portrait.svg" alt="[Describe this photo]" loading="lazy" /></div>
-            <h3>[Couple] in [Location]</h3>
-            <p>Engagement</p>
-          </a>
-          <a class="jn-card fade-up" href="weddings/sample-wedding.html">
-            <div class="jn-card-img"><img src="images/placeholders/portrait-mid.svg" alt="[Describe this photo]" loading="lazy" /></div>
-            <h3>[Couple] in [Location]</h3>
-            <p>Engagement</p>
-          </a>
-          <a class="jn-card fade-up" href="weddings/sample-wedding.html">
-            <div class="jn-card-img"><img src="images/placeholders/portrait-dark.svg" alt="[Describe this photo]" loading="lazy" /></div>
-            <h3>[Couple] in [Location]</h3>
-            <p>Engagement</p>
-          </a>
-        </div>
-      </section>
+  <!-- CLOSING CALL TO ACTION: a color band, one line and one button. -->
+  <section class="section cta-band">
+    <div class="inner fade-up">
+      <p class="kicker">[A short line about the couples you love working with]</p>
+      <h2 class="display d-lg">Tell us <em>about</em> your day</h2>
+      <a class="btn btn-solid" href="contact.html">Check your date</a>
     </div>
   </section>
 </main>
@@ -194,58 +125,37 @@
 <!-- ===== FOOTER (same on every page) ===== -->
 <footer class="footer">
   <div class="inner">
-    <div class="footer-logo-row">
-      <a class="footer-wordmark" href="index.html">Studio Name</a>
-    </div>
-    <a class="ig-link" href="https://www.instagram.com/yourhandle" target="_blank" rel="noopener" aria-label="Follow Studio Name on Instagram">
-      <div class="ig-row">
-        <img src="images/placeholders/square-dark.svg" alt="[Describe this photo]" loading="lazy" />
-        <img src="images/placeholders/square.svg" alt="[Describe this photo]" loading="lazy" />
-        <img src="images/placeholders/square-mid.svg" alt="[Describe this photo]" loading="lazy" />
-        <img src="images/placeholders/square-dark.svg" alt="[Describe this photo]" loading="lazy" />
-        <img src="images/placeholders/square-mid.svg" alt="[Describe this photo]" loading="lazy" />
-        <img src="images/placeholders/square.svg" alt="[Describe this photo]" loading="lazy" />
+    <div class="footer-grid">
+      <div>
+        <a class="footer-wordmark" href="index.html">Studio Name</a>
+        <p class="footer-tag">[One short line about the photographs you make.]</p>
       </div>
-    </a>
-    <div class="footer-bottom">
-      <div class="footer-left">
-        <a href="index.html" aria-label="Studio Name home"><span class="monogram">SN</span></a>
-        <nav class="footer-nav" aria-label="Footer">
-          <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="portfolio.html">Portfolio</a></li>
-          </ul>
-          <ul>
-            <li><a href="experience.html">Experience</a></li>
-            <li><a href="pricing.html">Pricing</a></li>
-            <li><a href="journal.html">Journal</a></li>
-            <li><a href="contact.html">Contact</a></li>
-          </ul>
-        </nav>
-      </div>
-      <div class="footer-right">
-        <p class="tagline">[One short line about the photographs you make.]</p>
-        <div class="social">
-          <a href="https://www.instagram.com/yourhandle" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="0.9" fill="currentColor" stroke="none"/></svg></a>
-          <a href="mailto:hello@yourdomain.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg></a>
-        </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="experience.html">Experience</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="journal.html">Journal</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="footer-contact">
+        <a href="mailto:hello@yourdomain.com">hello@yourdomain.com</a>
+        <a href="https://www.instagram.com/yourhandle" target="_blank" rel="noopener">Instagram</a>
       </div>
     </div>
     <!-- Venues and places you want to be found for. Link each to its story or guide page, or delete the row. -->
-    <nav class="footer-links" aria-label="Venues and guides">
-      <a href="journal.html">[Venue]</a><span aria-hidden="true">&middot;</span>
-      <a href="journal.html">[Venue]</a><span aria-hidden="true">&middot;</span>
-      <a href="journal.html">[Venue]</a><span aria-hidden="true">&middot;</span>
-      <a href="journal.html">[Venue]</a><span aria-hidden="true">&middot;</span>
-      <a href="journal.html">[Venue]</a><span aria-hidden="true">&middot;</span>
+    <nav class="footer-places" aria-label="Venues and guides">
+      <a href="journal.html">[Venue]</a>
+      <a href="journal.html">[Venue]</a>
+      <a href="journal.html">[Venue]</a>
+      <a href="journal.html">[Venue]</a>
       <a href="journal.html">[Venue]</a>
     </nav>
-  </div>
-  <div class="site-credit">
-    <span>&copy; Studio Name <span data-year>2026</span></span>
-    <span aria-hidden="true">&nbsp;&middot;&nbsp;</span>
-    <span>[City, State] wedding photographer</span>
+    <div class="footer-meta">
+      <span>&copy; Studio Name <span data-year>2026</span></span>
+      <span>[City, State] wedding photographer</span>
+    </div>
   </div>
 </footer>
 

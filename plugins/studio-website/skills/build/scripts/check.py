@@ -23,9 +23,14 @@ PAIRS = [("--color-ink", "--color-paper", 4.5, "text on the main background"),
          ("--color-ink-soft", "--color-paper-alt", 4.5, "secondary text on the alternating sections"),
          ("--color-on-dark", "--color-dark", 4.5, "text on the dark bands"),
          ("--color-on-dark", "--color-dark-soft", 4.5, "text on the softer dark bands"),
-         ("--color-ink-soft", "--color-paper-deep", 4.5, "text in the footer"),
+         ("--color-ink-soft", "--color-paper-deep", 4.5, "text on the deepest light background"),
          ("--color-ink-faint", "--color-paper-alt", 4.5, "small captions on the alternating sections"),
-         ("--color-ink-faint", "--color-paper-deep", 4.5, "small links in the footer")]
+         ("--color-ink-faint", "--color-paper-deep", 4.5, "small text on the deepest light background"),
+         ("--color-on-band", "--color-band", 4.5, "text on the kind-words color band"),
+         ("--color-on-band", "--color-band-alt", 4.5, "text on the menu and the closing color band"),
+         ("--color-detail", "--color-dark", 4.5, "small italic notes on the dark bands"),
+         ("--color-detail", "--color-band", 4.5, "small italic notes on the kind-words color band"),
+         ("--color-detail", "--color-band-alt", 4.5, "small italic notes on the menu and the closing color band")]
 
 
 class Page(HTMLParser):
@@ -287,7 +292,12 @@ def check(root):
             rebuilt = json.load(f).get("path") == "rebuild"
     except (OSError, ValueError):
         pass
-    menu_marks = (r"<header\b", r"</header>") if rebuilt else (r'<div class="menu"', r"</nav>")
+    if rebuilt:
+        menu_marks = (r"<header\b", r"</header>")
+    elif any('<header class="site-header"' in pages[rel][1] for rel in pages):
+        menu_marks = (r'<header class="site-header"', r"</header>")   # the top bar and its full-screen menu
+    else:
+        menu_marks = (r'<div class="menu"', r"</nav>")                # sites built with the earlier layout
     for label, start, end in (("menu", menu_marks[0], menu_marks[1]), ("footer", r"<footer", r"</footer>")):
         seen = {}
         for rel in pages:

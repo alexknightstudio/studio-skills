@@ -232,7 +232,7 @@ def cmd_apply_profile(root):
     if name:
         pairs.append(("Studio Name", name))
 
-    # the small mark in the corner of every page: initials from the studio name
+    # sites built with the earlier layout carry a small initials mark in the corner; the current layout has none, so this is a no-op there
     skip = ("the", "and", "of", "by", "photography", "photo", "photos", "photographer", "studio", "studios",
             "films", "film", "weddings", "wedding", "co", "company", "llc", "inc")
     words = [w for w in re.findall(r"[A-Za-z0-9']+", name) if w.lower().strip("'") not in skip]

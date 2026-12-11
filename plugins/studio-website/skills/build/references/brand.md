@@ -10,7 +10,7 @@ Look at eight to twelve of their photos (use `.studio/previews/` if the photos p
 
 Build `.studio/brand-preview.html`: one page showing **three palettes** side by side and **two font pairings**, each rendered as a small piece of the real site (a headline, a paragraph, a button, a dark band with text), using one of their photos if you have one. Give each a plain name ("Warm stone", "Ink and linen"). Open it in the preview.
 
-The template starts in a neutral editorial look: white and soft grey grounds, near-black text, black bands. That is a complete brand on its own; say so, and offer it as the first of the three palettes.
+The template starts in a quiet editorial look: white and warm off-white grounds, near-black text, dark bands that sit over photos, one warm color band behind the kind words and one cool color band for the full-screen menu and the closing call to action. That is a complete brand on its own; say so, and offer it as the first of the three palettes.
 
 Each palette sets these and nothing else:
 
@@ -18,24 +18,31 @@ Each palette sets these and nothing else:
 |---|---|
 | `--color-paper` | main background |
 | `--color-paper-alt` | alternating sections |
-| `--color-paper-deep` | footer and menu |
+| `--color-paper-deep` | the deepest light ground: photo frames while they load, quiet panels |
 | `--color-ink` | text |
 | `--color-ink-soft` | secondary text |
-| `--color-ink-faint` | tiny captions and footer links |
-| `--color-line` | hairlines |
-| `--color-dark` | dark bands |
-| `--color-dark-soft` | softer dark bands (quotes, reviews) |
-| `--color-on-dark` | text on dark bands |
-| `--color-accent` | buttons |
+| `--color-ink-faint` | tiny captions |
+| `--color-line` | hairlines and borders |
+| `--color-dark` | dark bands: behind hero photos, the services list, quote sections, the featured pricing card |
+| `--color-dark-soft` | the footer |
+| `--color-on-dark` | text on dark bands and the footer |
+| `--color-accent` | solid buttons |
+| `--color-band` | the color band behind the kind words on the home page |
+| `--color-band-alt` | the second color band: the full-screen menu and the closing call to action |
+| `--color-on-band` | text on both color bands |
+| `--color-detail` | small italic notes on dark and color bands |
+
+A site rebuilt from their current site (the plain starter) has no color bands: skip the last four there.
 
 Rules:
 - Quiet backgrounds. The photos carry the color; the site is the frame. No saturated backgrounds, no gradients.
-- Take the accent from their photos or logo, not from a trend.
+- The two color bands are where the palette shows. Take both from their photos or logo, not from a trend: one warm and one cool works well, both deep enough for light text. A studio that wants no color sets both to the dark band color.
+- Take the accent from their photos or logo too, or leave it the text color.
 - Check every palette before showing it:
   ```bash
   python3 SKILL_DIR/scripts/studio.py contrast "#1F1E1C" "#FFFFFF"
   ```
-  Text on paper, soft text on paper, text on paper-alt, on-dark on dark, and button text on accent must all pass. Fix a palette that fails before they see it.
+  Text on paper, soft text on paper, text on paper-alt, on-dark on dark and on dark-soft, on-band on both color bands, detail on dark and on both color bands, and button text on accent must all pass. Fix a palette that fails before they see it.
 
 ## Fonts
 
@@ -43,13 +50,13 @@ The site uses five roles, all set in `brand.css`:
 
 | Variable | Role | Starts as |
 |---|---|---|
-| `--font-display` | big titles in capitals | Italiana |
-| `--font-wordmark` | the studio name on the home page and footer | Gilda Display |
-| `--font-accent` | italic connector words ("with", "in", "the") | EB Garamond italic |
+| `--font-display` | big titles in light capitals | Italiana |
+| `--font-wordmark` | the studio name on the home page, in the menu and in the footer | Italiana |
+| `--font-accent` | italic connector words ("with", "in", "the") and the small italic lines above titles | EB Garamond italic |
 | `--font-body` | paragraphs | Albert Sans |
 | `--font-label` | small labels and buttons | Red Hat Display |
 
-A pairing changes the display and wordmark faces together, and sometimes the body. Leave the accent and label faces alone unless they ask. Free display options: Italiana, Cormorant, Gilda Display, Bodoni Moda, Antic Didone, Marcellus. Body: Albert Sans, Jost, Figtree, Karla, Manrope, Work Sans. Sentence-case titles are a legitimate choice: `--display-case: none`.
+A pairing changes the display and wordmark faces together, and sometimes the body. Leave the accent and label faces alone unless they ask. The look depends on the contrast between light capitals and a serif italic, so whatever replaces the display face should be light and the accent face should have a real italic. Free display options: Italiana, Cormorant, Gilda Display, Bodoni Moda, Antic Didone, Marcellus. Body: Albert Sans, Jost, Figtree, Karla, Manrope, Work Sans. Sentence-case titles are a legitimate choice: `--display-case: none`.
 
 **Ask one question before showing pairings: "Do you own a font you want to use, or have a license for one?"**
 
@@ -57,11 +64,11 @@ A pairing changes the display and wordmark faces together, and sometimes the bod
 - **Yes:** ask for the web font files (`.woff2`, or `.woff`) that came with their web license. A desktop license (`.otf` or `.ttf` installed on their computer) does not usually cover a website; if that is all they have, say so plainly and point them to the foundry's web license. Put the files in `site/fonts/`, add an `@font-face` rule for each at the top of `brand.css` with `font-display: swap`, and set the matching variable. Keep a free fallback after it in the list.
 ### Paid title faces worth buying
 
-After the free pairings, offer these once, as an option and never as a requirement: "The layout was designed around a paid title face. If you want that last ten percent, these are the ones worth buying." Each set is one purchase plus free companions, so two or three faces that are known to work together. Show at most three, and say which one the template was drawn for (the first).
+The layout ships with free fonts only and is complete with them. After the free pairings, offer these once, as an option and never as a requirement: "Large light capitals are where a paid title face shows most. If you want that last ten percent, these are worth a look." Each set is one purchase plus free companions, so two or three faces that are known to work together. Show at most three.
 
 | Set | Buy (titles and studio name) | Free companions | Feel |
 |---|---|---|---|
-| **Ponte** | Ponte ExtraLight and Light, from SilkType (sold on MyFonts) | EB Garamond italic for accents, Red Hat Display for labels, Albert Sans for body | Thin, tall, fashion-magazine capitals. The closest match to this layout. |
+| **Ponte** | Ponte ExtraLight and Light, from SilkType (sold on MyFonts) | EB Garamond italic for accents, Red Hat Display for labels, Albert Sans for body | Thin, tall, fashion-magazine capitals. |
 | **IvyOra** | IvyOra Display Light and Light Italic, from The Ivy Foundry (Type Network; also in Adobe Fonts) | Hanken Grotesk for body and labels. IvyOra Text is the paid body face if they want the full family. | Warm, classic, old-style serif. Try `--display-case: none` with it. |
 | **Editor's Note** | Editor's Note Light and Light Italic, from Jen Wagner Co (Fontspring, MyFonts, Creative Market) | Public Sans or Inter Tight for body and labels | Soft modern editorial serif with an expressive italic. |
 | **MADE Canvas** | MADE Canvas Light, from MadeType (Fontspring) | Newsreader italic for accents, Raleway for body and labels | The lowest-cost set. Wide, calm capitals. |
@@ -93,6 +100,6 @@ When they pick, change **only** `site/css/brand.css`: the `@import` line (drop f
 
 ## Logo
 
-If they have one, use it in the footer in place of the text wordmark and, if they have a small mark or monogram, in the top right corner in place of the initials (`<img>` inside `.brand`; it is tinted black or white to suit what is behind it), on every page, and make a favicon from it. A transparent PNG or an SVG works; if the logo is dark, it needs a light version for the dark hero (ask for it, or keep the text wordmark over dark heroes). If they have no logo, the text wordmark and the initials in the corner are a complete answer. Do not design a logo.
+The studio name appears as text in four places: across the home hero (`.hero-wordmark`), in the middle of the top bar on phones (`.bar-name`), in the full-screen menu (`.menu-wordmark`) and in the footer (`.footer-wordmark`). If they have a logo, put an `<img>` inside any of those in place of the text, with the studio name as its `alt`, on every page, and make a favicon from it. A transparent PNG or an SVG works. A logo in those spots is tinted to suit what is behind it (white on the hero, menu and footer; black in the bar, white while the bar sits over a hero), which suits a one-color logo; for a logo with its own colors, delete the `filter` on that rule in `site.css` and check it reads on the dark footer. If they have no logo, the text wordmark is a complete answer. Do not design a logo.
 
 Show the home page with the new brand. Offer one round of nudges ("warmer", "less contrast", "bigger body text"). Then record the phase and save an undo point.

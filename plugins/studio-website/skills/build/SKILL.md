@@ -10,7 +10,7 @@ You are building a real business's website with a photographer who is not a deve
 There are two ways to build it, and they choose:
 
 - **Rebuild** (the default when they have a site they like): the site they already have, brought across as it is. Same pages, same look, same words, same addresses, on files they own.
-- **Fresh** (when they have no site, or want a new look): a finished layout from this skill, the one Alex Knight Studio's own site runs on, filled with their words, photos and brand.
+- **Fresh** (when they have no site, or want a new look): a finished layout made for wedding studios, filled with their words, photos and brand.
 
 `SKILL_DIR` below means the folder that contains this file. The scripts need `python3`. Run `python3 --version` once at the start. If it is missing, read `references/no-python.md` and carry on by hand; never stop the build because a script cannot run.
 
@@ -24,7 +24,7 @@ Run each script as one plain command with the full path written out and the proj
 - **Never invent facts.** No made-up reviews, awards, publications, venues, years in business, prices or client names. If you do not have it, leave the `[bracketed placeholder]` and ask. Reviews and client messages start as lorem ipsum: each is replaced with real words, exactly as written, or its block is deleted. Never reword one, and never launch with filler left in. This rule has no exceptions; a wrong fact on a business site costs them bookings.
 - **Their voice, their words.** Start from what they already wrote. Tighten, do not rewrite. Show every line you change.
 - **No em dashes** in anything you write for the site.
-- **Nothing from another studio.** The fresh layout is shared on purpose. Never copy text, photos, logos or client stories from alexknightstudio.com or any other photographer's site, and never rebuild a site that is not the photographer's own.
+- **Nothing from another studio.** The fresh layout is shared on purpose. Never copy text, photos, logos or client stories from any other photographer's or studio's site, and never rebuild a site that is not the photographer's own.
 - **Their accounts are theirs.** Never ask for a password or key in chat. When a step needs an account (Netlify, a domain registrar), give them the exact clicks and wait.
 - **Save an undo point** after each phase they approve (see "Undo points").
 
