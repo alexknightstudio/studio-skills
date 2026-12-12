@@ -60,6 +60,7 @@ p { margin: 0 0 1.1em; }
 /* ---------- footer ---------- */
 .site-footer { background: var(--color-paper-deep); color: var(--color-ink-soft); padding: 48px 24px; text-align: center; font-size: 14px; }
 .site-footer p { margin: 0 0 8px; }
+.footer-credit { margin-top: 18px; font-size: 0.8em; opacity: 0.75; }   /* optional: studio.py credit off removes it */
 
 /* ============================================================
    PAGE SECTIONS: add each band below, in the order it appears.

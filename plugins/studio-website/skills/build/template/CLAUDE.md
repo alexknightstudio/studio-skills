@@ -18,6 +18,7 @@ This folder holds a photographer's own website. It was set up with the Studio We
 - **Brand changes go in `site/css/brand.css` only.** Never hard-code a color or font name in `site.css` or a page.
 - **Keep the layout.** Rewrite text and swap photos freely; keep the section structure and class names unless asked for a layout change.
 - **Header and footer are repeated in every `.html` file**, including `site/weddings/` and the thank-you and 404 pages. The header is everything inside `<header class="site-header">`: the thin top bar and the full-screen menu. Change them everywhere and keep them identical (only `aria-current="page"` and the `../` inside `weddings/` differ).
+- **The footer credit is the photographer's choice.** If the footer ends with `<p class="footer-credit">`, leave it exactly as it is. If it was removed, never add it back unless they ask.
 - **Headlines** are capitals with one short connector word in italics: wrap that word in `<em>`, as in `Weddings <em>by</em> venue`.
 - **Nothing from other photographers.** Never copy text, photos or logos from another studio's website.
 

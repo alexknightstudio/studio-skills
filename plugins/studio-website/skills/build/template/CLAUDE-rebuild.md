@@ -18,6 +18,7 @@ This folder holds a photographer's own website, rebuilt from the site they had b
 - **Their words.** Start from `my-copy.md`. Change wording only when asked, and show every line you change. No em dashes.
 - **Brand changes go in `site/css/brand.css` only.** Never hard-code a color or font name in `site.css` or a page.
 - **Header and footer are repeated in every `.html` file.** Change them everywhere and keep them identical.
+- **The footer credit is the photographer's choice.** If the footer ends with `<p class="footer-credit">`, leave it exactly as it is. If it was removed, never add it back unless they ask.
 - **Nothing from other photographers, and nothing that belongs to the old platform:** no copied platform code, stock demo photos or bundled fonts.
 
 ## Photos

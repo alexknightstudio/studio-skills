@@ -8,6 +8,7 @@
   studio.py save "<message>" [folder]  save an undo point (git commit, or a backup copy)
   studio.py apply-profile <folder>   put the studio profile into every page
   studio.py contrast <text> <background>   check two colors are readable together
+  studio.py credit <on|off> [folder] add or remove the small "Built with Unbound Studio skills" footer line on every page
 """
 import json
 import os
@@ -140,6 +141,10 @@ def cmd_status(root):
     stories = state.get("stories", [])
     if stories:
         say("Wedding stories: " + ", ".join(stories))
+    if state.get("credit") in ("on", "off"):
+        say("Footer credit: %s (their choice; leave it as it is)." % state["credit"])
+    elif "setup" not in done:
+        say("Footer credit: not asked yet. Ask once during setup (see SKILL.md).")
 
 
 def cmd_done(phase, root):
@@ -155,6 +160,53 @@ def cmd_done(phase, root):
     write_json(path, state)
     left = [p for p in PHASES if p not in state["done"]]
     say("Marked '%s' done. Next: %s" % (phase, left[0] if left else "nothing, the build is complete"))
+
+
+# ---------------------------------------------------------------- footer credit
+
+CREDIT_LINE = '<p class="footer-credit">Built with <a href="https://unboundstudio.ai">Unbound Studio</a> skills</p>'
+CREDIT_RE = re.compile(r'(?:[ \t]*<!-- CREDIT[^>]*-->[ \t]*\r?\n)?[ \t]*<p class="footer-credit">.*?</p>[ \t]*\r?\n?', re.S)
+
+
+def cmd_credit(choice, root):
+    """The credit is the photographer's choice. On: one line before </footer> on every page. Off: gone from every page."""
+    if choice not in ("on", "off"):
+        fail("say on or off:  credit on   or   credit off")
+    root = os.path.abspath(root)
+    site = os.path.join(root, "site")
+    if not os.path.isdir(site):
+        fail("there is no 'site' folder here.")
+    changed = 0
+    for folder, dirs, files in os.walk(site):
+        dirs[:] = [d for d in dirs if d != "admin"]   # the locked admin page is not a site page
+        for name in sorted(files):
+            if not name.lower().endswith((".html", ".htm")):
+                continue
+            path = os.path.join(folder, name)
+            with open(path, encoding="utf-8") as fh:
+                html = fh.read()
+            new = CREDIT_RE.sub("", html)
+            if choice == "on":
+                at = new.rfind("</footer>")
+                if at == -1:
+                    continue
+                line_start = new.rfind("\n", 0, at) + 1
+                indent = new[line_start:at] if not new[line_start:at].strip() else ""
+                new = new[:line_start] + indent + "  " + CREDIT_LINE + "\n" + new[line_start:]
+            if new != html:
+                with open(path, "w", encoding="utf-8") as fh:
+                    fh.write(new)
+                changed += 1
+    state_path = os.path.join(root, ".studio", "state.json")
+    state = read_json(state_path)
+    if state is not None:
+        state["credit"] = choice
+        state["updated"] = time.strftime("%Y-%m-%d")
+        write_json(state_path, state)
+    if choice == "on":
+        say("Footer credit: on. %d page(s) changed. It reads: Built with Unbound Studio skills." % changed)
+    else:
+        say("Footer credit: off. Removed from %d page(s). Do not add it back unless they ask." % changed)
 
 
 # ---------------------------------------------------------------- save
@@ -359,6 +411,10 @@ def main(argv):
         cmd_save(rest[1] if len(rest) > 1 else ".", rest[0])
     elif cmd == "apply-profile":
         cmd_apply_profile(rest[0] if rest else ".")
+    elif cmd == "credit":
+        if not rest:
+            fail("say on or off:  credit on   or   credit off")
+        cmd_credit(rest[0], rest[1] if len(rest) > 1 else ".")
     elif cmd == "contrast":
         if len(rest) != 2:
             fail("give two hex colors: text first, background second")

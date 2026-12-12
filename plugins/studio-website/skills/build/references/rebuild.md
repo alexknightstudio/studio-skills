@@ -82,7 +82,7 @@ Home page first, approved, then the rest in menu order.
 For each page:
 
 1. Read its `text.md`, its `notes.md` and its headings in `summary.md`. List the bands from top to bottom in one line each ("full-width photo with the name over it; two-column intro; three featured weddings; reviews; inquiry form").
-2. Build the header and footer once, on the home page, to match the old ones. Copy them to every page.
+2. Build the header and footer once, on the home page, to match the old ones. Copy them to every page. If they kept the footer credit, keep the `<p class="footer-credit">` line as the last thing inside the footer on every page; if they said no, leave it out.
 3. Build each band in order: a `<section>` in the page and a block in `site/css/site.css` under a comment naming it. Their words exactly, from `text.md`. Their photos in the same places.
 4. Compare. Open the new page beside the old screenshot at laptop width, then phone width. Fix what differs: order, spacing, sizes, alignment. Two rounds is usually enough. Small differences in spacing are fine; a missing section or a changed word is not.
 5. Carry over the page's `<title>` and search description as they were, unless empty or duplicated; then write one and say so.

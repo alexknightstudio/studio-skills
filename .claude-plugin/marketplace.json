@@ -1,18 +1,18 @@
 {
   "name": "studio-skills",
   "owner": {
-    "name": "Alex Knight",
-    "url": "https://learn.alexknightstudio.com"
+    "name": "Unbound Studio",
+    "url": "https://unboundstudio.ai"
   },
   "metadata": {
-    "description": "Free Claude skills for wedding and portrait photographers: your own studio website, wedding blog posts and a private client tracker, on files you own."
+    "description": "Free Claude skills for wedding and portrait photographers, from Unbound Studio: your own studio website, wedding blog posts and a private client tracker, on files you own."
   },
   "plugins": [
     {
       "name": "studio-website",
       "source": "./plugins/studio-website",
       "description": "Rebuilds a photographer's current website as plain files they own (same pages, look, words and addresses), or builds a fresh one on a finished layout, with their words, photos and brand. Plain HTML, no monthly platform.",
-      "version": "0.4.1",
+      "version": "0.5.0",
       "category": "photography"
     },
     {

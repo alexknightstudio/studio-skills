@@ -90,6 +90,11 @@ This copies the page template (fresh) or a plain starter (rebuild) into `site/`,
 1. Start a preview of `site/`. Use the app's preview tools if you have them; otherwise run `python3 -m http.server 4173 --directory site` in the background and give them `http://localhost:4173`.
 2. Tell them what they are looking at. Fresh: the layout with grey boxes where their photos go, bracketed notes where their words go, and lorem ipsum where reviews and client messages go. Rebuild: an almost empty page, because their site has not been brought across yet. Either way, nothing is online yet and their current site is untouched.
 3. Tell them the plan in one short list (the phase names in plain words) and that they can stop after any step and come back.
+4. Ask about the footer credit, once. The bottom of every page starts with one small line, "Built with Unbound Studio skills", that links to unboundstudio.ai (Unbound Studio makes these free skills). Say so plainly and ask: "Keep that line, or shall I take it out?" Either answer is fine. Do not persuade, and never ask again.
+   - Keep: `python3 SKILL_DIR/scripts/studio.py credit on .`
+   - Take it out: `python3 SKILL_DIR/scripts/studio.py credit off .`
+
+   The command changes every page at once and records the answer. Never hide the line, restyle it to be invisible, reword it, add a second link, or put it back after they said no. On a site that was built before this line existed, leave the footer as it is unless they ask for the credit.
 
 ## Undo points
 

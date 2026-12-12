@@ -407,6 +407,8 @@ html.menu-open { overflow: hidden; }
 .footer-places { display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 26px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.14); font-family: var(--font-accent); font-style: italic; font-size: 16.5px; }
 .footer-places a { opacity: 0.8; }
 .footer-places a:hover { opacity: 1; }
+.footer-credit { margin: 26px 0 0; padding: 0 24px; text-align: center; font-family: var(--font-label); font-size: 10.5px; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.6; }   /* optional: studio.py credit off removes it */
+.footer-credit a { text-decoration: underline; text-underline-offset: 3px; }
 .footer-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; padding-top: 30px; font-family: var(--font-label); font-size: 10.5px; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.6; }
 
 /* ---------- gentle fade-up on scroll (only when the script is running) ---------- */

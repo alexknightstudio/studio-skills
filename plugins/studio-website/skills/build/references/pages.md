@@ -65,7 +65,7 @@ Each page's sections carry a comment saying what goes there and whether it can b
 
 The header is the thin top bar (menu button, a row of page links, Contact) plus the full-screen menu it opens, all inside `<header class="site-header">`. On phones the row of links gives way to the studio name. The full-screen menu holds one vertical photo and one or two lines about the studio: fill both in once, then copy the header to every page.
 
-The footer holds the studio name, a short line, the page links, email and Instagram, and a row of venues or places.
+The footer holds the studio name, a short line, the page links, email and Instagram, and a row of venues or places. If they kept the credit (see setup in SKILL.md), the last line is `<p class="footer-credit">`; leave it exactly as it is. If they said no, it is already gone: do not add it back.
 
 Both are repeated in every file, including `weddings/` and the thank-you and 404 pages. When one changes, change them all and keep them identical (the only differences allowed are `aria-current="page"` on the current link and the `../` in front of links inside `weddings/`). The check in phase 8 catches drift.
 

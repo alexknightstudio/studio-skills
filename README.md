@@ -1,6 +1,6 @@
 # Studio Skills
 
-Free Claude skills for wedding and portrait photographers, from [Alex Knight](https://learn.alexknightstudio.com).
+Free Claude skills for wedding and portrait photographers, from [Unbound Studio](https://unboundstudio.ai). Made by [Alex Knight](https://learn.alexknightstudio.com), a working wedding photographer.
 
 Each skill is separate. Install one or all of them; none needs another.
 
@@ -129,6 +129,8 @@ The website does not deliver galleries, send contracts or take payments, and the
 ## Permission and credit
 
 Rebuild only a website that is your own. The fresh layout is shared for you to use for your own studio's website, and the fonts it starts with are free. The words, photos and logo must be your own. Please do not copy text or photos from alexknightstudio.com or from any other photographer.
+
+Sites built with the website skill start with one small line at the bottom of each page: "Built with Unbound Studio skills", linking to [unboundstudio.ai](https://unboundstudio.ai). Claude asks you about it once during setup. Keeping it is a nice thank-you and helps other photographers find the skills; say no and it is removed from every page. Nothing else links back to us, and nothing is hidden.
 
 ## Questions and problems
 
