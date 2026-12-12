@@ -1,0 +1,21 @@
+{
+  "name": "studio-booking",
+  "displayName": "Booking Page",
+  "version": "0.1.0",
+  "description": "A booking page for a photography studio's own website: couples pick a time for a call from the hours the photographer sets, shown in the couple's own time zone, and send it as a request. Claude confirms it, takes the time off the page, drafts the confirmation and writes a calendar file. No server, no monthly tool; it never sends email and never takes payments.",
+  "author": {
+    "name": "Alex Knight, Unbound Studio",
+    "url": "https://unboundstudio.ai"
+  },
+  "homepage": "https://github.com/alexknightstudio/studio-skills",
+  "keywords": [
+    "photography",
+    "wedding photographer",
+    "booking page",
+    "scheduling",
+    "discovery call",
+    "calendar"
+  ],
+  "repository": "https://github.com/alexknightstudio/studio-skills",
+  "license": "MIT"
+}

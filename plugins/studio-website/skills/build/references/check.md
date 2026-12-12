@@ -19,7 +19,7 @@ It reports, page by page:
 - brand colors that fail contrast
 - anything inside `site/` that should not be published
 
-If the Client Tracker skill has put its locked admin page in the site (`admin/index.html`), the check leaves that page alone and says so under Notes. It is an unlock screen with no menu, footer or search description on purpose. Do not add it to the menu or the sitemap.
+If the Client Tracker skill has put its locked admin page in the site (`admin/index.html`), the check leaves that page alone and says so under Notes. It is an unlock screen with no menu, footer or search description on purpose. Do not add it to the menu or the sitemap. The same goes for private client galleries from the Client Gallery skill (under `g/`): the check counts them under Notes and leaves them alone.
 
 Fix everything under **Must fix**. Go through **Should fix** with them; some are choices (a missing phone number is fine). Run it again until Must fix is empty.
 

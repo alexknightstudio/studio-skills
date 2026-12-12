@@ -1,0 +1,21 @@
+{
+  "name": "studio-gallery",
+  "displayName": "Client Gallery",
+  "version": "0.1.0",
+  "description": "Delivers a shoot as a private gallery page for a photography client: the finished photos at web size in the order of the day, a cover, favorites the client can send back, and a link to the full-size files on the photographer's own storage. Plain files on their own site or any host; no logins, no store, nothing sent on its own.",
+  "author": {
+    "name": "Alex Knight, Unbound Studio",
+    "url": "https://unboundstudio.ai"
+  },
+  "homepage": "https://github.com/alexknightstudio/studio-skills",
+  "keywords": [
+    "photography",
+    "wedding photographer",
+    "client gallery",
+    "photo delivery",
+    "favorites",
+    "proofing"
+  ],
+  "repository": "https://github.com/alexknightstudio/studio-skills",
+  "license": "MIT"
+}

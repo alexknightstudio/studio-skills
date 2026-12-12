@@ -5,14 +5,14 @@
     "url": "https://unboundstudio.ai"
   },
   "metadata": {
-    "description": "Free Claude skills for wedding and portrait photographers, from Unbound Studio: your own studio website, wedding blog posts and a private client tracker, on files you own."
+    "description": "Free Claude skills for wedding and portrait photographers, from Unbound Studio: your own studio website, wedding blog posts, a private client tracker, a booking page for calls and private client galleries, on files you own."
   },
   "plugins": [
     {
       "name": "studio-website",
       "source": "./plugins/studio-website",
       "description": "Rebuilds a photographer's current website as plain files they own (same pages, look, words and addresses), or builds a fresh one on a finished layout, with their words, photos and brand. Plain HTML, no monthly platform.",
-      "version": "0.5.0",
+      "version": "0.5.1",
       "category": "photography"
     },
     {
@@ -27,6 +27,20 @@
       "source": "./plugins/studio-crm",
       "description": "A private client tracker Claude runs for a photography studio: every inquiry in one place, who is waiting on a reply, follow-ups when due, booked dates and balances, and reply drafts in the photographer's voice. Stays on their computer, with an optional locked copy of the dashboard on their own site; never sends email.",
       "version": "0.2.0",
+      "category": "photography"
+    },
+    {
+      "name": "studio-booking",
+      "source": "./plugins/studio-booking",
+      "description": "A booking page for a photography studio's own website: couples pick a time for a call from the hours the photographer sets, shown in the couple's own time zone, and send it as a request. Claude confirms it, takes the time off the page, drafts the confirmation and writes a calendar file. No server, no monthly tool; it never sends email and never takes payments.",
+      "version": "0.1.0",
+      "category": "photography"
+    },
+    {
+      "name": "studio-gallery",
+      "source": "./plugins/studio-gallery",
+      "description": "Delivers a shoot as a private gallery page for a photography client: the finished photos at web size in the order of the day, a cover, favorites the client can send back, and a link to the full-size files on the photographer's own storage. Plain files on their own site or any host; no logins, no store, nothing sent on its own.",
+      "version": "0.1.0",
       "category": "photography"
     }
   ]

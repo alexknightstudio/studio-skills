@@ -35,6 +35,9 @@ PAIRS = [("--color-ink", "--color-paper", 4.5, "text on the main background"),
 # The Client Tracker skill can put one locked page in a site (admin/index.html). It is only an unlock
 # screen, so it has no menu, footer or search description on purpose, and it is left out of the page checks.
 LOCKED_MARK = 'name="generator" content="studio-crm locked page"'
+# The Client Gallery skill puts private client galleries in a site (under g/). They are private by link,
+# with no menu, footer or search description on purpose, and they are left out of the page checks too.
+GALLERY_MARK = 'name="generator" content="studio-gallery private page"'
 
 
 class Page(HTMLParser):
@@ -149,7 +152,7 @@ def check(root):
     if not os.path.isdir(site):
         return {"must": ["There is no 'site' folder here."], "should": [], "notes": [], "pages": 0}
 
-    pages, all_files, locked = {}, [], []
+    pages, all_files, locked, galleries = {}, [], [], []
     for folder, dirs, files in os.walk(site):
         dirs[:] = [d for d in dirs if d != "node_modules"]
         for fn in files:
@@ -161,6 +164,9 @@ def check(root):
                     src = f.read()
                 if LOCKED_MARK in src:
                     locked.append(rel)
+                    continue
+                if GALLERY_MARK in src:
+                    galleries.append(rel)
                     continue
                 pg = Page()
                 try:
@@ -346,6 +352,8 @@ def check(root):
                 should.append("robots.txt has no Sitemap line yet. Add it at launch.")
     for rel in locked:
         notes.append("%s is the locked admin page from the Client Tracker. It is not checked here. Keep it out of the menu and the sitemap." % rel)
+    if galleries:
+        notes.append("%d private client gallery page(s) from the Client Gallery skill are not checked here. Keep them out of the menu and the sitemap." % len(galleries))
     stories = [r for r in pages if r.startswith("weddings/")]
     if "weddings/sample-wedding.html" in pages and len(stories) > 1:
         should.append("weddings/sample-wedding.html is still there. Delete it now that real stories exist.")

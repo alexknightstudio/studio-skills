@@ -9,8 +9,8 @@ Each skill is separate. Install one or all of them; none needs another.
 | **Studio Website** (`studio-website`) | Rebuilds the website you already have as plain files you own: same pages, same look, same words, same addresses, no monthly platform. Or builds a fresh one on a finished layout (home, about, portfolio, experience, pricing, journal, wedding stories, contact). | Ready to test |
 | **Wedding Story** (`studio-story`) | Turns one delivered wedding into a finished blog post: photos chosen in the order of the day, sized, named and described, and a write-up titled for the venue. Works with any website. | Ready to test |
 | **Client Tracker** (`studio-crm`) | A private client tracker Claude keeps on your computer: every inquiry in one place, who is waiting on a reply, follow-ups when they are due, booked dates and balances, and reply drafts in your voice. It never sends email or takes payments. | Ready to test |
-| Booking | Your own scheduling page for client calls | Planned |
-| Gallery delivery | Private client galleries on your own storage | Planned |
+| **Booking Page** (`studio-booking`) | A booking page for calls on your own website: set your call hours once, couples pick a time shown in their own time zone and send it as a request. Claude confirms it, takes the time off the page, drafts the confirmation and writes a calendar file. It never sends email, takes payments or syncs with a calendar. | Ready to test |
+| **Client Gallery** (`studio-gallery`) | Delivers a shoot as a private gallery page: your finished photos at web size in the order of the day, a cover, favorites your client can send back, and a link to the full-size files on your own storage. Private by link, no logins, no store. | Ready to test |
 
 ## What you need
 
@@ -20,6 +20,8 @@ Each skill is separate. Install one or all of them; none needs another.
 - For the website: your current website address if you have one, and your photos exported from Lightroom
 - For a wedding story: 40 to 80 photos from one wedding, exported from Lightroom
 - For the client tracker: nothing but a folder. A list of your current clients, or an export from the system you use now, helps
+- For the booking page: your call hours and time zone, and a website. It fits best on a site that lives in a folder on your computer
+- For a gallery: a folder of finished photos, and a share link for the full-size files if you want one
 
 ## Install
 
@@ -43,6 +45,18 @@ For the Client Tracker, also paste:
 
 ```
 claude plugin install studio-crm@studio-skills
+```
+
+For the Booking Page, also paste:
+
+```
+claude plugin install studio-booking@studio-skills
+```
+
+For the Client Gallery, also paste:
+
+```
+claude plugin install studio-gallery@studio-skills
 ```
 
 Already inside Claude Code in a terminal? The same two lines work there with a slash: `/plugin marketplace add alexknightstudio/studio-skills`, then `/plugin install studio-website@studio-skills`.
@@ -97,6 +111,38 @@ Everything is kept as plain files in that folder on your computer. Nothing is up
 
 Want the dashboard on your phone? Say "Put the dashboard on my site." Claude writes a locked copy to `/admin` on your own website. It is encrypted and opens only with your passphrase, it leaves out emails, phone numbers and notes, and it is a snapshot that changes when you publish it again. A lost passphrase cannot be recovered, so keep it in your password manager. The page with screenshots is at [learn.alexknightstudio.com/skills/crm](https://learn.alexknightstudio.com/skills/crm).
 
+### Your booking page
+
+Open your website folder in Claude Code and say:
+
+> Set up my booking page.
+
+If Claude does not pick it up, type `/studio-booking:calls`. Claude asks for your call days and hours, your time zone, how long a call is and whether it is by phone or video, then adds a page to your site where couples pick a time, shown in their own time zone. A pick is a request: it reaches you like a contact form message. From then on:
+
+> Confirm this one. (then paste the request)
+
+> Move Maya to Thursday at 11.
+
+> Block Friday.
+
+> Who am I talking to this week?
+
+Claude takes each confirmed time off the page, drafts the confirmation for you to send and writes a calendar file for you and one for the couple. Who booked is kept in a private folder beside your site, never in it. A time leaves the live page only when you publish your site again, so two couples can ask for the same one; Claude catches the second and offers other times. It does not sync with your calendar, send reminders or take deposits. If your site is on a site builder, Claude makes a simple page that stands alone for you to link to. The page with screenshots is at [learn.alexknightstudio.com/skills/booking](https://learn.alexknightstudio.com/skills/booking).
+
+### A client gallery
+
+Open your website folder in Claude Code (or an empty folder) and say:
+
+> Deliver the Rivera wedding.
+
+If Claude does not pick it up, type `/studio-gallery:deliver`. Claude asks whose gallery it is and where the exported photos are, makes web-size copies in the order they were taken with location data removed, and builds one private page. You choose the cover, paste a share link for the full-size files, and send the message Claude drafts. Anyone with the link can see the gallery; there is no password. Free hosting suits a highlights gallery of about 120 photos; the full set goes through your own share link. Later:
+
+> Here are their favorites. (then paste the list)
+
+> Take the Rivera gallery down.
+
+The page with screenshots is at [learn.alexknightstudio.com/skills/gallery](https://learn.alexknightstudio.com/skills/gallery).
+
 ## Built a site with this?
 
 I would love to see it. Tag [@alexknighteducation](https://www.instagram.com/alexknighteducation) on Instagram when you post it. The skill sends nothing to anyone on its own, so this is the only way I find out.
@@ -120,6 +166,7 @@ Screenshots, the font suggestions and the full walkthrough are at [learn.alexkni
 The site is yours, and so is the upkeep. That means:
 
 - a free Netlify account to host it, and your domain renewal each year
+- publishing in batches: on Netlify accounts opened since September 2025 the free plan covers about 20 publishes a month, so save up changes and publish them together
 - a backup of your site folder
 - adding new wedding stories as you shoot them
 - testing your inquiry form now and then

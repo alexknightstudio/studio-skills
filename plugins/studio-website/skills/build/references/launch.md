@@ -22,12 +22,14 @@ Old pages with no match go to the nearest parent (an old blog post to the portfo
 ## 2. Final details
 
 - `site/robots.txt`: add the `Sitemap:` line with the real domain.
-- `site/sitemap.xml`: every page, real domain.
+- `site/sitemap.xml`: every public page, real domain. Leave out `admin/` and anything under `g/` (private client galleries).
 - Run the check once more. No Must fix items.
 
 ## 3. Put it online
 
 Netlify's free plan fits this site. Walk them through it one click at a time and wait after each:
+
+Publishing has a budget on some hosts. On Netlify accounts opened since September 4, 2025, the free plan gives 300 credits a month, each publish of the live site uses 15, and when the credits run out every site on the account is paused until the next month. That is at most 20 publishes a month before any visitors are counted. Older accounts are on the earlier free plan and do not have this. So publish once for several changes, not after each one. Tell them this once, in plain words, before the first publish.
 
 1. They create a Netlify account at netlify.com (their email, their password; you never see either).
 2. Simplest first launch: at app.netlify.com/drop, they drag in the **`site` folder only**. Not the whole project folder: `originals/` and `.studio/` stay on their computer.
@@ -60,7 +62,7 @@ It is entirely their choice, and the skill itself sends nothing to anyone: say t
 ## What you now own (say this, in your own words)
 
 - **The site is a folder on your computer.** Keep a backup of the whole project folder somewhere else too (iCloud, Dropbox or an external drive). If the folder is lost, the live site stays up but you lose the easy way to change it.
-- **Changing it:** open this folder in Claude and say what you want, or drop in a screenshot with the part circled. To publish a change, drag the `site` folder to Netlify again.
+- **Changing it:** open this folder in Claude and say what you want, or drop in a screenshot with the part circled. To publish a change, drag the `site` folder to Netlify again. Save up changes and publish them together: some free plans allow only about 20 publishes a month.
 - **What needs looking after, and how often:**
   - Renew the domain every year. Turn on auto-renew today.
   - Add each new wedding story (ask Claude: "add the Smith wedding").

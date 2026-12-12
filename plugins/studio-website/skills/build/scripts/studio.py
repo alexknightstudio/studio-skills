@@ -178,7 +178,7 @@ def cmd_credit(choice, root):
         fail("there is no 'site' folder here.")
     changed = 0
     for folder, dirs, files in os.walk(site):
-        dirs[:] = [d for d in dirs if d != "admin"]   # the locked admin page is not a site page
+        dirs[:] = [d for d in dirs if d not in ("admin", "g")]   # the locked admin page and private client galleries are not site pages
         for name in sorted(files):
             if not name.lower().endswith((".html", ".htm")):
                 continue

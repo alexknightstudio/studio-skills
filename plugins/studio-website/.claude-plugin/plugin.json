@@ -1,7 +1,7 @@
 {
   "name": "studio-website",
   "displayName": "Studio Website",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Rebuild your photography website with Claude as plain files you own, or build a fresh one on a finished layout: your words, your photos, your brand. Includes the site reader, page templates, photo prep and a site check.",
   "author": {
     "name": "Alex Knight, Unbound Studio",
